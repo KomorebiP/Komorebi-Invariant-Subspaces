@@ -1,0 +1,16 @@
+# Reproducible compiler/dependency outputs
+.lake/
+**/.lake/
+build/
+.upstream/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+# The manuscript PDFs and dated verification records are intentionally retained.

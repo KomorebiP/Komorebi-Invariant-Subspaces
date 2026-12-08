@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-12-07T23:25:06.035530+00:00",
+  "status": "passed",
+  "pypdf": "6.21.4",
+  "parts": [
+    {
+      "path": "manuscript/Komorebi_Invariant_Subspaces.pdf",
+      "sha256": "d11ba47691f1af8bb927a89c4cc7fd09e39908e3071732a2e37726167b84c55f",
+      "pages": 12,
+      "start_page": 1
+    },
+    {
+      "path": "manuscript/Komorebi_Atomic_Sequence_Spaces.pdf",
+      "sha256": "6085053c47ef7485c2303d394b4de309167821ffaac876bbea926f0489234420",
+      "pages": 7,
+      "start_page": 13
+    },
+    {
+      "path": "manuscript/Komorebi_Coupled_Nilpotent_Blocks.pdf",
+      "sha256": "501744c588b3decd251b032441c7cafc22738c43e521e209368a8ec7a4c2746c",
+      "pages": 6,
+      "start_page": 20
+    }
+  ],
+  "pages": 25,
+  "output": "manuscript/Komorebi_Collected_Manuscripts.pdf",
+  "output_sha256": "8f010a7f08bbb306d72d691e05dba634e51719a64953267e19b8b334fddd4426",
+  "scope": "Concatenation of the three built PDFs, with navigation bookmarks. No mathematical text added."
+}

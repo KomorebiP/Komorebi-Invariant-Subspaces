@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the complete manuscript and this edition of its accompanying proof-source release."
+type: software
+title: "Counterexamples to the invariant subspace problem on ℓ^p, c₀, L^p(0,1), and L^p(0,∞)"
+authors:
+  - name: "Komorebi P."
+version: "1.1.1"
+date-released: "2026-12-07"
+abstract: >-
+  One complete research manuscript presenting the positive interval,
+  signed half-line, and atomic sequence-space constructions, together
+  with Lean formalizations in two pinned environments and exact finite
+  Python verification. See the theorem map for the topology, scalar
+  field, simultaneity, and proof dependencies of each statement.
+keywords:
+  - invariant subspaces
+  - cyclic operators
+  - quasinilpotence
+  - Lean
+  - formal verification
+preferred-citation:
+  type: article
+  title: "Counterexamples to the invariant subspace problem on ℓ^p, c₀, L^p(0,1), and L^p(0,∞)"
+  authors:
+    - name: "Komorebi P."
+  year: 2026
+  month: 12
+  notes: "All finite exponents over both scalar fields, with weak-star endpoints. Research preprint with reproducible proof sources."

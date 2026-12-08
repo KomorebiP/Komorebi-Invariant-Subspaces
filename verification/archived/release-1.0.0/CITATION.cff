@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the manuscripts and this version of the accompanying proof-source release."
+type: software
+title: "Dense polynomial orbits and invariant subspaces: manuscripts and reproducible proof sources"
+authors:
+  - name: "Komorebi P."
+version: "1.0.0"
+date-released: "2026-12-07"
+abstract: >-
+  Research manuscripts, Lean formalizations in two pinned environments,
+  and exact finite Python verification for dense polynomial orbits on
+  Lebesgue and sequence spaces. See the theorem map for the topology,
+  scalar field, simultaneity, and proof dependencies of each statement.
+keywords:
+  - invariant subspaces
+  - cyclic operators
+  - quasinilpotence
+  - Lean
+  - formal verification
+preferred-citation:
+  type: article
+  title: "Dense polynomial orbits and the invariant subspace problem on L^p, ell^p, and c_0"
+  authors:
+    - name: "Komorebi P."
+  year: 2026
+  month: 12
+  notes: "Research preprint; distributed with two companion manuscripts and proof-source release 1.0.0."
+

@@ -1,0 +1,9 @@
+{
+  "lean_files_checked": 126,
+  "proof_source_edits": [],
+  "adapter_relocated_unchanged": true,
+  "original_lean_files": 127,
+  "packaged_lean_files": 126,
+  "omitted_historical_auxiliary": "output/research/KomorebiEllThreeReplay.lean",
+  "omission_reason": "Redundant standalone specialization of the upstream theorem; not a dependency of the packaged main constructions."
+}

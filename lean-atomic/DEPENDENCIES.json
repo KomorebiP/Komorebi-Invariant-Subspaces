@@ -1,0 +1,9 @@
+{
+  "lean": "leanprover/lean4:v4.37.0-rc2",
+  "mathlib_repository": "https://github.com/leanprover-community/mathlib4.git",
+  "mathlib_commit": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "lin_repository": "https://github.com/CoolRmal/transitive-operators.git",
+  "lin_commit": "370686330be62860af62527c9f4aa1683fb56afe",
+  "local_finite_sources": "../lean-lp/KomorebiLp",
+  "replay_driver": "../scripts/replay_lean.py"
+}

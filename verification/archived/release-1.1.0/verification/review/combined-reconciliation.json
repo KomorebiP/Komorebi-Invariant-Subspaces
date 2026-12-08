@@ -1,0 +1,80 @@
+{
+  "checked_at_utc": "2026-12-08T00:09:10.416529+00:00",
+  "edition": "1.1.0",
+  "status": "passed",
+  "source": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+  "source_sha256": "bd38f0a5a08d3a2bc989465e00fd45cf2793388d83895fa2960d30c66456efa2",
+  "reviews": [
+    {
+      "path": "verification/review/combined-proofread.md",
+      "sha256": "eefe3d67bf1be7532ede6a5ad1ceb8aa254d3c7b8ead57d3c53cfdf650210fa7",
+      "status": "passed",
+      "scope": "Complete-source mathematical proofreading and reference checks"
+    },
+    {
+      "path": "verification/review/combined-coverage.md",
+      "sha256": "804fd1277545ac804ade4445df9c1eb07c5d0ff35985c7c2727a8cb311fda7b2",
+      "status": "passed",
+      "scope": "Comparison with all three source manuscripts, including proof-content and quantifier preservation"
+    }
+  ],
+  "unresolved_findings": [],
+  "resolved_findings": [
+    {
+      "finding": "The difference notation in the atomic field estimates was implicit.",
+      "resolution": "Defined Delta F = F(z) - F(z\u2032) before the inequalities."
+    },
+    {
+      "finding": "The endpoint projections in the atomic finite input were implicit.",
+      "resolution": "Defined P_- and P_+ as the first- and last-slot projections."
+    },
+    {
+      "finding": "The dimension in the new-field range condition was implicit.",
+      "resolution": "Specified d = dim E_m locally."
+    },
+    {
+      "finding": "The word unbounded did not cover zero order-two ideals in small dimensions.",
+      "resolution": "Replaced it with full order-two ideal."
+    },
+    {
+      "finding": "The bounded-endpoint obstruction required an explicit topology.",
+      "resolution": "Specified norm closure; weak-star endpoint conclusions are retained."
+    },
+    {
+      "finding": "The first PDF build detected four long Lean identifiers extending past the margin.",
+      "resolution": "Added xurl for identifier wrapping; the final build and rendered review passed. The initial failed build receipt and log are retained under verification/current/first-combined-build."
+    }
+  ],
+  "proof_preservation": {
+    "report": "verification/current/manuscript-assembly.json",
+    "protected_blocks": 6,
+    "all_source_expressions_preserved_in_order": true,
+    "qualification": "The automated expression comparison is syntactic; the separate full-source reviewers checked the proof-bearing prose, quantifiers, and limiting arguments."
+  },
+  "current_checks": {
+    "pdf_build": "verification/current/pdf-build.json",
+    "pdf_visual_review": "verification/current/pdf-visual-review.json",
+    "pages": 23
+  },
+  "carried_forward_checks": {
+    "lean_sources": "126 packaged Lean source files unchanged from the previously checked release",
+    "lean_lp": {
+      "modules": 103,
+      "axiom_records": 157
+    },
+    "lean_atomic": {
+      "modules": 55,
+      "axiom_records": 63
+    },
+    "python": {
+      "finite_suites": 8,
+      "arithmetic_benchmarks": 8,
+      "execution_inputs": 4
+    },
+    "scope": "No new Lean replay or finite Python run was performed for this editorial integration. Package checks compare current source bytes with the successful recorded execution hashes."
+  },
+  "limitations": [
+    "Internal AI review, not external peer review or a determination of novelty.",
+    "This review concerns the stated manuscript snapshot and does not enlarge the documented formalization scope."
+  ]
+}

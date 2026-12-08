@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checked_existing_fresh_log": "05.log",
+  "log_sha256": "5fadbce2c441e9e804a40b755e11cdc2c24028abf7d8e680d0e0bf3b8809038f",
+  "required_declarations": [
+    "KomorebiLp.CommonLimits.agrees",
+    "KomorebiLp.CommonLimits.operator_spec",
+    "KomorebiLp.CommonLimits.restricts_real",
+    "KomorebiLp.PositiveTheorem.positive_simultaneous_lp"
+  ],
+  "axiom_records": 157,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "new_compilation_needed": false,
+  "reason": "All four required public declaration records are present in the already completed fresh kernel replay."
+}

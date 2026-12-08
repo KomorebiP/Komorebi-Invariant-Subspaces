@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-12-07T23:27:05.393709+00:00",
+  "status": "passed",
+  "method": "All manuscript pages reviewed as rendered contact sheets; full-size inspection of main pages 11-12, atomic pages 3 and 7, and corrected half-line page 3. Final changed main page 12 and all final half-line pages were inspected again after reflow. Automated text-bound checks supplement visual inspection.",
+  "pages_reviewed": 25,
+  "manuscripts": [
+    {
+      "pdf": "manuscript/Komorebi_Invariant_Subspaces.pdf",
+      "pdf_sha256": "d11ba47691f1af8bb927a89c4cc7fd09e39908e3071732a2e37726167b84c55f",
+      "source_sha256": "8a7569c0b1c8f6fca6698b895ed5f91a65c9ddb400824585c97bd1d9e972f200",
+      "pages": 12,
+      "all_pages_inspected_in_rendered_contact_sheets": true,
+      "text_boxes_outside_page": [],
+      "author": "Komorebi P.",
+      "status": "passed"
+    },
+    {
+      "pdf": "manuscript/Komorebi_Atomic_Sequence_Spaces.pdf",
+      "pdf_sha256": "6085053c47ef7485c2303d394b4de309167821ffaac876bbea926f0489234420",
+      "source_sha256": "12fe52182e5cff8706da54e25f7afde2f85d498e44eb37189f4ab6ead7f4bada",
+      "pages": 7,
+      "all_pages_inspected_in_rendered_contact_sheets": true,
+      "text_boxes_outside_page": [],
+      "author": "Komorebi P.",
+      "status": "passed"
+    },
+    {
+      "pdf": "manuscript/Komorebi_Coupled_Nilpotent_Blocks.pdf",
+      "pdf_sha256": "501744c588b3decd251b032441c7cafc22738c43e521e209368a8ec7a4c2746c",
+      "source_sha256": "624e72f78494acae75c7e39e436b25e7c94f6260d45990d3ab0da4b846286ec7",
+      "pages": 6,
+      "all_pages_inspected_in_rendered_contact_sheets": true,
+      "text_boxes_outside_page": [],
+      "author": "Komorebi P.",
+      "status": "passed"
+    }
+  ],
+  "collected_pdf": {
+    "pages": 25,
+    "bookmarks": 3,
+    "page_text_identical_to_ordered_inputs": true
+  },
+  "observations": [
+    "No clipped text or displayed equations observed.",
+    "No unresolved-reference artifact or missing text observed.",
+    "Sparse final bibliography/source pages are intentional."
+  ],
+  "scope": "Presentation and correspondence review; mathematical proof review is recorded separately."
+}

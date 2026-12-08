@@ -1,0 +1,236 @@
+Checking KomorebiLp.RealBlocks
+Checking KomorebiLp.Multipliers
+Checking KomorebiLp.SmallFactors
+Checking KomorebiLp.RootPairs
+Checking KomorebiLp.MultiplierProduct
+Checking KomorebiLp.Truncated
+Checking KomorebiLp.OrderedBlocks
+Checking KomorebiLp.Seams
+/workspace/scratch/c4a1e63eeab3/release/lean-lp/KomorebiLp/Seams.lean:17:19: warning: `Module.End.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {inst : FunLike F α α} {inst_1 : Mul F} [self : IsMulApplyEqComp F]
+    (f g : F) (x : α), (f * g) x = f (g x)
+instead of
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] [inst_1 : AddCommMonoid M] [inst_2 : Module R M]
+    (f g : Module.End R M) (x : M), (f * g) x = f (g x)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+/workspace/scratch/c4a1e63eeab3/release/lean-lp/KomorebiLp/Seams.lean:33:30: warning: `Module.End.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {inst : FunLike F α α} {inst_1 : Mul F} [self : IsMulApplyEqComp F]
+    (f g : F) (x : α), (f * g) x = f (g x)
+instead of
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] [inst_1 : AddCommMonoid M] [inst_2 : Module R M]
+    (f g : Module.End R M) (x : M), (f * g) x = f (g x)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+/workspace/scratch/c4a1e63eeab3/release/lean-lp/KomorebiLp/Seams.lean:33:52: warning: `Module.End.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {inst : FunLike F α α} {inst_1 : Mul F} [self : IsMulApplyEqComp F]
+    (f g : F) (x : α), (f * g) x = f (g x)
+instead of
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] [inst_1 : AddCommMonoid M] [inst_2 : Module R M]
+    (f g : Module.End R M) (x : M), (f * g) x = f (g x)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Checking KomorebiLp.Limit
+Checking KomorebiLp.Sewing
+Checking KomorebiLp.CyclicBasis
+Checking KomorebiLp.CyclicReach
+Checking KomorebiLp.AtomicBlocks
+'KomorebiLp.AtomicBlocks.exists_padded_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AtomicBlocks.mem_power_range_of_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiLp.SlotOperators
+Checking KomorebiLp.AtomicTransport
+'KomorebiLp.AtomicTransport.exists_rescale_cyclic_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AtomicTransport.norm_transport_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AtomicTransport.transport_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiLp.OrderedRows
+Checking KomorebiLp.Wiring
+Checking KomorebiLp.MatrixAction
+Checking KomorebiLp.Banded
+Checking KomorebiLp.MultiplierBlock
+Checking KomorebiLp.Split
+Checking KomorebiLp.Decay
+Checking KomorebiLp.Statement
+Checking KomorebiLp.Assembler
+Checking KomorebiLp.CoefficientBudget
+Checking KomorebiLp.FiniteSplit
+Checking KomorebiLp.AtomicLinearSplit
+'KomorebiLp.AtomicLinearSplit.exists_linear_approximation_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KomorebiLp.AtomicLinearSplit.exists_linear_split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiLp.TriangularBasis
+Checking KomorebiLp.GridShape
+/workspace/scratch/c4a1e63eeab3/release/lean-lp/KomorebiLp/GridShape.lean:66:19: warning: `Module.End.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant has a different type:
+  ∀ {F : Type u_1} {α : outParam (Type u_2)} {inst : FunLike F α α} {inst_1 : Mul F} [self : IsMulApplyEqComp F]
+    (f g : F) (x : α), (f * g) x = f (g x)
+instead of
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] [inst_1 : AddCommMonoid M] [inst_2 : Module R M] (f g : End R M)
+    (x : M), (f * g) x = f (g x)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+Checking KomorebiLp.UniformReach
+Checking KomorebiLp.FiniteCoupling
+Checking KomorebiLp.AtomicFinite
+'KomorebiLp.AtomicFinite.exists_zero_middle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AtomicFinite.ZeroMiddleStep.norm_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AtomicFinite.ZeroMiddleStep.lift_orderTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AtomicFinite.ZeroMiddleStep.span_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AtomicFinite.ZeroMiddleStep.support_avoids_first_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking KomorebiOrderTwoInterpolation
+'KomorebiAtomic.interpolate_orderTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicCharts
+'KomorebiAtomic.exists_uniform_chart_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_uniform_chart_operator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicEndpointFields
+'KomorebiAtomic.exists_endpoint_target_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_lifted_endpoint_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.cutoff_evaluation_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicGridChart
+'KomorebiAtomic.norm_gridSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_grid_coordStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.transport_grid_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_transport_grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_transport_grid_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicStageFields
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicStageFields.lean:154:16: warning: This simp argument is unused:
+  coeff_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hfP0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicStageFields.lean:154:44: warning: This simp argument is unused:
+  coeff_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hfP1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicStageFields.lean:155:16: warning: This simp argument is unused:
+  coeff_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hfP0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicStageFields.lean:155:44: warning: This simp argument is unused:
+  coeff_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hfP1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicStageFields.lean:321:5: warning: Variable name `ha0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicStageFields.lean:321:19: warning: Variable name `ha1` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha1
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicStageFields.lean:321:33: warning: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KomorebiAtomic.exists_uniform_oldField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_orderTwo_newField' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicSignedCoupling
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicSignedCoupling.lean:126:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'KomorebiAtomic.exists_weighted_signed_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicLimit
+'KomorebiAtomic.ZeroMiddleStages.exists_quasinilpotent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.ZeroMiddleStages.orbit_distance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.ZeroMiddleStages.orbit_distance_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.isTransitive_of_recurrent_orbit_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KomorebiAtomic.exists_stage_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_scheduled_movements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_transitive_quasinilpotent_of_weighted_fields' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking KomorebiAtomicGroups
+'KomorebiAtomic.isTransitive_of_weighted_group_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicCoefficients
+'KomorebiAtomic.exists_orderTwo_coefficient_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_auxiliary_orderTwo_coefficient_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicWeighted
+'KomorebiAtomic.exists_weighted_stage_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_weighted_atomic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicTelescoping
+'TransitiveOperators.AtomicGroupRecurrence.norm_ι_F_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicAssembly
+'KomorebiAtomic.exists_weighted_atomic_limit_of_stage_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KomorebiAtomic.scheduledTargets_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicSeqLp
+'KomorebiAtomic.WeightedStageCertificate.onSeqLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.WeightedStageCertificate.onEllThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.WeightedStageCertificate.onEllOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.WeightedStageCertificate.onC0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicSignedStages
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicSignedStages.lean:375:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicSignedStages.lean:376:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'KomorebiAtomic.exists_signed_step_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicSignedCertificate
+/workspace/scratch/c4a1e63eeab3/release/lean-atomic/KomorebiAtomicSignedCertificate.lean:218:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'KomorebiAtomic.SignedWeights.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_signed_ellThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_signed_seqLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_signed_seqLp_dense_polynomial_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CheckSignedDependencies
+Verified signed-grid dependencies for KomorebiAtomic.exists_signed_ellThree
+Verified signed-grid dependencies for KomorebiAtomic.exists_signed_seqLp_dense_polynomial_orbits
+Checking KomorebiAtomicRealification
+'KomorebiAtomic.exists_real_dense_polynomial_of_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicRealSeqLp
+'KomorebiAtomic.exists_real_ellThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_real_seqLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicC0
+'KomorebiAtomic.exists_real_c0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_complex_c0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicEllOneDual
+'KomorebiAtomic.ellInfinityDualEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicWeakAdjoint
+'KomorebiAtomic.dense_weak_transpose_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.spectralRadius_banachTranspose_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.gelfandRadius_banachTranspose_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicWeakEllInfinity
+'KomorebiAtomic.exists_weakStar_ellInfinity_of_ellOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_real_weakStar_ellInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiAtomic.exists_complex_weakStar_ellInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KomorebiAtomicRescaling
+'KomorebiAtomic.exists_rescale_cyclic_block' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "original_lean_files": 127,
+  "packaged_lean_files": 126,
+  "all_packaged_sources_match_replay_hashes": true,
+  "lp": {
+    "lean": "4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "build_jobs": 3243,
+    "local_source_modules": 103,
+    "axiom_records": 157,
+    "required_public_declarations": [
+      "KomorebiLp.CommonLimits.agrees",
+      "KomorebiLp.CommonLimits.operator_spec",
+      "KomorebiLp.CommonLimits.restricts_real",
+      "KomorebiLp.PositiveTheorem.positive_simultaneous_lp"
+    ],
+    "evidence": "lean-lp/status.json"
+  },
+  "atomic": {
+    "lean": "4.37.0-rc2",
+    "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+    "upstream_commit": "370686330be62860af62527c9f4aa1683fb56afe",
+    "upstream_build_jobs": 18500,
+    "local_modules": 55,
+    "axiom_records": 63,
+    "signed_dependency_checks": 2,
+    "warning_count": 18,
+    "required_public_declarations": [
+      "KomorebiAtomic.exists_complex_c0",
+      "KomorebiAtomic.exists_complex_weakStar_ellInfinity",
+      "KomorebiAtomic.exists_real_c0",
+      "KomorebiAtomic.exists_real_seqLp",
+      "KomorebiAtomic.exists_real_weakStar_ellInfinity",
+      "KomorebiAtomic.exists_signed_seqLp_dense_polynomial_orbits"
+    ],
+    "evidence": "lean-atomic/status.json"
+  },
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "preparation_failure": {
+    "evidence": "lean-atomic-preparation-failed/status.json",
+    "cause": "A preparatory Lake dependency checkout and the first driver launch overlapped, causing a Git index lock; no local proof compilation had begun.",
+    "resolution": "Waited for setup to finish, then repeated the full atomic replay in a new output/log directory; it passed."
+  },
+  "scope_note": "Build jobs include dependency and tooling work; these numbers are not counts of theorems."
+}

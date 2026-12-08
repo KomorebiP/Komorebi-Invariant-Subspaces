@@ -1,0 +1,177 @@
+--- original/Komorebi_Positive_Simultaneous_Lp.tex
++++ manuscript/Komorebi_Invariant_Subspaces.tex
+@@ -70,7 +70,7 @@
+ contraction on \(\ell^p(\mathbb N,\mathbb C)\) for every
+ \(1\le p<\infty\). We also obtain the real \(\ell^p\) results for
+ the same exponents and the real and complex \(c_0\) results using
+-Lin's constructions \cite{lin}.
++the constructions of CoolRmal \cite{lin}.
+ In each case the polynomial orbit of every nonzero vector is dense
+ in the norm, which is the supremum norm on \(c_0\). These existence
+ statements choose an operator for each space and scalar field.
+@@ -137,7 +137,8 @@
+ sequence spaces and for the positive real axis. Each row covers both
+ scalar fields and gives a quasinilpotent contraction. The density
+ claims apply to every nonzero vector. The existence statements
+-in the table have formal proofs in Lean.
++in the table have formal proofs in Lean. Section~\ref{sec:verification}
++identifies their source files and the scope of the accompanying checks.
+ 
+ \begin{table}[!htbp]
+ \centering
+@@ -710,11 +711,13 @@
+ \(p\) and in the weak star topology at \(p=\infty\), as required by
+ Theorem~\ref{thm:main}.
+ 
+-\section{Sequence spaces}
++\section{Sequence spaces}\label{sec:sequence}
+ 
+ \subsection{Complex \texorpdfstring{\(\ell^p\)}{lp} at finite exponents}
+-We describe the finite construction and the choice of coordinates
+-used in the sequence space proof. Each stage \(E_m\) is a finite
++We summarize the finite construction and the choice of coordinates
++used in the sequence space proof. The full weighted recurrence,
++including the field estimates and the order of the limiting arguments,
++is given in the companion proof~\cite{atomic}. Each stage \(E_m\) is a finite
+ sequence space with a nilpotent operator \(A_m\). The next operator
+ acts on a first and a last copy of \(E_m\) with auxiliary coordinates
+ between them. It is close to \(A_m\oplus0\oplus A_m\). As in
+@@ -751,7 +754,7 @@
+ from \(\operatorname{ran}S^{d^2}\), and its values lie in
+ \(\operatorname{ran}S^{2d^2}\). A linear right inverse of \(S\)
+ first lifts those values into \(\operatorname{ran}S^{2d^2-1}\).
+-Lin's interpolation theorem \cite{lin} approximates this lifted
++The interpolation theorem of CoolRmal \cite{lin} approximates this lifted
+ function by polynomial actions with zero constant term.
+ Multiplication by \(S\) gives
+ the required approximation to the original target by actions
+@@ -774,7 +777,7 @@
+  1-\alpha_m=\sqrt{\frac{m+1}{m+2}},
+  \qquad \omega_m=(m+2)^{-1/2}.
+ \]
+-These are the weights in Lin's recurrence \cite{lin}.
++These are the weights in the recurrence of CoolRmal \cite{lin}.
+ For a fixed nonzero input, the estimates in the auxiliary norm
+ ensure that the cutoff accepts that input at all sufficiently
+ late occurrences of a target, after rescaling the input once.
+@@ -786,7 +789,7 @@
+ \(\ell^2\) of \cite[Theorem~1.1]{anthropic}.
+ 
+ \subsection{Real sequence spaces and \texorpdfstring{\(c_0\)}{c0}}
+-Lin constructs a complex operator \(U\) with spectrum \(\{1\}\)
++CoolRmal constructs a complex operator \(U\) with spectrum \(\{1\}\)
+ such that \(\{U^n z:n\ge0\}\) is dense for every nonzero input
+ \cite{lin}. We use this result for complex \(\ell^p\) and complex
+ \(c_0\), the space of sequences that tend to zero with the
+@@ -813,7 +816,7 @@
+ \(n\) of its power norms tend to zero. The second inequality
+ transfers this limit to \(V\) and then to \(T\).
+ The map \(J\) preserves convergence to zero in both directions.
+-Lin also gives a quasinilpotent operator on complex \(c_0\) with a
++CoolRmal also gives a quasinilpotent operator on complex \(c_0\) with a
+ dense polynomial orbit for every nonzero vector. We multiply it by
+ a positive constant to make it a contraction. Such a rescaling
+ leaves the polynomial orbit of each vector unchanged.
+@@ -867,6 +870,54 @@
+ let \(R\) be the limit of the weighted preadjoints. This gives
+ continuity of \(T_\infty\), and Section~\ref{sec:pair} gives density.
+ 
++
++\section{Proof dependencies and verification}\label{sec:verification}
++
++The proof of Theorem~\ref{thm:main} is given in Sections~2--4.
++The half-line construction has a separate complete argument in
++\cite{komorebi}; the sequence-space recurrence is given in
++\cite{atomic}. Section~\ref{sec:sequence} describes how
++those results fit together. The sequence-space operators are chosen
++separately for each exponent and field. The positive interval operator
++uses one common real matrix sequence for all exponents.
++
++The complex atomic construction uses the signed finite successor from
++the companion proof and the finite interpolation theorem from the pinned
++development of CoolRmal~\cite{lin}. The formal proofs for the real sequence spaces use
++the dense-power theorem from that development and realification.
++The complex \(c_0\) formal proof uses its null-sequence theorem.
++The real and complex \(\ell^\infty\) conclusions follow from the
++corresponding \(\ell^1\) operators by transposition. Thus the direct
++signed real and \(c_0\) arguments in \cite{atomic} and their formal
++existence proofs have different proof dependencies.
++
++The release contains two separate Lean environments. The Lebesgue
++development uses Lean 4.34.1; the atomic development uses
++Lean 4.37.0-rc2 and the exact upstream commit specified in \cite{lin}.
++Their Mathlib versions are fixed in the accompanying manifests.
++The main interval declaration is
++\texttt{KomorebiLp.PositiveTheorem.positive\_simultaneous\_lp}.
++The complex atomic declarations are
++\texttt{exists\_signed\_seqLp} and
++\texttt{exists\_signed\_seqLp\_dense\_polynomial\_orbits} in
++\texttt{KomorebiAtomicSignedCertificate.lean}. A theorem-to-file map,
++portable replay commands, source hashes, and dated verification
++records are included with the release. These records distinguish
++archived compilation evidence from checks run for this release.
++
++The Python companion uses exact rational arithmetic to check finite
++matrix identities, representative boundary cases, weighted norm
++estimates, and error budgets. Each check records its finite parameter
++range. These computations support inspection and reproducibility;
++the infinite-dimensional existence and density conclusions depend
++on the mathematical arguments and the Lean proof terms.
++
++\paragraph{Authorship and review.}
++The manuscripts and project-specific additions are presented under
++the name Komorebi P. AI assistance was used in preparing and reviewing
++this release. The accompanying review records describe the checks
++performed; they do not represent external peer review.
++
+ \begingroup
+ \small
+ \raggedright
+@@ -878,14 +929,18 @@
+ \href{https://hexagonmath.org/2612.00658v1}{Preprint}, 2026.
+ \bibitem{komorebi} Komorebi P.
+ \emph{Coupled nilpotent blocks on real and complex Lebesgue spaces}.
+-Manuscript, 2026.
++Companion manuscript included in this release, 2026.
++\bibitem{atomic} Komorebi P.
++\emph{Quasinilpotent cyclic operators on atomic sequence spaces}.
++Companion proof included in this release, 2026.
+ \bibitem{anthropic} Claude, Anthropic.
+ \emph{A counterexample to the invariant subspace problem on \(\ell^2\)}.
+ \href{https://hexagonmath.org/2612.00240v1}{Preprint}, 2026.
+-\bibitem{lin} Lin.
++\bibitem{lin} CoolRmal.
+ \emph{Transitive operators on classical Banach spaces: prescribed
+ spectra, inversion, dense orbits and norm closure}.
+-\href{https://github.com/CoolRmal/transitive-operators/tree/370686330be62860af62527c9f4aa1683fb56afe}{Lean formalization}, 2026.
++\href{https://github.com/CoolRmal/transitive-operators/tree/370686330be62860af62527c9f4aa1683fb56afe}{Lean formalization}, commit
++\texttt{370686330be62860af62527c9f4aa1683fb56afe}, 2026.
+ \end{thebibliography}
+ \endgroup
+ \end{document}
+--- original/Komorebi_Lp_Invariant_Subspaces_Lean_Simultaneous.tex
++++ manuscript/Komorebi_Coupled_Nilpotent_Blocks.tex
+@@ -7,12 +7,12 @@
+ \usepackage{microtype}
+ \usepackage{enumitem}
+ \usepackage[hidelinks]{hyperref}
+-\hypersetup{pdftitle={Coupled nilpotent blocks on real and complex Lebesgue spaces}}
++\hypersetup{pdftitle={Coupled nilpotent blocks on real and complex Lebesgue spaces},pdfauthor={Komorebi P.}}
+ \setlist{leftmargin=*}
+ \setlength{\emergencystretch}{2em}
+ \allowdisplaybreaks[2]
+ \title{Coupled nilpotent blocks on real and complex Lebesgue spaces}
+-\author{}
++\author{Komorebi P.}
+ \date{December 7, 2026}
+ \begin{document}
+ \maketitle
+@@ -97,7 +97,7 @@
+ \|W_\pm-X^2E_\pm\|\le (9\tau+4\tau)/2.
+ \]
+ 
+-The polynomial perturbation bound shows that evaluating each canonical \(p_{A_\pm}\) at \(S\) in place of \(X\) costs at most \(L(t)\tau\). Hence \(G_0=\sum_\pm p_{A_\pm}(S)W_\pm\) is within \(15L(t)\tau\) of the target block diagonal, whose norm is at most one. Divide by \(1+16L(t)\tau\) to get the required \(G\). \href{https://github.com/KomorebiP/The-Komorebi-Program/blob/05399dfff2f86cd319351edd090df2ff3913fe3f/papers/paper-ii/editable/traditional/Paper_II_Traditional_Final.tex\#L2052-L2117}{Komorebi Paper II}.
++The polynomial perturbation bound shows that evaluating each canonical \(p_{A_\pm}\) at \(S\) in place of \(X\) costs at most \(L(t)\tau\); see \href{https://github.com/KomorebiP/The-Komorebi-Program/blob/05399dfff2f86cd319351edd090df2ff3913fe3f/papers/paper-ii/editable/traditional/Paper_II_Traditional_Final.tex\#L2212-L2280}{Komorebi Paper II, power and polynomial defect bounds}. Hence \(G_0=\sum_\pm p_{A_\pm}(S)W_\pm\) is within \(15L(t)\tau\) of the target block diagonal, whose norm is at most one. Divide by \(1+16L(t)\tau\) to get the required \(G\).
+ 
+ \section{A single tower on a common function space}
+ 

@@ -1,0 +1,481 @@
+{
+  "pass_id": "release-tooling",
+  "issues": [],
+  "resolved_issues": [
+    {
+      "id": "release-tooling-F001",
+      "lane": "correctness",
+      "title": "Workflow output argument does not match the verifier file contract",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 1.0,
+      "location": "Initial review snapshot of release/.github/workflows/verify.yml, Exact finite checks and Retain evidence steps; release/python/verify.py lines 21-22 and 73",
+      "quote": "          python3 python/verify.py --output build/python-ci",
+      "analysis": "The initial workflow passed a directory-shaped path and did not create its parent. The CLI treats --output as a JSON file, explicitly requires its parent to exist, and ends with args.output.write_text. In a clean checkout with no build directory this raises FileNotFoundError after the suites. If build already exists, it writes a file named python-ci while the original artifact path expected build/python-ci/. This was a real integration defect, not a failure of the mathematical checks.",
+      "suggested_fix": "Create the output parent and pass one JSON filename; use the same filename in artifact retention.",
+      "unit_id": null,
+      "reviewer": "release-tooling",
+      "status": "resolved",
+      "resolution": {
+        "observed_current_command": "mkdir -p build\npython3 python/verify.py --unit-tests --output build/python-ci.json",
+        "observed_current_artifact": "build/python-ci.json",
+        "workflow_sha256": "c273b9801868ac993655607593d1fe4f5aa403493576563eb9e3500ac9f7f127",
+        "verified": "Read the revised workflow lines 17-35 and ran the same verifier CLI end to end with a nonpersistent output destination. The coordinator made the edit; this reviewer made no release edits."
+      }
+    },
+    {
+      "id": "release-tooling-F002",
+      "lane": "correctness",
+      "title": "Source-preservation count does not prove inventory coverage",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 1.0,
+      "location": "Initial scripts/check_release.py lines 128-135",
+      "quote": "        if len(entries) != 126:\n            errors.append(\"source preservation record must cover all 126 supplied Lean files\")",
+      "analysis": "The original gate checked only the length of the receipt list and each listed hash. A list containing 126 copies of one existing matching file satisfied this gate while omitting 125 files. The separately counted current inventory did not connect that list to the actual inventory. This was a concrete vacuity in the coverage assertion, not evidence that the supplied receipt was fraudulent.",
+      "suggested_fix": "Require unique release_path entries and equality between their set and the actual packaged Lean file paths.",
+      "unit_id": null,
+      "reviewer": "release-tooling",
+      "status": "resolved",
+      "resolution": {
+        "code": "The checker now rejects duplicate release_path entries and compares their set with the actual Lean inventory.",
+        "verification": "Executed the exact extracted checker block against the real complete inventory (accepted), 126 copies of one correct entry (rejected for duplication and missing coverage), and one missing path (rejected for length and coverage).",
+        "current_source_sha256": "2664a2de509db05b2a19c30d0a7fda38dee6125f189c0e1df3ff1585336ca43a"
+      }
+    },
+    {
+      "id": "release-tooling-F003",
+      "lane": "claims",
+      "title": "LP replay gate did not require the advertised half-line declarations",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 0.99,
+      "location": "Initial scripts/replay_lean.py line 256 compared with docs/REPRODUCIBILITY.md Lean-on-Lebesgue-spaces paragraph",
+      "quote": "            required = {LP_FINAL}",
+      "analysis": "The documentation said the driver required the final interval and half-line declarations to appear in the axiom audit. The explicit required set contained only the positive interval declaration. The current PrintAxioms source and saved successful audit did contain the half-line declarations, so no proof failure is alleged; the advertised missing-output gate was weaker than described.",
+      "suggested_fix": "Include CommonLimits.operator_spec, CommonLimits.agrees and CommonLimits.restricts_real in the required LP theorem names, or narrow the documentation.",
+      "unit_id": null,
+      "reviewer": "release-tooling",
+      "status": "resolved",
+      "resolution": {
+        "code": "LP_REQUIRED now contains the positive interval declaration and all three named CommonLimits declarations, and the LP replay passes this set to parse_axioms.",
+        "verification": "The saved 157-record LP axiom transcript passes the strengthened parser. A synthetic interval-only transcript is rejected for missing the half-line declarations. No Lean rebuild was needed for this parser-gate check.",
+        "current_source_sha256": "23e30dbcb26e79d0e65a493b74e7ccbf7fa24d5b4675e669a3f02b042bf02041"
+      }
+    },
+    {
+      "id": "release-tooling-F004",
+      "lane": "correctness",
+      "title": "CITATION.cff contains an unsupported preferred-citation day field",
+      "severity": "moderate",
+      "type": "other",
+      "confidence": 1.0,
+      "location": "Initial release/CITATION.cff preferred-citation, line 27",
+      "quote": "  day: 7",
+      "analysis": "Validation against the complete official Citation File Format 1.2.0 draft-07 schema rejected preferred-citation.day as an additional property. The error was unique; the public author entity name was valid. An invalid CFF file can prevent citation tooling from consuming the intended metadata.",
+      "suggested_fix": "Remove day and keep the supported year/month fields; an exact supported date-published string is an optional alternative.",
+      "unit_id": null,
+      "reviewer": "release-tooling",
+      "status": "resolved",
+      "resolution": {
+        "edit": "The coordinator removed day. The exact top-level date-released remains 2026-12-07, and preferred-citation retains year/month.",
+        "verification": "The actual corrected file passed Draft7Validator with FormatChecker against the complete official CFF 1.2.0 schema, with zero errors.",
+        "before_sha256": "d6fdee56402c4277b9147cd4672311ca59b033d5104162f06176fa6f0e92980e",
+        "after_sha256": "c69d6c4f459ced4ff0b8bac86f463ead28c6cbd1554c4e45d5e9b2b743bf935b"
+      }
+    }
+  ],
+  "verdict": {
+    "outcome": "implementation and finite assertion verified in the stated range",
+    "active_defects": 0,
+    "resolved_defects": 4,
+    "statement": "The exact arithmetic implementation, eight finite suites, declared input ranges and CLI were independently read and rerun successfully. Four concrete integration, coverage, gate or metadata findings were corrected and checked. The Lean replay script passed source/import planning and targeted parser checks. The package checker was read and its coverage block was exercised without running the incomplete-package main check. The actual final CFF file validates against the official 1.2.0 schema. No actual Lean compilation or live GitHub Actions run was performed by this pass.",
+    "boundary": "Finite specimens do not establish any infinite-dimensional theorem, arbitrary tolerance/dimension result, interpolation theorem or universal complex-scalar result."
+  },
+  "source_snapshot": {
+    "root": "/workspace/scratch/c4a1e63eeab3/release",
+    "sha256": {
+      "python/exact.py": "13cad1959d4f73dfc7593bddcd51f8dceefd811288f55eb0a25143c972d64e61",
+      "python/checks.py": "1c76a63e04e8113d4926dc2061f396084c73711413584b8b1cbf7d7a4b332298",
+      "python/verify.py": "17152c2c00b50cd5484b602718f3381aef586eacbad097806e7cbbe7980822ef",
+      "python/contract.json": "ccb4dc16386f0e843c96d86969d0d45a2d87d47c8a98e211d4cea0871eb3698e",
+      "python/test_exact.py": "5236f7b72aa03e5e54df5f36dcdd4263ecd5b05760d29b6688bb1596eef11010",
+      "python/check_provenance.py": "10e7a3fffc6527e47b296878fd9cd1602050b9a66bd9b47e43513f3238c05880",
+      "python/README.md": "96e2281a91757e95e1c066588bf01b2e7750476505ba6976a088ca607690504f",
+      "scripts/replay_lean.py": "23e30dbcb26e79d0e65a493b74e7ccbf7fa24d5b4675e669a3f02b042bf02041",
+      ".github/workflows/verify.yml": "c273b9801868ac993655607593d1fe4f5aa403493576563eb9e3500ac9f7f127",
+      "scripts/check_release.py": "2664a2de509db05b2a19c30d0a7fda38dee6125f189c0e1df3ff1585336ca43a",
+      "CITATION.cff": "c69d6c4f459ced4ff0b8bac86f463ead28c6cbd1554c4e45d5e9b2b743bf935b",
+      "docs/REPRODUCIBILITY.md": "63d386354117a1553e494999f7d919070d7c7df8ab4da9c73beea85052eae5f1"
+    },
+    "four_execution_inputs_match_finite_002": true,
+    "nine_audited_files_unchanged_during_independent_cli_run": true,
+    "revision": "No Git commit is available for this extracted release; the audited version is identified by these hashes.",
+    "change_note": "After the independent finite CLI run, the coordinator strengthened the LP final-theorem gate, added/fixed the package checker, and corrected CFF metadata. Those changes were separately reviewed and probed below. The four finite execution inputs remain identical to the successful independent and bounded runs."
+  },
+  "checks": [
+    {
+      "id": "release-tooling-C001",
+      "scope": "Audit protocol and full source inspection",
+      "method": "Read the computation-audit skill and its mathematical computation checklist. Read all of exact.py (288 lines), checks.py (672 lines), verify.py (79 lines), contract.json (64 lines), test_exact.py (64 lines), replay_lean.py (286 lines), and verify.yml (88 lines in the initial snapshot), then reread the corrected workflow output lines. Read the new Python README, provenance checker, recorded v2 manifest, and relevant Lean build/axiom/dependency files.",
+      "result": "The atomic_and_python agent confirmed the eight-suite inputs were stable before the final independent reruns. No installs, source edits, full symbolic rank computations or Lean builds were attempted."
+    },
+    {
+      "id": "release-tooling-C002",
+      "scope": "Rational matrix kernel and exact radical arithmetic",
+      "method": "Traced indexing and arithmetic through Matrix.make, multiplication, application, binary powers, elimination inverse/rank, weighted norms, polynomial evaluation, and radical normalization/enclosure.",
+      "analysis": "Matrix inputs are converted to fractions.Fraction. Multiplication uses ordinary row-by-column products on column vectors. The lower Jordan shift, basis conversion and polynomial Horner order match the manuscript. All suite callers supply valid sizes and positive weights. Radical.sqrt(a/b) uses sqrt(ab)/b; square factors are extracted exactly and multiplication returns canonical square-free radicands. bounds() uses integer isqrt to enclose each root by rationals and reverses enclosure endpoints for negative coefficients. nonnegative() accepts only an exact zero or a nonnegative lower enclosure; uncertainty can fail a check but cannot certify a false inequality. Float arithmetic occurs in timing/serialization only.",
+      "result": "No floating-point weakening or incorrect normalization found in the actual finite domain."
+    },
+    {
+      "id": "release-tooling-C003",
+      "scope": "Finite population and case-count audit",
+      "method": "Compared every loop and filter with contract.json, README tables and the returned suite records.",
+      "observed_populations": [
+        {
+          "name": "weighted_matrix_endpoints",
+          "cases": 30375,
+          "derivation": "81 matrices x 3 weights x 25 vectors x 5 integer exponents; endpoint-attainment checks are additional."
+        },
+        {
+          "name": "atomic_coordinate_charts",
+          "cases": 108,
+          "derivation": "3 middle dimensions x 9 vectors x 4 integer exponents; chart conjugacy and zero-constant regression checks are additional."
+        },
+        {
+          "name": "finite_group_weights",
+          "cases": 82,
+          "derivation": "65 rational groups N=0..64 and 17 radical groups N=0..16."
+        },
+        {
+          "name": "finite_disjoint_readings",
+          "cases": 120,
+          "derivation": "6 depths x 4 exponents x 5 deterministic leaf patterns; group start N=0."
+        },
+        {
+          "name": "polynomial_perturbation_budgets",
+          "cases": 78,
+          "derivation": "3 pairs x (13 power exponents + 9 polynomial degrees), plus 12 schedule stages."
+        },
+        {
+          "name": "obstruction_regressions",
+          "cases": 356,
+          "derivation": "25 cone pairs + 17^2 commuting matrices + 1 three-copy specimen + 41 finite tail stages."
+        },
+        {
+          "name": "signed_successor",
+          "cases": 4,
+          "derivation": "d=1,2,3,4 at tau=1/3, dimensions 3,12,60,80."
+        },
+        {
+          "name": "positive_companion",
+          "cases": 3,
+          "derivation": "d=1,2,3, dimensions 4,7,13, prescribed nonuniform rational weights; d=3 includes two explicit endpoint-action examples."
+        }
+      ],
+      "result": "No hidden stride, random sample, early success exit, or empty loop was found. The README correctly warns that heterogeneous case counts should not be added into one population. All asserted coverage is finite and explicitly narrower than the general theorems."
+    },
+    {
+      "id": "release-tooling-C004",
+      "scope": "Endpoint, chart, weights and reading suites",
+      "method": "Compared tested formulas against the manuscript and reconstructed representative identities.",
+      "analysis": "The weighted endpoint suite tests the rowwise Holder bound in pth powers and separately checks endpoint attainment. The chart suite computes an actual conjugacy and inclusion, and its nonzero-constant polynomial negative test detects the middle identity. Rational group weights have survival 1/2 and sum one, including N=0. The p=1 kappa inverse 2+sqrt(2), product weights and alpha/omega identities are exact; inequalities use certified enclosures. The reading tree actually propagates earlier readings with the stage alpha mean, introduces the new reading from the first child last coordinate, carries the last reading from the second child, and includes middle mass. This is the companion recurrence rather than an assertion that merely repeats its acceptance filter.",
+      "result": "No vacuous check or wrong mathematical domain found in these suites."
+    },
+    {
+      "id": "release-tooling-C005",
+      "scope": "Signed successor and positive companion suites",
+      "method": "Traced the constructions from the ordinary coordinate definitions, not just the final equalities.",
+      "analysis": "The signed grid computes the actual cyclic basis and its inverse, verifies the intertwining with a weighted chain, and directly checks nilpotence and its exact order. At d=3,4 the degree-two conjugate pairs are represented by real rational 2x2 blocks, so no complex root is rounded. Range flags use the independently checked basis. The positive companion follows the old-index-then-copy ordering and the guard. It computes the characteristic identity, finite inverse, h(B)=Z, h(t)=0, h(U)=Y, and fixes eta before kappa. Truncating the coefficient budget at the successor dimension is valid because U and S are strictly triangular and those higher powers vanish. The kappa inequalities ensure both contraction and the polynomial perturbation budget. Reach tests explicitly span the later tail with powers starting at degree two. Endpoint examples are deliberately finite specimens; compact minimum margins are not computed.",
+      "result": "The substantive successor checks exercise d=1,2 degeneracies and the first nonzero old order-two ideal at d=3. No false claim of universal dimensions, tolerances, fields or vectors was found."
+    },
+    {
+      "id": "release-tooling-C006",
+      "scope": "Perturbation, schedule and obstruction suites",
+      "method": "Recomputed the noncommutative identity, omitted-tail envelope and exact mass interpretations.",
+      "analysis": "The power difference is compared to sum A^(k-1-i)(A-B)B^i before its norm bound, with at least one noncommuting fixture. Constant polynomials and k=0 are included. The schedule keeps the minimum of all budgets so far; for each earlier budget the remaining infinite geometric coefficient sum is bounded by budget/2^(len(deltas)+1), exactly the recorded envelope. The cone and commutant checks are explicitly sampled finite sets. The three-copy example verifies a nonzero surviving target and the vanishing of each tested higher power on the last slot. The tail example assigns rational norm-power masses; the p=3 and dual p=3/2 norm product of a tail is exactly its total mass, so no cube roots are approximated.",
+      "result": "The tested obstructions are not presented as a counterexample to the revised recurrence or as actual cancellation for every polynomial."
+    },
+    {
+      "id": "release-tooling-C007",
+      "scope": "Independent Python execution",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "python",
+            "-p",
+            "test_*.py",
+            "-v"
+          ],
+          "cwd": "/workspace/scratch/c4a1e63eeab3/release",
+          "exit_status": 0,
+          "result": "8 tests passed; 0 failures, 0 errors; 0.002 s reported by unittest."
+        },
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "-c",
+            "from checks import CHECKS; print([(f.__name__, f()[\"status\"]) for f in CHECKS])"
+          ],
+          "cwd": "/workspace/scratch/c4a1e63eeab3/release/python",
+          "exit_status": 0,
+          "result": "All eight suites returned passed."
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+            "-B",
+            "python/verify.py",
+            "--unit-tests",
+            "--output",
+            "/dev/stdout"
+          ],
+          "cwd": "/workspace/scratch/c4a1e63eeab3/release",
+          "exit_status": 0,
+          "runtime_seconds": 3.6318,
+          "result": "status=passed; 8 unit tests and all 8 suites passed; source_sha256_before equals source_sha256_after.",
+          "stdout_sha256": "6c3516d759a82a7919ccdb2544bc9264a58509e45b27e5c2e01381571de32ce9",
+          "stderr_sha256": "9133266a0223f333de0e31fb61d9103afe39ccbdc9ad50407033a687adbd9e02"
+        }
+      ],
+      "environment": {
+        "python": "3.12.16",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "machine": "x86_64"
+      },
+      "limitations": "The independent read-only reruns captured output through the tool transcript and wrote no persistent run directory. Their precise started-at timestamp and resource-limit observations were not separately retained; no fabricated observations are supplied. The delivered bounded run has a complete validated v2 manifest as described in C008."
+    },
+    {
+      "id": "release-tooling-C008",
+      "scope": "Recorded bounded-run provenance",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "python/check_provenance.py"
+          ],
+          "cwd": "/workspace/scratch/c4a1e63eeab3/release",
+          "exit_status": 0,
+          "result": "All four execution inputs and all three recorded outputs match their SHA-256 hashes."
+        },
+        {
+          "argv": [
+            "python3",
+            "-B",
+            "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+            "/workspace/scratch/c4a1e63eeab3/release/python/results/finite-002/manifest.json",
+            "--root",
+            "/workspace/scratch/c4a1e63eeab3/release"
+          ],
+          "exit_status": 0,
+          "result": "valid evidence record (run status: completed); mathematical interpretation requires review"
+        }
+      ],
+      "manifest": {
+        "path": "python/results/finite-002/manifest.json",
+        "schema_version": 2,
+        "run_status": "completed",
+        "exit_status": 0,
+        "started_at": "2026-12-07T23:01:02.777773+00:00",
+        "runtime_seconds": 3.874795,
+        "timeout_seconds": 240,
+        "cpu_seconds": 210,
+        "memory_bytes": 1073741824,
+        "max_cores": 1,
+        "max_threads": 1,
+        "max_output_bytes": 1048576,
+        "source_changes": false,
+        "git_revision": "unavailable; reported explicitly"
+      },
+      "result": "The stored run is current for the four execution inputs. Its logs and results agree with the independently rerun finite assertions; provenance validation alone was not treated as mathematical validation."
+    },
+    {
+      "id": "release-tooling-C009",
+      "scope": "Lean replay source and import planning",
+      "method": "Read the full replay script, local build configuration, PrintAxioms.lean and CheckSignedDependencies.lean. Ran both documented --plan modes without compilation or package installation.",
+      "observed_results": [
+        {
+          "command": "python3 -B scripts/replay_lean.py lp --plan",
+          "exit_status": 0,
+          "local_module_count": 103,
+          "kernel_checked": false,
+          "lean_pin": "4.34.1",
+          "mathlib_pin": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+        },
+        {
+          "command": "python3 -B scripts/replay_lean.py atomic --plan",
+          "exit_status": 0,
+          "local_module_count": 55,
+          "kernel_checked": false,
+          "lean_pin": "4.37.0-rc2",
+          "mathlib_pin": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+          "upstream_pin": "370686330be62860af62527c9f4aa1683fb56afe"
+        }
+      ],
+      "analysis": "The replay checks manifest/toolchain pins, the active compiler version, exact installed dependency revisions and tracked cleanliness. It removes inherited Lean search paths before invoking Lake; the atomic replay places freshly compiled local modules first in its controlled path and orders imports topologically. It refuses a nonempty atomic output directory. The local sources are scanned outside nested comments/strings for unproved declaration tokens. Final theorem axiom output is required, all printed axiom names are checked against the three allowed foundations, and both signed-grid dependency checks must appear. Failure commands raise and the recorded status cannot remain passed. LP cache scope has 89 named Mathlib imports; atomic scope includes the umbrella Mathlib import.",
+      "result": "No meaningful source/CLI mismatch found in the Lean replay path. Source planning is accurately labelled kernel_checked=false. Actual compiler/cache/network replay and live CI remain unexecuted in this pass."
+    },
+    {
+      "id": "release-tooling-C010",
+      "scope": "Axiom parser and comment scanner negative probes",
+      "method": "Imported the replay module without running main, then supplied small in-memory parser fixtures. No source files or output directories were created.",
+      "results": {
+        "standard_axioms_accepted": true,
+        "no_axioms_message_accepted": true,
+        "nonstandard_sorryAx_rejected": true,
+        "required_final_theorem_missing_rejected": true,
+        "nested_comments_and_string_tokens_removed": true
+      },
+      "result": "The checks are not satisfied by an arbitrary successful command or an incomplete axiom transcript."
+    },
+    {
+      "id": "release-tooling-C011",
+      "scope": "GitHub Actions integration",
+      "method": "Compared workflow command arguments and retained paths against the actual parser and result writer. Read all jobs and the pinned Lean commands.",
+      "result": "The initial Python output-path defect is preserved as resolved issue F001. The current workflow creates build/, requests --unit-tests and writes/retains build/python-ci.json. LP and atomic jobs call real replay modes, not --plan. Atomic checkout selects the exact pinned commit. Each primary command failure propagates to its job; evidence upload uses always().",
+      "limitation": "No live GitHub Actions run, remote action-commit availability check, toolchain download, or LaTeX package installation was performed. The previously in-progress package checker is now present and has been reviewed separately in C012-C014."
+    },
+    {
+      "id": "release-tooling-C012",
+      "scope": "Full package-checker read and proof-source path correspondence",
+      "inputs": "scripts/check_release.py, actual LP/atomic status receipts, docs/REPRODUCIBILITY.md",
+      "method": "Read the full initial 199-line checker and the subsequent inventory-coverage additions. Imported the module without invoking main. Checked the module-name conversion and matching hashes directly against both actual receipt files.",
+      "observed_correspondence": [
+        {
+          "mode": "lp",
+          "receipt_status": "passed",
+          "kernel_checked_in_receipt": true,
+          "source_hashes": 103,
+          "unmatched_paths_or_hashes": [],
+          "axiom_records": 157
+        },
+        {
+          "mode": "atomic",
+          "receipt_status": "passed",
+          "kernel_checked_in_receipt": true,
+          "source_hashes": 55,
+          "unmatched_paths_or_hashes": [],
+          "axiom_records": 63
+        }
+      ],
+      "analysis": "Replacing dots in module identifiers by path separators resolves the actual source files correctly in the two source roots. The package checker limits its claim to inventories, local links and receipt/source correspondence. It does not claim to compile Lean, rerun mathematical tests or authenticate websites. Its inline Markdown link checker strips URL fragments for file resolution, decodes URL escaping, resolves relative paths, and rejects files outside the release tree; archival/review snapshots are intentionally excluded. The supplied live link syntax is covered by this implementation. It does not validate remote links, heading-fragment names or all forms of reference-style Markdown.",
+      "result": "The in-progress missing-script observation is closed. Full main() execution is left to the coordinator after final root documents, visual receipt and reconciliation are assembled; no package-wide success is claimed here."
+    },
+    {
+      "id": "release-tooling-C013",
+      "scope": "Nonvacuous preservation coverage and strengthened final theorem gate",
+      "method": "Executed the exact extracted preservation block with in-memory receipt alternatives and the actual 126 Lean paths. Invoked the revised axiom parser on saved LP audit output and a deliberately incomplete in-memory transcript.",
+      "results": {
+        "complete_inventory_errors": [],
+        "126_duplicates_errors": [
+          "duplicate paths in the source preservation record",
+          "source preservation paths do not equal the packaged Lean inventory"
+        ],
+        "one_path_missing_errors": [
+          "source preservation record must cover all 126 packaged Lean files",
+          "source preservation paths do not equal the packaged Lean inventory"
+        ],
+        "saved_LP_audit_accepted": true,
+        "saved_LP_axiom_records": 157,
+        "interval_only_transcript_rejected": true,
+        "required_declarations": [
+          "KomorebiLp.PositiveTheorem.positive_simultaneous_lp",
+          "KomorebiLp.CommonLimits.operator_spec",
+          "KomorebiLp.CommonLimits.agrees",
+          "KomorebiLp.CommonLimits.restricts_real"
+        ]
+      },
+      "result": "Both reported gate weaknesses are fixed and verified without changing proof sources or installing/rebuilding Lean."
+    },
+    {
+      "id": "release-tooling-C014",
+      "scope": "Official CFF 1.2.0 schema validation",
+      "method": "Retrieved all 1,882 source lines from the official tagged schema, reconstructed and parsed the complete JSON without missing lines, validated the schema itself, loaded CITATION.cff with PyYAML, and ran jsonschema.Draft7Validator with FormatChecker. No schema package was installed and no schema file was written.",
+      "official_schema_source": "https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json",
+      "schema_id": "https://citation-file-format.github.io/1.2.0/schema.json",
+      "schema_draft": "http://json-schema.org/draft-07/schema",
+      "schema_canonical_json_sha256": "bc9c680cafb80e7e3a133fd2b1af7eb25cb19e240fee51427d12c50989c3385d",
+      "software": {
+        "PyYAML": "6.0.3",
+        "jsonschema": "4.26.0"
+      },
+      "initial_result": {
+        "valid": false,
+        "error_path": [
+          "preferred-citation"
+        ],
+        "error": "Additional properties are not allowed ('day' was unexpected)"
+      },
+      "final_result": {
+        "valid": true,
+        "errors": [],
+        "cff_sha256": "c69d6c4f459ced4ff0b8bac86f463ead28c6cbd1554c4e45d5e9b2b743bf935b",
+        "authors": [
+          {
+            "name": "Komorebi P."
+          }
+        ],
+        "preferred_citation_authors": [
+          {
+            "name": "Komorebi P."
+          }
+        ],
+        "date_released": "2026-12-07",
+        "preferred_citation_date_fields": {
+          "year": 2026,
+          "month": 12
+        },
+        "fabricated_identifiers": "No DOI, repository URL or publication URL was added."
+      },
+      "result": "The actual corrected metadata file is schema-valid and retains the exact public author name."
+    }
+  ],
+  "pending_scope": [],
+  "failures": [
+    {
+      "kind": "corrected finding",
+      "issue_id": "release-tooling-F001",
+      "current_status": "resolved and independently checked"
+    },
+    {
+      "kind": "corrected finding",
+      "issue_id": "release-tooling-F002",
+      "current_status": "resolved and independently checked"
+    },
+    {
+      "kind": "corrected finding",
+      "issue_id": "release-tooling-F003",
+      "current_status": "resolved and independently checked"
+    },
+    {
+      "kind": "corrected finding",
+      "issue_id": "release-tooling-F004",
+      "current_status": "resolved and independently checked"
+    }
+  ],
+  "write_scope": "Only review/passes/release-tooling.json was written by this reviewer. All audited release files were read-only; bytecode writing was disabled for independent Python runs.",
+  "independent_cli_run_source_snapshot": {
+    "python/exact.py": "13cad1959d4f73dfc7593bddcd51f8dceefd811288f55eb0a25143c972d64e61",
+    "python/checks.py": "1c76a63e04e8113d4926dc2061f396084c73711413584b8b1cbf7d7a4b332298",
+    "python/verify.py": "17152c2c00b50cd5484b602718f3381aef586eacbad097806e7cbbe7980822ef",
+    "python/contract.json": "ccb4dc16386f0e843c96d86969d0d45a2d87d47c8a98e211d4cea0871eb3698e",
+    "python/test_exact.py": "5236f7b72aa03e5e54df5f36dcdd4263ecd5b05760d29b6688bb1596eef11010",
+    "python/check_provenance.py": "10e7a3fffc6527e47b296878fd9cd1602050b9a66bd9b47e43513f3238c05880",
+    "python/README.md": "96e2281a91757e95e1c066588bf01b2e7750476505ba6976a088ca607690504f",
+    "scripts/replay_lean.py": "3a1cc2246741db73ee587e4725d34a1b8ed461780c5e65d1f2a5dbedf210562b",
+    ".github/workflows/verify.yml": "c273b9801868ac993655607593d1fe4f5aa403493576563eb9e3500ac9f7f127"
+  },
+  "remaining_verification_limits": [
+    "The package checker main entry point has not been run by this pass while final documents and receipts are still being assembled. The coordinator will run it on the completed package.",
+    "No live GitHub Actions execution, fresh Lean compilation, compiler/cache installation or remote workflow-action authentication was performed by this reviewer.",
+    "The finite Python assertions have exactly the enumerated domains; no universal or infinite-dimensional conclusion is inferred from passing tests."
+  ]
+}

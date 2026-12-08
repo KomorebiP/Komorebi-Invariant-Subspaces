@@ -1,0 +1,88 @@
+name: Verify manuscript, Python, and Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finite-and-manuscripts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check the reviewed release snapshot
+        run: python3 scripts/check_release.py
+      - name: Exact finite checks
+        run: |
+          mkdir -p build
+          python3 python/verify.py --unit-tests --output build/python-ci.json
+      - name: Install document build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Build the unified manuscript
+        run: python3 scripts/build_manuscripts.py --engine latexmk
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: finite-and-manuscript-evidence
+          path: |
+            build/python-ci.json
+            verification/current/*build*
+            verification/current/package-check.json
+            manuscript/*.pdf
+
+  lean-lp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned elan launcher
+        run: |
+          curl --fail --location https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz --output "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Pinned Lebesgue replay and axiom audit
+        run: python3 scripts/replay_lean.py lp --logs build/lean-lp-ci
+      - name: Retain proof evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-lp-evidence
+          path: |
+            build/lean-lp-ci/*.json
+            build/lean-lp-ci/*.log
+
+  lean-atomic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned elan launcher
+        run: |
+          curl --fail --location https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz --output "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the exact atomic upstream
+        run: |
+          git init "$RUNNER_TEMP/transitive-operators"
+          git -C "$RUNNER_TEMP/transitive-operators" remote add origin https://github.com/CoolRmal/transitive-operators.git
+          git -C "$RUNNER_TEMP/transitive-operators" fetch --depth 1 origin 370686330be62860af62527c9f4aa1683fb56afe
+          git -C "$RUNNER_TEMP/transitive-operators" checkout --detach FETCH_HEAD
+      - name: Pinned atomic replay and axiom audit
+        run: python3 scripts/replay_lean.py atomic --lin-project "$RUNNER_TEMP/transitive-operators" --logs build/lean-atomic-ci
+      - name: Retain proof evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-atomic-evidence
+          path: |
+            build/lean-atomic-ci/*.json
+            build/lean-atomic-ci/*.log

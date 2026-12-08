@@ -1,0 +1,163 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+
+lake build
+✔ [3058/3060] Built KomorebiLp.CommonLimits (22s)
+✔ [3059/3060] Built KomorebiLp (19s)
+Build completed successfully (3060 jobs).
+
+lake env lean PrintAxioms.lean
+'KomorebiLp.Multipliers.clear_one_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.RealBlocks.charpoly_companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.RealBlocks.conjugate_factor' depends on axioms: [propext, Quot.sound]
+'KomorebiLp.RealBlocks.homogenize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.RealBlocks.homogenize_multiset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.RealBlocks.pow_eq_zero_of_mapped_multiplier_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KomorebiLp.RealBlocks.lower_block_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.RealBlocks.pow_eq_zero_of_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Seams.advance_crossing' depends on axioms: [propext, Quot.sound]
+'KomorebiLp.Reach.first_coefficient_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Reach.stationary_indices' depends on axioms: [propext, Quot.sound]
+'KomorebiLp.Reach.convolution_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Fibers.good_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Fibers.mean_pairing_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Fibers.dual_rpow_bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Fibers.dual_infty_bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Limit.norm_aeval_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Limit.noInvariant_of_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Limit.noInvariant_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Limit.dense_orbit_of_noInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Decay.geometric_tower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Decay.spectralRadius_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Dyadic.volume_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Dyadic.cell_bisect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerCertificate.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.lp_of_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.SmallFactors.clear_all_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.SmallFactors.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.RootPairs.root_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.MultiplierProduct.exists_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TriangularBasis.exists_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.GridShape.grid_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Sewing.exists_small_cyclic_seam_of_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.SlotOperators.norm_replicate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.SlotOperators.norm_gap_three_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Wiring.entry_below_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Wiring.first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Wiring.last_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Wiring.norm_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Wiring.commute_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Split.endpoint_in_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Split.split_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Propagation.split_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.StepSpace.norm_step_equal_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicStages.dyadicEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicStages.dyadicChart_refine_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicStages.normalization_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicDense.dense_growing_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DenseApprox.stage_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DenseApprox.norming_vector_in_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Ambient.amplify_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Ambient.Representation.ambientAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Ambient.Representation.norm_ambient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Assembler.StageEstimates.exists_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.dyadic_approximants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.halfLineLp_of_stage_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Truncated.extend_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Truncated.evaluate_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.OrderedBlocks.exists_ordered_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.OrderedBlocks.charpoly_map_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.OrderedBlocks.nilpotent_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.OrderedBlocks.matrix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.OrderedBlocks.last_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.MatrixAction.ringHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.Banded.action_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.MultiplierBlock.exists_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CyclicBasis.exists_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CyclicReach.reach_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.UniformReach.endpoint_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.FiniteCoupling.sew_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.FiniteCoupling.endpoint_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.FiniteCoupling.exists_coupled_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CoefficientBudget.exists_coefficient_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CoefficientBudget.square_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.FiniteSplit.norm_endpoints_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.FiniteSplit.exists_split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicLayout.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicLayout.flatten_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicWiring.include_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicWiring.repeatStage_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AmbientTails.embedding_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.AmbientTails.embedding_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerBlock.Step.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerSchedule.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerSchedule.split_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerSplitting.split_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicTower.op_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicTower.exists_norm_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicTower.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.ScalarFiber.dual_bad_mass_of_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.BinaryObservers.avg_restrict_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.BinaryObservers.avg_project_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.BinaryObservers.assemble_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.BottomObservers.bad_mass_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerObservers.uniform_right_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerObservers.leaf_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerObservers.lift_good_pairings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.TowerSelection.reach_at_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.HalfLineResult.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.HalfLineResult.exists_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.UnitTransfer.toHalfLine_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.UnitTransfer.noInvariant_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.all_finite_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonMatrix.realAction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonMatrix.norm_realAction_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonSlots.conjugate_slot_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonMultiplier.ordered_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonCyclic.basis_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonSuccessor.exists_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonSuccessor.Step.realizeStep_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonBudget.exists_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonReach.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonStageReach.uniform_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonSchedule.states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonTower.stages_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonTower.exists_shared_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicMatrixValues.action_in_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.DyadicMatrixValues.chart_actions_real_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.JointDensity.compact_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.JointDensity.joint_render' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CompatibleLimits.operator_limit_ae_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonLimits.operator_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonLimits.op_render' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonLimits.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KomorebiLp.CommonLimits.restricts_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Positive unit-interval extension, finite Lean support
+The same pinned toolchain completed lake build successfully (3061 jobs).
+lake env lean PrintAxioms.lean completed all 129 declarations without sorryAx.
+The four new declarations are in KomorebiLp.WeightedEndpoints.
+The positive unit-interval limit theorem is verified by the written proof.
+
+Positive unit-interval norm limit and weak-* continuity checkpoint
+The same pinned toolchain completed lake build successfully (3089 jobs).
+lake env lean PrintAxioms.lean audited 145 declarations without sorryAx.
+The weighted successor, finite-depth splitting, concrete positive norm limit,
+and actual integral preadjoint pairing all use only propext, Classical.choice,
+and Quot.sound. The public norm-limit statement is
+KomorebiLp.PositiveWeakLimit.exists_common_weakly_continuous_limit.
+The orbit-separation argument for this construction remains a written proof.
+
+Full positive simultaneous theorem, 2026-12-07
+Public theorem: KomorebiLp.PositiveTheorem.positive_simultaneous_lp
+Lean 4.34.1 with Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
+PositiveTheorem.lean SHA-256: 2850e11910e0b3a5254b59df1c536b1e2b4bed1f74d586fb8832e0687a27c534
+lake build completed successfully (3239 jobs).
+lake env lean PrintAxioms.lean audited 157 declarations without sorryAx.
+'KomorebiLp.PositiveTheorem.positive_simultaneous_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source self-review checked the adaptive error budget, finite-p separation of arbitrary
+continuous functionals, the integral L1 preadjoint and weak-* orbit test at infinity,
+and the real restriction and real-polynomial transfer. The combined theorem includes
+compatibility across exponents and fields, positivity, contractivity and spectral radius zero.

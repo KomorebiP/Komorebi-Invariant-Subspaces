@@ -1,0 +1,17 @@
+RUN endpoint_checks
+PASS weighted_matrix_endpoints: 30375 stated cases
+RUN chart_checks
+PASS atomic_coordinate_charts: 108 stated cases
+RUN weight_checks
+PASS finite_group_weights: 82 stated cases
+RUN disjointness_checks
+PASS finite_disjoint_readings: 120 stated cases
+RUN perturbation_checks
+PASS polynomial_perturbation_budgets: 78 stated cases
+RUN obstruction_checks
+PASS obstruction_regressions: 356 stated cases
+RUN signed_successor_checks
+PASS signed_successor: 4 stated cases
+RUN positive_companion_checks
+PASS positive_companion: 3 stated cases
+RESULT passed; 8 completed check groups

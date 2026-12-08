@@ -1,0 +1,74 @@
+{
+  "checked_at_utc": "2026-12-07T23:28:46.124660+00:00",
+  "status": "failed",
+  "scope": "Package inventory, live local links, and recorded source correspondence. No Lean compilation, mathematical rerun, or external website authentication.",
+  "checker_sha256": "c6c9eb7420018cb9d5dbc5a69d1ba4910b5d9e14430bd85762cc77037b6485b9",
+  "checks": [
+    {
+      "name": "required_files",
+      "status": "passed",
+      "errors": [],
+      "count": 42
+    },
+    {
+      "name": "local_markdown_links",
+      "status": "failed",
+      "errors": [
+        "RELEASE_STATUS.md: unresolved local link verification/current/package-check.json",
+        "docs/FINAL_REVIEW.md: unresolved local link ../verification/current/package-check.json"
+      ],
+      "links_checked": 97
+    },
+    {
+      "name": "manuscript_authorship",
+      "status": "passed",
+      "errors": [],
+      "author": "Komorebi P."
+    },
+    {
+      "name": "lean_inventory",
+      "status": "passed",
+      "errors": [],
+      "count": 126
+    },
+    {
+      "name": "recorded_lean_lp",
+      "status": "passed",
+      "errors": [],
+      "sources": 103,
+      "axiom_records": 157
+    },
+    {
+      "name": "recorded_lean_atomic",
+      "status": "passed",
+      "errors": [],
+      "sources": 55,
+      "axiom_records": 63
+    },
+    {
+      "name": "packaged_lean_source_preservation",
+      "status": "passed",
+      "errors": [],
+      "files": 126
+    },
+    {
+      "name": "recorded_finite_checks",
+      "status": "passed",
+      "errors": [],
+      "suites": 8,
+      "arithmetic_benchmarks": 8
+    },
+    {
+      "name": "recorded_pdf_builds",
+      "status": "passed",
+      "errors": [],
+      "manuscripts": 3
+    },
+    {
+      "name": "collected_pdf_correspondence",
+      "status": "passed",
+      "errors": [],
+      "parts": 3
+    }
+  ]
+}

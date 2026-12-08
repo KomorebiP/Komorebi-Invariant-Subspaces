@@ -1,0 +1,95 @@
+{
+  "checked_at_utc": "2026-12-08T00:09:10.416529+00:00",
+  "review_date_america_chicago": "2026-12-07",
+  "status": "passed",
+  "source": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+  "source_sha256": "bd38f0a5a08d3a2bc989465e00fd45cf2793388d83895fa2960d30c66456efa2",
+  "pdf": "manuscript/Komorebi_Invariant_Subspaces_Complete.pdf",
+  "pdf_sha256": "83a99917ee49f59156f7824d849196919ae258db2924d1c7041fef3e31736705",
+  "pages": 23,
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "full_size_pages_inspected": [
+    1,
+    16,
+    21,
+    23
+  ],
+  "method": "Rendered every page at 1.2 scale. Visually inspected all 23 pages on four contact sheets and the listed pages separately at full rendered size. Also checked extracted text boxes against each page boundary.",
+  "checks": [
+    "Title, author, abstract, and contents layout",
+    "Continuous section, theorem, figure, and page numbering",
+    "Displayed formulas, figures, tables, and section transitions",
+    "Long Lean identifiers and pinned-reference wrapping",
+    "Final bibliography and page margins"
+  ],
+  "out_of_page_text_boxes": 0,
+  "bookmarks": [
+    [
+      1,
+      "Introduction",
+      2
+    ],
+    [
+      1,
+      "The weighted finite successor",
+      3
+    ],
+    [
+      1,
+      "Realization on the unit interval",
+      6
+    ],
+    [
+      1,
+      "Density of the polynomial orbits",
+      8
+    ],
+    [
+      1,
+      "Compatible operators on the half-line",
+      10
+    ],
+    [
+      1,
+      "Operators on atomic sequence spaces",
+      14
+    ],
+    [
+      1,
+      "Realification and weak star transfer",
+      20
+    ],
+    [
+      1,
+      "Proof dependencies and verification",
+      21
+    ]
+  ],
+  "pdf_author": "Komorebi P.",
+  "findings": [],
+  "scope": "Visual layout review of the exact packaged PDF. Mathematical integration and proof-content coverage are recorded separately."
+}

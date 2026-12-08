@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-07T23:23:58.160811+00:00",
+  "engine": "tectonic",
+  "status": "passed",
+  "files": [
+    {
+      "source": "manuscript/Komorebi_Invariant_Subspaces.tex",
+      "source_sha256": "8a7569c0b1c8f6fca6698b895ed5f91a65c9ddb400824585c97bd1d9e972f200",
+      "returncode": 0,
+      "layout_or_reference_warnings": [],
+      "status": "passed",
+      "pdf": "manuscript/Komorebi_Invariant_Subspaces.pdf",
+      "pdf_sha256": "d11ba47691f1af8bb927a89c4cc7fd09e39908e3071732a2e37726167b84c55f",
+      "pdf_size_bytes": 136595
+    },
+    {
+      "source": "manuscript/Komorebi_Atomic_Sequence_Spaces.tex",
+      "source_sha256": "12fe52182e5cff8706da54e25f7afde2f85d498e44eb37189f4ab6ead7f4bada",
+      "returncode": 0,
+      "layout_or_reference_warnings": [],
+      "status": "passed",
+      "pdf": "manuscript/Komorebi_Atomic_Sequence_Spaces.pdf",
+      "pdf_sha256": "6085053c47ef7485c2303d394b4de309167821ffaac876bbea926f0489234420",
+      "pdf_size_bytes": 87908
+    },
+    {
+      "source": "manuscript/Komorebi_Coupled_Nilpotent_Blocks.tex",
+      "source_sha256": "624e72f78494acae75c7e39e436b25e7c94f6260d45990d3ab0da4b846286ec7",
+      "returncode": 0,
+      "layout_or_reference_warnings": [],
+      "status": "passed",
+      "pdf": "manuscript/Komorebi_Coupled_Nilpotent_Blocks.pdf",
+      "pdf_sha256": "501744c588b3decd251b032441c7cafc22738c43e521e209368a8ec7a4c2746c",
+      "pdf_size_bytes": 81538
+    }
+  ],
+  "scope": "Compilation and log checks; visual inspection is recorded separately."
+}

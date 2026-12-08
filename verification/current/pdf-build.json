@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-08T00:26:43.334161+00:00",
+  "engine": "latexmk",
+  "status": "passed",
+  "files": [
+    {
+      "source": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+      "source_sha256": "dcb403af660655ed540237cb6a27e4d614c22d523acd87c7cf534592c6c061da",
+      "returncode": 0,
+      "layout_or_reference_warnings": [],
+      "status": "passed",
+      "pdf": "manuscript/Komorebi_Invariant_Subspaces_Complete.pdf",
+      "pdf_sha256": "71f395d3cdccafd3d67574fcbbb950a01f30779d992e421f591cb6eb21ee9c05",
+      "pdf_size_bytes": 518920
+    }
+  ],
+  "scope": "Compilation and log checks; visual inspection is recorded separately."
+}
