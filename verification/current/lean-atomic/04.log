@@ -1,0 +1,385 @@
+✔ [3/10] Built Cache.Cli (309ms)
+✔ [5/10] Built Cache.Lean (313ms)
+✔ [11/64] Built Cache.Env (244ms)
+✔ [13/64] Built Cache.Cli:c.o (384ms)
+✔ [14/64] Built Cache.Lean:c.o (402ms)
+✔ [15/64] Built Cache.Env:c.o (161ms)
+✔ [16/64] Built Cache.Infra (279ms)
+✔ [18/64] Built Batteries.Tactic.OpenPrivate (742ms)
+✔ [20/64] Built Cache.Location (287ms)
+✔ [22/64] Built Cache.Infra:c.o (201ms)
+✔ [23/64] Built Cache.Location:c.o (221ms)
+✔ [24/64] Built Cache.IO (915ms)
+✔ [26/64] Built Batteries.Tactic.OpenPrivate:c.o (899ms)
+✔ [27/64] Built Cache.Hashing (428ms)
+✔ [29/64] Built Cache.Hashing:c.o (512ms)
+✔ [30/64] Built Cache.IO:c.o (1.6s)
+✔ [31/64] Built Cache.Requests (1.5s)
+✔ [33/64] Built Cache.Marker (199ms)
+✔ [35/64] Built Cache.Marker:c.o (141ms)
+✔ [36/64] Built Cache.Upload.Curl (250ms)
+✔ [38/64] Built Cache.Upload.Rclone (309ms)
+✔ [40/64] Built Cache.Query (362ms)
+✔ [42/64] Built Cache.Upload.Azure (326ms)
+✔ [44/64] Built Cache.Upload.Curl:c.o (324ms)
+✔ [45/64] Built Cache.Upload.Rclone:c.o (348ms)
+✔ [46/64] Built Cache.Upload.Azure:c.o (154ms)
+✔ [47/64] Built Cache.Query:c.o (377ms)
+✔ [48/64] Built Cache.Upload.S3 (489ms)
+✔ [50/64] Built Cache.Warning (503ms)
+✔ [52/64] Built Cache.Upload.Defs (243ms)
+✔ [54/64] Built Cache.Upload.S3:c.o (324ms)
+✔ [55/64] Built Cache.Warning:c.o (303ms)
+✔ [56/64] Built Cache.Upload (138ms)
+✔ [58/64] Built Cache.Upload.Defs:c.o (136ms)
+✔ [59/64] Built Cache.Upload:c.o (94ms)
+✔ [60/64] Built Cache.Main (601ms)
+✔ [62/64] Built Cache.Requests:c.o (2.5s)
+✔ [63/64] Built Cache.Main:c.o (858ms)
+✔ [64/64] Built cache:exe (1.8s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 9165 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+
+Downloaded: 1 file(s) [attempted 1/9165 = 0%, 9 KB/s][K
+Downloaded: 36 file(s) [attempted 36/9165 = 0%, 14 KB/s][K
+Downloaded: 52 file(s) [attempted 52/9165 = 0%, 84 KB/s][K
+Downloaded: 57 file(s) [attempted 57/9165 = 0%, 65 KB/s][K
+Downloaded: 102 file(s) [attempted 102/9165 = 1%, 379 KB/s][K
+Downloaded: 150 file(s) [attempted 150/9165 = 1%, 31 KB/s][K
+Downloaded: 155 file(s) [attempted 155/9165 = 1%, 734 KB/s][K
+Downloaded: 187 file(s) [attempted 187/9165 = 2%, 76 KB/s][K
+Downloaded: 205 file(s) [attempted 205/9165 = 2%, 625 KB/s][K
+Downloaded: 235 file(s) [attempted 235/9165 = 2%, 31 KB/s][K
+Downloaded: 258 file(s) [attempted 258/9165 = 2%, 293 KB/s][K
+Downloaded: 299 file(s) [attempted 299/9165 = 3%, 264 KB/s][K
+Downloaded: 306 file(s) [attempted 306/9165 = 3%, 139 KB/s][K
+Downloaded: 324 file(s) [attempted 324/9165 = 3%, 322 KB/s][K
+Downloaded: 363 file(s) [attempted 363/9165 = 3%, 196 KB/s][K
+Downloaded: 411 file(s) [attempted 411/9165 = 4%, 313 KB/s][K
+Downloaded: 418 file(s) [attempted 418/9165 = 4%, 29 KB/s][K
+Downloaded: 448 file(s) [attempted 448/9165 = 4%, 148 KB/s][K
+Downloaded: 468 file(s) [attempted 468/9165 = 5%, 165 KB/s][K
+Downloaded: 496 file(s) [attempted 496/9165 = 5%, 412 KB/s][K
+Downloaded: 523 file(s) [attempted 523/9165 = 5%, 635 KB/s][K
+Downloaded: 541 file(s) [attempted 541/9165 = 5%, 56 KB/s][K
+Downloaded: 580 file(s) [attempted 580/9165 = 6%, 350 KB/s][K
+Downloaded: 592 file(s) [attempted 592/9165 = 6%, 108 KB/s][K
+Downloaded: 630 file(s) [attempted 630/9165 = 6%, 106 KB/s][K
+Downloaded: 642 file(s) [attempted 642/9165 = 7%, 160 KB/s][K
+Downloaded: 688 file(s) [attempted 688/9165 = 7%, 161 KB/s][K
+Downloaded: 697 file(s) [attempted 697/9165 = 7%, 123 KB/s][K
+Downloaded: 740 file(s) [attempted 740/9165 = 8%, 114 KB/s][K
+Downloaded: 749 file(s) [attempted 749/9165 = 8%, 65 KB/s][K
+Downloaded: 791 file(s) [attempted 791/9165 = 8%, 69 KB/s][K
+Downloaded: 804 file(s) [attempted 804/9165 = 8%, 251 KB/s][K
+Downloaded: 847 file(s) [attempted 847/9165 = 9%, 45 KB/s][K
+Downloaded: 850 file(s) [attempted 850/9165 = 9%, 97 KB/s][K
+Downloaded: 884 file(s) [attempted 884/9165 = 9%, 46 KB/s][K
+Downloaded: 898 file(s) [attempted 898/9165 = 9%, 293 KB/s][K
+Downloaded: 941 file(s) [attempted 941/9165 = 10%, 144 KB/s][K
+Downloaded: 964 file(s) [attempted 964/9165 = 10%, 894 KB/s][K
+Downloaded: 1001 file(s) [attempted 1001/9165 = 10%, 294 KB/s][K
+Downloaded: 1017 file(s) [attempted 1017/9165 = 11%, 57 KB/s][K
+Downloaded: 1060 file(s) [attempted 1060/9165 = 11%, 86 KB/s][K
+Downloaded: 1081 file(s) [attempted 1081/9165 = 11%, 168 KB/s][K
+Downloaded: 1115 file(s) [attempted 1115/9165 = 12%, 117 KB/s][K
+Downloaded: 1133 file(s) [attempted 1133/9165 = 12%, 31 KB/s][K
+Downloaded: 1174 file(s) [attempted 1174/9165 = 12%, 205 KB/s][K
+Downloaded: 1193 file(s) [attempted 1193/9165 = 13%, 291 KB/s][K
+Downloaded: 1231 file(s) [attempted 1231/9165 = 13%, 388 KB/s][K
+Downloaded: 1275 file(s) [attempted 1275/9165 = 13%, 64 KB/s][K
+Downloaded: 1282 file(s) [attempted 1282/9165 = 13%, 499 KB/s][K
+Downloaded: 1330 file(s) [attempted 1330/9165 = 14%, 287 KB/s][K
+Downloaded: 1339 file(s) [attempted 1339/9165 = 14%, 192 KB/s][K
+Downloaded: 1380 file(s) [attempted 1380/9165 = 15%, 334 KB/s][K
+Downloaded: 1396 file(s) [attempted 1396/9165 = 15%, 68 KB/s][K
+Downloaded: 1432 file(s) [attempted 1432/9165 = 15%, 584 KB/s][K
+Downloaded: 1450 file(s) [attempted 1450/9165 = 15%, 31 KB/s][K
+Downloaded: 1487 file(s) [attempted 1487/9165 = 16%, 254 KB/s][K
+Downloaded: 1501 file(s) [attempted 1501/9165 = 16%, 48 KB/s][K
+Downloaded: 1540 file(s) [attempted 1540/9165 = 16%, 908 KB/s][K
+Downloaded: 1544 file(s) [attempted 1544/9165 = 16%, 987 KB/s][K
+Downloaded: 1592 file(s) [attempted 1592/9165 = 17%, 337 KB/s][K
+Downloaded: 1595 file(s) [attempted 1595/9165 = 17%, 857 KB/s][K
+Downloaded: 1633 file(s) [attempted 1633/9165 = 17%, 92 KB/s][K
+Downloaded: 1656 file(s) [attempted 1656/9165 = 18%, 737 KB/s][K
+Downloaded: 1670 file(s) [attempted 1670/9165 = 18%, 492 KB/s][K
+Downloaded: 1709 file(s) [attempted 1709/9165 = 18%, 327 KB/s][K
+Downloaded: 1729 file(s) [attempted 1729/9165 = 18%, 342 KB/s][K
+Downloaded: 1770 file(s) [attempted 1770/9165 = 19%, 433 KB/s][K
+Downloaded: 1793 file(s) [attempted 1793/9165 = 19%, 56 KB/s][K
+Downloaded: 1828 file(s) [attempted 1828/9165 = 19%, 295 KB/s][K
+Downloaded: 1862 file(s) [attempted 1862/9165 = 20%, 107 KB/s][K
+Downloaded: 1882 file(s) [attempted 1882/9165 = 20%, 236 KB/s][K
+Downloaded: 1928 file(s) [attempted 1928/9165 = 21%, 386 KB/s][K
+Downloaded: 1933 file(s) [attempted 1933/9165 = 21%, 189 KB/s][K
+Downloaded: 1978 file(s) [attempted 1978/9165 = 21%, 127 KB/s][K
+Downloaded: 1983 file(s) [attempted 1983/9165 = 21%, 362 KB/s][K
+Downloaded: 2017 file(s) [attempted 2017/9165 = 22%, 247 KB/s][K
+Downloaded: 2033 file(s) [attempted 2033/9165 = 22%, 114 KB/s][K
+Downloaded: 2058 file(s) [attempted 2058/9165 = 22%, 257 KB/s][K
+Downloaded: 2086 file(s) [attempted 2086/9165 = 22%, 255 KB/s][K
+Downloaded: 2106 file(s) [attempted 2106/9165 = 22%, 278 KB/s][K
+Downloaded: 2145 file(s) [attempted 2145/9165 = 23%, 323 KB/s][K
+Downloaded: 2186 file(s) [attempted 2186/9165 = 23%, 803 KB/s][K
+Downloaded: 2202 file(s) [attempted 2202/9165 = 24%, 940 KB/s][K
+Downloaded: 2250 file(s) [attempted 2250/9165 = 24%, 266 KB/s][K
+Downloaded: 2277 file(s) [attempted 2277/9165 = 24%, 267 KB/s][K
+Downloaded: 2305 file(s) [attempted 2305/9165 = 25%, 135 KB/s][K
+Downloaded: 2339 file(s) [attempted 2339/9165 = 25%, 113 KB/s][K
+Downloaded: 2355 file(s) [attempted 2355/9165 = 25%, 823 KB/s][K
+Downloaded: 2371 file(s) [attempted 2371/9165 = 25%, 141 KB/s][K
+Downloaded: 2405 file(s) [attempted 2405/9165 = 26%, 28 KB/s][K
+Downloaded: 2453 file(s) [attempted 2453/9165 = 26%, 722 KB/s][K
+Downloaded: 2465 file(s) [attempted 2465/9165 = 26%, 53 KB/s][K
+Downloaded: 2513 file(s) [attempted 2513/9165 = 27%, 33 KB/s][K
+Downloaded: 2517 file(s) [attempted 2517/9165 = 27%, 237 KB/s][K
+Downloaded: 2558 file(s) [attempted 2558/9165 = 27%, 218 KB/s][K
+Downloaded: 2570 file(s) [attempted 2570/9165 = 28%, 268 KB/s][K
+Downloaded: 2602 file(s) [attempted 2602/9165 = 28%, 188 KB/s][K
+Downloaded: 2624 file(s) [attempted 2624/9165 = 28%, 369 KB/s][K
+Downloaded: 2640 file(s) [attempted 2640/9165 = 28%, 51 KB/s][K
+Downloaded: 2684 file(s) [attempted 2684/9165 = 29%, 487 KB/s][K
+Downloaded: 2704 file(s) [attempted 2704/9165 = 29%, 293 KB/s][K
+Downloaded: 2739 file(s) [attempted 2739/9165 = 29%, 86 KB/s][K
+Downloaded: 2784 file(s) [attempted 2784/9165 = 30%, 363 KB/s][K
+Downloaded: 2789 file(s) [attempted 2789/9165 = 30%, 408 KB/s][K
+Downloaded: 2823 file(s) [attempted 2823/9165 = 30%, 223 KB/s][K
+Downloaded: 2841 file(s) [attempted 2841/9165 = 30%, 130 KB/s][K
+Downloaded: 2867 file(s) [attempted 2867/9165 = 31%, 40 KB/s][K
+Downloaded: 2894 file(s) [attempted 2894/9165 = 31%, 597 KB/s][K
+Downloaded: 2921 file(s) [attempted 2921/9165 = 31%, 82 KB/s][K
+Downloaded: 2944 file(s) [attempted 2944/9165 = 32%, 155 KB/s][K
+Downloaded: 2976 file(s) [attempted 2976/9165 = 32%, 108 KB/s][K
+Downloaded: 2994 file(s) [attempted 2994/9165 = 32%, 504 KB/s][K
+Downloaded: 3010 file(s) [attempted 3010/9165 = 32%, 237 KB/s][K
+Downloaded: 3052 file(s) [attempted 3052/9165 = 33%, 165 KB/s][K
+Downloaded: 3077 file(s) [attempted 3077/9165 = 33%, 43 KB/s][K
+Downloaded: 3104 file(s) [attempted 3104/9165 = 33%, 382 KB/s][K
+Downloaded: 3111 file(s) [attempted 3111/9165 = 33%, 576 KB/s][K
+Downloaded: 3157 file(s) [attempted 3157/9165 = 34%, 365 KB/s][K
+Downloaded: 3161 file(s) [attempted 3161/9165 = 34%, 124 KB/s][K
+Downloaded: 3207 file(s) [attempted 3207/9165 = 34%, 337 KB/s][K
+Downloaded: 3211 file(s) [attempted 3211/9165 = 35%, 744 KB/s][K
+Downloaded: 3237 file(s) [attempted 3237/9165 = 35%, 423 KB/s][K
+Downloaded: 3266 file(s) [attempted 3266/9165 = 35%, 157 KB/s][K
+Downloaded: 3296 file(s) [attempted 3296/9165 = 35%, 379 KB/s][K
+Downloaded: 3319 file(s) [attempted 3319/9165 = 36%, 102 KB/s][K
+Downloaded: 3355 file(s) [attempted 3355/9165 = 36%, 264 KB/s][K
+Downloaded: 3369 file(s) [attempted 3369/9165 = 36%, 644 KB/s][K
+Downloaded: 3396 file(s) [attempted 3396/9165 = 37%, 153 KB/s][K
+Downloaded: 3421 file(s) [attempted 3421/9165 = 37%, 181 KB/s][K
+Downloaded: 3463 file(s) [attempted 3463/9165 = 37%, 102 KB/s][K
+Downloaded: 3474 file(s) [attempted 3474/9165 = 37%, 153 KB/s][K
+Downloaded: 3495 file(s) [attempted 3495/9165 = 38%, 745 KB/s][K
+Downloaded: 3536 file(s) [attempted 3536/9165 = 38%, 214 KB/s][K
+Downloaded: 3568 file(s) [attempted 3568/9165 = 38%, 160 KB/s][K
+Downloaded: 3593 file(s) [attempted 3593/9165 = 39%, 312 KB/s][K
+Downloaded: 3629 file(s) [attempted 3629/9165 = 39%, 299 KB/s][K
+Downloaded: 3654 file(s) [attempted 3654/9165 = 39%, 1092 KB/s][K
+Downloaded: 3693 file(s) [attempted 3693/9165 = 40%, 218 KB/s][K
+Downloaded: 3709 file(s) [attempted 3709/9165 = 40%, 234 KB/s][K
+Downloaded: 3750 file(s) [attempted 3750/9165 = 40%, 583 KB/s][K
+Downloaded: 3753 file(s) [attempted 3753/9165 = 40%, 85 KB/s][K
+Downloaded: 3755 file(s) [attempted 3755/9165 = 40%, 16 KB/s][K
+Downloaded: 3789 file(s) [attempted 3789/9165 = 41%, 70 KB/s][K
+Downloaded: 3830 file(s) [attempted 3830/9165 = 41%, 111 KB/s][K
+Downloaded: 3855 file(s) [attempted 3855/9165 = 42%, 559 KB/s][K
+Downloaded: 3897 file(s) [attempted 3897/9165 = 42%, 400 KB/s][K
+Downloaded: 3906 file(s) [attempted 3906/9165 = 42%, 718 KB/s][K
+Downloaded: 3931 file(s) [attempted 3931/9165 = 42%, 199 KB/s][K
+Downloaded: 3954 file(s) [attempted 3954/9165 = 43%, 316 KB/s][K
+Downloaded: 3986 file(s) [attempted 3986/9165 = 43%, 236 KB/s][K
+Downloaded: 4008 file(s) [attempted 4008/9165 = 43%, 50 KB/s][K
+Downloaded: 4049 file(s) [attempted 4049/9165 = 44%, 200 KB/s][K
+Downloaded: 4061 file(s) [attempted 4061/9165 = 44%, 55 KB/s][K
+Downloaded: 4102 file(s) [attempted 4102/9165 = 44%, 252 KB/s][K
+Downloaded: 4129 file(s) [attempted 4129/9165 = 45%, 325 KB/s][K
+Downloaded: 4155 file(s) [attempted 4155/9165 = 45%, 351 KB/s][K
+Downloaded: 4184 file(s) [attempted 4184/9165 = 45%, 1094 KB/s][K
+Downloaded: 4218 file(s) [attempted 4218/9165 = 46%, 385 KB/s][K
+Downloaded: 4250 file(s) [attempted 4250/9165 = 46%, 239 KB/s][K
+Downloaded: 4271 file(s) [attempted 4271/9165 = 46%, 240 KB/s][K
+Downloaded: 4309 file(s) [attempted 4309/9165 = 47%, 214 KB/s][K
+Downloaded: 4324 file(s) [attempted 4324/9165 = 47%, 123 KB/s][K
+Downloaded: 4353 file(s) [attempted 4353/9165 = 47%, 69 KB/s][K
+Downloaded: 4387 file(s) [attempted 4387/9165 = 47%, 15 KB/s][K
+Downloaded: 4422 file(s) [attempted 4422/9165 = 48%, 38 KB/s][K
+Downloaded: 4449 file(s) [attempted 4449/9165 = 48%, 26 KB/s][K
+Downloaded: 4488 file(s) [attempted 4488/9165 = 48%, 650 KB/s][K
+Downloaded: 4513 file(s) [attempted 4513/9165 = 49%, 58 KB/s][K
+Downloaded: 4553 file(s) [attempted 4553/9165 = 49%, 127 KB/s][K
+Downloaded: 4563 file(s) [attempted 4563/9165 = 49%, 432 KB/s][K
+Downloaded: 4595 file(s) [attempted 4595/9165 = 50%, 317 KB/s][K
+Downloaded: 4616 file(s) [attempted 4616/9165 = 50%, 232 KB/s][K
+Downloaded: 4657 file(s) [attempted 4657/9165 = 50%, 17 KB/s][K
+Downloaded: 4682 file(s) [attempted 4682/9165 = 51%, 58 KB/s][K
+Downloaded: 4709 file(s) [attempted 4709/9165 = 51%, 61 KB/s][K
+Downloaded: 4732 file(s) [attempted 4732/9165 = 51%, 542 KB/s][K
+Downloaded: 4767 file(s) [attempted 4767/9165 = 52%, 46 KB/s][K
+Downloaded: 4796 file(s) [attempted 4796/9165 = 52%, 121 KB/s][K
+Downloaded: 4817 file(s) [attempted 4817/9165 = 52%, 278 KB/s][K
+Downloaded: 4846 file(s) [attempted 4846/9165 = 52%, 125 KB/s][K
+Downloaded: 4874 file(s) [attempted 4874/9165 = 53%, 157 KB/s][K
+Downloaded: 4899 file(s) [attempted 4899/9165 = 53%, 105 KB/s][K
+Downloaded: 4924 file(s) [attempted 4924/9165 = 53%, 871 KB/s][K
+Downloaded: 4933 file(s) [attempted 4933/9165 = 53%, 62 KB/s][K
+Downloaded: 4977 file(s) [attempted 4977/9165 = 54%, 24 KB/s][K
+Downloaded: 4988 file(s) [attempted 4988/9165 = 54%, 25 KB/s][K
+Downloaded: 5025 file(s) [attempted 5025/9165 = 54%, 556 KB/s][K
+Downloaded: 5029 file(s) [attempted 5029/9165 = 54%, 297 KB/s][K
+Downloaded: 5077 file(s) [attempted 5077/9165 = 55%, 241 KB/s][K
+Downloaded: 5079 file(s) [attempted 5079/9165 = 55%, 41 KB/s][K
+Downloaded: 5130 file(s) [attempted 5130/9165 = 55%, 340 KB/s][K
+Downloaded: 5175 file(s) [attempted 5175/9165 = 56%, 734 KB/s][K
+Downloaded: 5182 file(s) [attempted 5182/9165 = 56%, 55 KB/s][K
+Downloaded: 5228 file(s) [attempted 5228/9165 = 57%, 458 KB/s][K
+Downloaded: 5239 file(s) [attempted 5239/9165 = 57%, 196 KB/s][K
+Downloaded: 5283 file(s) [attempted 5283/9165 = 57%, 102 KB/s][K
+Downloaded: 5296 file(s) [attempted 5296/9165 = 57%, 75 KB/s][K
+Downloaded: 5335 file(s) [attempted 5335/9165 = 58%, 327 KB/s][K
+Downloaded: 5353 file(s) [attempted 5353/9165 = 58%, 228 KB/s][K
+Downloaded: 5385 file(s) [attempted 5385/9165 = 58%, 56 KB/s][K
+Downloaded: 5408 file(s) [attempted 5408/9165 = 59%, 93 KB/s][K
+Downloaded: 5436 file(s) [attempted 5436/9165 = 59%, 326 KB/s][K
+Downloaded: 5461 file(s) [attempted 5461/9165 = 59%, 13 KB/s][K
+Downloaded: 5490 file(s) [attempted 5490/9165 = 59%, 164 KB/s][K
+Downloaded: 5506 file(s) [attempted 5506/9165 = 60%, 96 KB/s][K
+Downloaded: 5541 file(s) [attempted 5541/9165 = 60%, 565 KB/s][K
+Downloaded: 5557 file(s) [attempted 5557/9165 = 60%, 27 KB/s][K
+Downloaded: 5593 file(s) [attempted 5593/9165 = 61%, 262 KB/s][K
+Downloaded: 5641 file(s) [attempted 5641/9165 = 61%, 378 KB/s][K
+Downloaded: 5643 file(s) [attempted 5643/9165 = 61%, 410 KB/s][K
+Downloaded: 5694 file(s) [attempted 5694/9165 = 62%, 513 KB/s][K
+Downloaded: 5714 file(s) [attempted 5714/9165 = 62%, 139 KB/s][K
+Downloaded: 5755 file(s) [attempted 5755/9165 = 62%, 538 KB/s][K
+Downloaded: 5792 file(s) [attempted 5792/9165 = 63%, 786 KB/s][K
+Downloaded: 5803 file(s) [attempted 5803/9165 = 63%, 79 KB/s][K
+Downloaded: 5828 file(s) [attempted 5828/9165 = 63%, 217 KB/s][K
+Downloaded: 5851 file(s) [attempted 5851/9165 = 63%, 118 KB/s][K
+Downloaded: 5883 file(s) [attempted 5883/9165 = 64%, 484 KB/s][K
+Downloaded: 5915 file(s) [attempted 5915/9165 = 64%, 514 KB/s][K
+Downloaded: 5947 file(s) [attempted 5947/9165 = 64%, 535 KB/s][K
+Downloaded: 5968 file(s) [attempted 5968/9165 = 65%, 239 KB/s][K
+Downloaded: 6009 file(s) [attempted 6009/9165 = 65%, 400 KB/s][K
+Downloaded: 6019 file(s) [attempted 6019/9165 = 65%, 30 KB/s][K
+Downloaded: 6059 file(s) [attempted 6059/9165 = 66%, 648 KB/s][K
+Downloaded: 6109 file(s) [attempted 6109/9165 = 66%, 56 KB/s][K
+Downloaded: 6123 file(s) [attempted 6123/9165 = 66%, 122 KB/s][K
+Downloaded: 6162 file(s) [attempted 6162/9165 = 67%, 208 KB/s][K
+Downloaded: 6176 file(s) [attempted 6176/9165 = 67%, 93 KB/s][K
+Downloaded: 6219 file(s) [attempted 6219/9165 = 67%, 80 KB/s][K
+Downloaded: 6223 file(s) [attempted 6223/9165 = 67%, 126 KB/s][K
+Downloaded: 6260 file(s) [attempted 6260/9165 = 68%, 226 KB/s][K
+Downloaded: 6271 file(s) [attempted 6271/9165 = 68%, 586 KB/s][K
+Downloaded: 6319 file(s) [attempted 6319/9165 = 68%, 51 KB/s][K
+Downloaded: 6333 file(s) [attempted 6333/9165 = 69%, 103 KB/s][K
+Downloaded: 6358 file(s) [attempted 6358/9165 = 69%, 104 KB/s][K
+Downloaded: 6383 file(s) [attempted 6383/9165 = 69%, 71 KB/s][K
+Downloaded: 6434 file(s) [attempted 6434/9165 = 70%, 666 KB/s][K
+Downloaded: 6466 file(s) [attempted 6466/9165 = 70%, 260 KB/s][K
+Downloaded: 6484 file(s) [attempted 6484/9165 = 70%, 420 KB/s][K
+Downloaded: 6498 file(s) [attempted 6498/9165 = 70%, 146 KB/s][K
+Downloaded: 6536 file(s) [attempted 6536/9165 = 71%, 119 KB/s][K
+Downloaded: 6550 file(s) [attempted 6550/9165 = 71%, 71 KB/s][K
+Downloaded: 6589 file(s) [attempted 6589/9165 = 71%, 184 KB/s][K
+Downloaded: 6600 file(s) [attempted 6600/9165 = 72%, 491 KB/s][K
+Downloaded: 6646 file(s) [attempted 6646/9165 = 72%, 169 KB/s][K
+Downloaded: 6655 file(s) [attempted 6655/9165 = 72%, 118 KB/s][K
+Downloaded: 6699 file(s) [attempted 6699/9165 = 73%, 627 KB/s][K
+Downloaded: 6710 file(s) [attempted 6710/9165 = 73%, 572 KB/s][K
+Downloaded: 6744 file(s) [attempted 6744/9165 = 73%, 166 KB/s][K
+Downloaded: 6762 file(s) [attempted 6762/9165 = 73%, 5891 KB/s][K
+Downloaded: 6790 file(s) [attempted 6790/9165 = 74%, 254 KB/s][K
+Downloaded: 6822 file(s) [attempted 6822/9165 = 74%, 2094 KB/s][K
+Downloaded: 6845 file(s) [attempted 6845/9165 = 74%, 737 KB/s][K
+Downloaded: 6874 file(s) [attempted 6874/9165 = 75%, 214 KB/s][K
+Downloaded: 6890 file(s) [attempted 6890/9165 = 75%, 174 KB/s][K
+Downloaded: 6927 file(s) [attempted 6927/9165 = 75%, 632 KB/s][K
+Downloaded: 6947 file(s) [attempted 6947/9165 = 75%, 23 KB/s][K
+Downloaded: 6979 file(s) [attempted 6979/9165 = 76%, 52 KB/s][K
+Downloaded: 7000 file(s) [attempted 7000/9165 = 76%, 457 KB/s][K
+Downloaded: 7036 file(s) [attempted 7036/9165 = 76%, 116 KB/s][K
+Downloaded: 7052 file(s) [attempted 7052/9165 = 76%, 25 KB/s][K
+Downloaded: 7096 file(s) [attempted 7096/9165 = 77%, 292 KB/s][K
+Downloaded: 7105 file(s) [attempted 7105/9165 = 77%, 211 KB/s][K
+Downloaded: 7147 file(s) [attempted 7147/9165 = 77%, 239 KB/s][K
+Downloaded: 7151 file(s) [attempted 7151/9165 = 78%, 723 KB/s][K
+Downloaded: 7183 file(s) [attempted 7183/9165 = 78%, 141 KB/s][K
+Downloaded: 7201 file(s) [attempted 7201/9165 = 78%, 296 KB/s][K
+Downloaded: 7226 file(s) [attempted 7226/9165 = 78%, 112 KB/s][K
+Downloaded: 7251 file(s) [attempted 7251/9165 = 79%, 1387 KB/s][K
+Downloaded: 7295 file(s) [attempted 7295/9165 = 79%, 96 KB/s][K
+Downloaded: 7306 file(s) [attempted 7306/9165 = 79%, 268 KB/s][K
+Downloaded: 7349 file(s) [attempted 7349/9165 = 80%, 291 KB/s][K
+Downloaded: 7358 file(s) [attempted 7358/9165 = 80%, 41 KB/s][K
+Downloaded: 7402 file(s) [attempted 7402/9165 = 80%, 475 KB/s][K
+Downloaded: 7413 file(s) [attempted 7413/9165 = 80%, 29 KB/s][K
+Downloaded: 7452 file(s) [attempted 7452/9165 = 81%, 563 KB/s][K
+Downloaded: 7464 file(s) [attempted 7464/9165 = 81%, 224 KB/s][K
+Downloaded: 7509 file(s) [attempted 7509/9165 = 81%, 296 KB/s][K
+Downloaded: 7523 file(s) [attempted 7523/9165 = 82%, 121 KB/s][K
+Downloaded: 7559 file(s) [attempted 7559/9165 = 82%, 631 KB/s][K
+Downloaded: 7575 file(s) [attempted 7575/9165 = 82%, 448 KB/s][K
+Downloaded: 7621 file(s) [attempted 7621/9165 = 83%, 352 KB/s][K
+Downloaded: 7628 file(s) [attempted 7628/9165 = 83%, 310 KB/s][K
+Downloaded: 7671 file(s) [attempted 7671/9165 = 83%, 585 KB/s][K
+Downloaded: 7706 file(s) [attempted 7706/9165 = 84%, 81 KB/s][K
+Downloaded: 7724 file(s) [attempted 7724/9165 = 84%, 18 KB/s][K
+Downloaded: 7742 file(s) [attempted 7742/9165 = 84%, 77 KB/s][K
+Downloaded: 7783 file(s) [attempted 7783/9165 = 84%, 150 KB/s][K
+Downloaded: 7827 file(s) [attempted 7827/9165 = 85%, 433 KB/s][K
+Downloaded: 7838 file(s) [attempted 7838/9165 = 85%, 201 KB/s][K
+Downloaded: 7879 file(s) [attempted 7879/9165 = 85%, 100 KB/s][K
+Downloaded: 7891 file(s) [attempted 7891/9165 = 86%, 602 KB/s][K
+Downloaded: 7911 file(s) [attempted 7911/9165 = 86%, 46 KB/s][K
+Downloaded: 7945 file(s) [attempted 7945/9165 = 86%, 62 KB/s][K
+Downloaded: 7984 file(s) [attempted 7984/9165 = 87%, 294 KB/s][K
+Downloaded: 7993 file(s) [attempted 7993/9165 = 87%, 114 KB/s][K
+Downloaded: 8025 file(s) [attempted 8025/9165 = 87%, 129 KB/s][K
+Downloaded: 8050 file(s) [attempted 8050/9165 = 87%, 244 KB/s][K
+Downloaded: 8091 file(s) [attempted 8091/9165 = 88%, 40 KB/s][K
+Downloaded: 8112 file(s) [attempted 8112/9165 = 88%, 457 KB/s][K
+Downloaded: 8146 file(s) [attempted 8146/9165 = 88%, 761 KB/s][K
+Downloaded: 8162 file(s) [attempted 8162/9165 = 89%, 257 KB/s][K
+Downloaded: 8201 file(s) [attempted 8201/9165 = 89%, 77 KB/s][K
+Downloaded: 8213 file(s) [attempted 8213/9165 = 89%, 286 KB/s][K
+Downloaded: 8258 file(s) [attempted 8258/9165 = 90%, 42 KB/s][K
+Downloaded: 8265 file(s) [attempted 8265/9165 = 90%, 139 KB/s][K
+Downloaded: 8311 file(s) [attempted 8311/9165 = 90%, 275 KB/s][K
+Downloaded: 8320 file(s) [attempted 8320/9165 = 90%, 45 KB/s][K
+Downloaded: 8356 file(s) [attempted 8356/9165 = 91%, 278 KB/s][K
+Downloaded: 8370 file(s) [attempted 8370/9165 = 91%, 217 KB/s][K
+Downloaded: 8393 file(s) [attempted 8393/9165 = 91%, 90 KB/s][K
+Downloaded: 8425 file(s) [attempted 8425/9165 = 91%, 26 KB/s][K
+Downloaded: 8455 file(s) [attempted 8455/9165 = 92%, 92 KB/s][K
+Downloaded: 8480 file(s) [attempted 8480/9165 = 92%, 68 KB/s][K
+Downloaded: 8518 file(s) [attempted 8518/9165 = 92%, 169 KB/s][K
+Downloaded: 8530 file(s) [attempted 8530/9165 = 93%, 23 KB/s][K
+Downloaded: 8557 file(s) [attempted 8557/9165 = 93%, 150 KB/s][K
+Downloaded: 8587 file(s) [attempted 8587/9165 = 93%, 343 KB/s][K
+Downloaded: 8626 file(s) [attempted 8626/9165 = 94%, 234 KB/s][K
+Downloaded: 8637 file(s) [attempted 8637/9165 = 94%, 453 KB/s][K
+Downloaded: 8685 file(s) [attempted 8685/9165 = 94%, 38 KB/s][K
+Downloaded: 8694 file(s) [attempted 8694/9165 = 94%, 82 KB/s][K
+Downloaded: 8735 file(s) [attempted 8735/9165 = 95%, 37 KB/s][K
+Downloaded: 8761 file(s) [attempted 8761/9165 = 95%, 148 KB/s][K
+Downloaded: 8799 file(s) [attempted 8799/9165 = 96%, 316 KB/s][K
+Downloaded: 8847 file(s) [attempted 8847/9165 = 96%, 445 KB/s][K
+Downloaded: 8882 file(s) [attempted 8882/9165 = 96%, 87 KB/s][K
+Downloaded: 8902 file(s) [attempted 8902/9165 = 97%, 86 KB/s][K
+Downloaded: 8923 file(s) [attempted 8923/9165 = 97%, 151 KB/s][K
+Downloaded: 8952 file(s) [attempted 8952/9165 = 97%, 201 KB/s][K
+Downloaded: 8966 file(s) [attempted 8966/9165 = 97%, 15 KB/s][K
+Downloaded: 9005 file(s) [attempted 9005/9165 = 98%, 381 KB/s][K
+Downloaded: 9031 file(s) [attempted 9031/9165 = 98%, 50 KB/s][K
+Downloaded: 9057 file(s) [attempted 9057/9165 = 98%, 136 KB/s][K
+Downloaded: 9080 file(s) [attempted 9080/9165 = 99%, 130 KB/s][K
+Downloaded: 9112 file(s) [attempted 9112/9165 = 99%, 663 KB/s][K
+Downloaded: 9142 file(s) [attempted 9142/9165 = 99%, 76 KB/s][K
+Downloaded: 9162 file(s) [attempted 9162/9165 = 99%, 381 KB/s][K
+Downloaded: 9165 file(s) [attempted 9165/9165 = 100%, 381 KB/s][K
+Still decompressing downloaded files...
+Decompressed 9165 file(s)
+Already decompressed 9165 file(s)

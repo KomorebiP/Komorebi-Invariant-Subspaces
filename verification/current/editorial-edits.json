@@ -1,0 +1,464 @@
+{
+  "status": "passed",
+  "scope": "Title, date-line, punctuation and prose-only editing; exact math expression comparison is syntactic, not a new proof audit.",
+  "base": "verification/archived/release-1.1.0/manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+  "base_sha256": "bd38f0a5a08d3a2bc989465e00fd45cf2793388d83895fa2960d30c66456efa2",
+  "source": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+  "source_sha256": "dcb403af660655ed540237cb6a27e4d614c22d523acd87c7cf534592c6c061da",
+  "body_math_expression_count": 1259,
+  "body_math_expressions_identical": true,
+  "reference_and_diagram_tokens_identical": true,
+  "hunks": [
+    {
+      "start": 16,
+      "end": 17,
+      "before": [
+        "\\hypersetup{pdftitle={Dense polynomial orbits and invariant subspaces on Lebesgue and sequence spaces},\n"
+      ],
+      "after": [
+        "\\hypersetup{pdftitle={Counterexamples to the invariant subspace problem on ell(p), c0, Lp(0,1), and Lp(0,infinity): all finite exponents over both scalar fields, with weak-star endpoints},\n"
+      ]
+    },
+    {
+      "start": 40,
+      "end": 42,
+      "before": [
+        "\\title{Dense polynomial orbits and invariant subspaces\\\\\n",
+        "on Lebesgue and sequence spaces}\n"
+      ],
+      "after": [
+        "\\title{Counterexamples to the invariant subspace problem\\\\\n",
+        "on \\(\\ell^p\\), \\(c_0\\), \\(L^p(0,1)\\), and \\(L^p(0,\\infty)\\)\\\\[.4em]\n",
+        "{\\large All finite exponents over both scalar fields, with weak-star endpoints}}\n"
+      ]
+    },
+    {
+      "start": 43,
+      "end": 44,
+      "before": [
+        "\\date{December 7, 2026\\\\[.3em]{\\small Unified manuscript edition, version 1.1.0}}\n"
+      ],
+      "after": [
+        "\\date{December 7, 2026}\n"
+      ]
+    },
+    {
+      "start": 52,
+      "end": 53,
+      "before": [
+        "weak star topology at infinity; the latter operator is weak star\n"
+      ],
+      "after": [
+        "weak star topology at infinity. The operator at infinity is weak star\n"
+      ]
+    },
+    {
+      "start": 54,
+      "end": 56,
+      "before": [
+        "\\(L^\\infty\\) norms simultaneously. We then give a signed coupled-block\n",
+        "construction of a compatible family on real and complex\n"
+      ],
+      "after": [
+        "\\(L^\\infty\\) norms simultaneously. We then use signed coupled blocks to construct a compatible family\n",
+        "on real and complex\n"
+      ]
+    },
+    {
+      "start": 61,
+      "end": 62,
+      "before": [
+        "with their finite interpolation and alternative dense-power inputs\n"
+      ],
+      "after": [
+        "with their finite interpolation and alternative inputs for dense powers\n"
+      ]
+    },
+    {
+      "start": 191,
+      "end": 192,
+      "before": [
+        "Sections~\\ref{sec:positive-finite}--\\ref{sec:pair} prove the positive\n"
+      ],
+      "after": [
+        "Sections~\\ref{sec:positive-finite} through~\\ref{sec:pair} prove the positive\n"
+      ]
+    },
+    {
+      "start": 201,
+      "end": 202,
+      "before": [
+        "chosen-\\(p\\) unit ball \\(\\mathcal I_1(t)\\) of\n"
+      ],
+      "after": [
+        "unit ball at a fixed \\(p\\), denoted \\(\\mathcal I_1(t)\\), in\n"
+      ]
+    },
+    {
+      "start": 207,
+      "end": 208,
+      "before": [
+        "finite matrices on their limiting spaces; those realizations are\n"
+      ],
+      "after": [
+        "finite matrices on their limiting spaces. These realizations are\n"
+      ]
+    },
+    {
+      "start": 744,
+      "end": 745,
+      "before": [
+        "here is signed; no positivity assertion is made.\n"
+      ],
+      "after": [
+        "here is signed. No positivity assertion is made.\n"
+      ]
+    },
+    {
+      "start": 747,
+      "end": 748,
+      "before": [
+        "There is one sequence of real matrices whose operator-norm limits, on a common set of dyadic step functions, give compatible contractions \\(T_p\\) on \\(L^p(0,\\infty;\\mathbb F)\\) for every \\(1\\le p<\\infty\\) and \\(\\mathbb F=\\mathbb R,\\mathbb C\\). Each \\(T_p\\) is quasinilpotent and every nonzero vector is cyclic over its scalar field. In particular, each real and complex \\(L^p(0,1)\\) admits such an operator, and so does every separable infinite-dimensional real Hilbert space.\n"
+      ],
+      "after": [
+        "There is one sequence of real matrices whose limits in operator norm, on a common set of dyadic step functions, give compatible contractions \\(T_p\\) on \\(L^p(0,\\infty;\\mathbb F)\\) for every \\(1\\le p<\\infty\\) and \\(\\mathbb F=\\mathbb R,\\mathbb C\\). Each \\(T_p\\) is quasinilpotent and every nonzero vector is cyclic over its scalar field. In particular, each real and complex \\(L^p(0,1)\\) admits such an operator, and so does every separable infinite-dimensional real Hilbert space.\n"
+      ]
+    },
+    {
+      "start": 815,
+      "end": 816,
+      "before": [
+        "The polynomial perturbation bound shows that evaluating each canonical \\(p_{A_\\pm}\\) at \\(S\\) in place of \\(X\\) costs at most \\(L(t)\\tau\\); see \\cite[power and polynomial defect bounds]{paperii}. Hence \\(G_0=\\sum_\\pm p_{A_\\pm}(S)W_\\pm\\) is within \\(15L(t)\\tau\\) of the target block diagonal, whose norm is at most one. Divide by \\(1+16L(t)\\tau\\) to get the required \\(G\\).\n"
+      ],
+      "after": [
+        "The polynomial perturbation bound shows that evaluating each canonical \\(p_{A_\\pm}\\) at \\(S\\) in place of \\(X\\) costs at most \\(L(t)\\tau\\) (see \\cite[power and polynomial defect bounds]{paperii}). Hence \\(G_0=\\sum_\\pm p_{A_\\pm}(S)W_\\pm\\) is within \\(15L(t)\\tau\\) of the target block diagonal, whose norm is at most one. Divide by \\(1+16L(t)\\tau\\) to get the required \\(G\\).\n"
+      ]
+    },
+    {
+      "start": 839,
+      "end": 840,
+      "before": [
+        "These are the summable-tail estimates in each \\(L^p\\) operator norm; see also \\cite[Theorem~KS71]{space}. Vector-norm convergence implies convergence in measure for the images of every step function, so the limits for different exponents agree there. For an input in two spaces, \\(P_nx\\) approximates it in both norms, which proves agreement on the intersection. Complex limits restrict to the real ones.\n"
+      ],
+      "after": [
+        "These estimates bound the summable tails in each \\(L^p\\) operator norm (see also \\cite[Theorem~KS71]{space}). Convergence in norm implies convergence in measure for the images of every step function, so the limits for different exponents agree there. For an input in two spaces, \\(P_nx\\) approximates it in both norms, which proves agreement on the intersection. Complex limits restrict to the real ones.\n"
+      ]
+    },
+    {
+      "start": 858,
+      "end": 859,
+      "before": [
+        "since \\(2^{1/q}/2=2^{-1/p}\\). For a prescribed terminal choice such as \\(+\\), expectations of nonnegative quantities over the other choices are at most twice their full-path expectations.\n"
+      ],
+      "after": [
+        "since \\(2^{1/q}/2=2^{-1/p}\\). For a prescribed terminal choice such as \\(+\\), expectations of nonnegative quantities over the other choices are at most twice their expectations over all paths.\n"
+      ]
+    },
+    {
+      "start": 897,
+      "end": 898,
+      "before": [
+        "The real Hilbert-space assertion follows from the \\(p=2\\) case and\n"
+      ],
+      "after": [
+        "The assertion for real Hilbert spaces follows from the \\(p=2\\) case and\n"
+      ]
+    },
+    {
+      "start": 908,
+      "end": 910,
+      "before": [
+        "on the counting-measure space \\(\\ell^p(\\mathbb N;\\mathbb F)\\) for which\n",
+        "every nonzero vector has a norm-dense polynomial orbit. The same\n"
+      ],
+      "after": [
+        "on the sequence space \\(\\ell^p(\\mathbb N;\\mathbb F)\\), with counting measure, for which\n",
+        "the polynomial orbit of every nonzero vector is dense in norm. The same\n"
+      ]
+    },
+    {
+      "start": 917,
+      "end": 919,
+      "before": [
+        "Sections~\\ref{sec:halfline-grid}--\\ref{sec:halfline-finite} and the\n",
+        "weighted recurrent-target method of CoolRmal~\\cite{lin}. Its finite\n"
+      ],
+      "after": [
+        "Sections~\\ref{sec:halfline-grid} through~\\ref{sec:halfline-finite} and the\n",
+        "weighted method of CoolRmal with recurrent targets~\\cite{lin}. Its finite\n"
+      ]
+    },
+    {
+      "start": 957,
+      "end": 958,
+      "before": [
+        "first- and last-slot projections, respectively. With the grid basis and tiny\n"
+      ],
+      "after": [
+        "projections onto the first and last slots, respectively. With the grid basis and tiny\n"
+      ]
+    },
+    {
+      "start": 979,
+      "end": 980,
+      "before": [
+        "The signed grid and endpoint actions were established in Sections~\\ref{sec:halfline-grid}--\\ref{sec:halfline-finite}.\n"
+      ],
+      "after": [
+        "The signed grid and endpoint actions were established in Sections~\\ref{sec:halfline-grid} through~\\ref{sec:halfline-finite}.\n"
+      ]
+    },
+    {
+      "start": 1032,
+      "end": 1033,
+      "before": [
+        "Write \\(\\pi_{N,m}:E_m\\to E_N\\) for repeated last-slot projection. Choose\n"
+      ],
+      "after": [
+        "Write \\(\\pi_{N,m}:E_m\\to E_N\\) for repeated projection onto the last slot. Choose\n"
+      ]
+    },
+    {
+      "start": 1104,
+      "end": 1105,
+      "before": [
+        "the ordinary test-ball error at most \\(e_m/2\\) and the auxiliary\n"
+      ],
+      "after": [
+        "the error on the ordinary test ball at most \\(e_m/2\\) and the auxiliary\n"
+      ]
+    },
+    {
+      "start": 1107,
+      "end": 1108,
+      "before": [
+        "using the block-diagonal auxiliary norm of the exact lift and making\n"
+      ],
+      "after": [
+        "using the auxiliary norm for the block diagonal of the exact lift and making\n"
+      ]
+    },
+    {
+      "start": 1145,
+      "end": 1146,
+      "before": [
+        "At stage \\(m\\), all right-hand side budgets through \\(n=m\\) are known.\n"
+      ],
+      "after": [
+        "At stage \\(m\\), all budgets on the right side through \\(n=m\\) are known.\n"
+      ]
+    },
+    {
+      "start": 1169,
+      "end": 1170,
+      "before": [
+        "actual-coordinate truncation and choose the canonical \\(q_j\\)\n"
+      ],
+      "after": [
+        "truncation in the actual coordinates and choose the canonical \\(q_j\\)\n"
+      ]
+    },
+    {
+      "start": 1187,
+      "end": 1188,
+      "before": [
+        "coordinates. This is the polynomial-orbit comparison required by the\n"
+      ],
+      "after": [
+        "coordinates. This is the comparison of polynomial orbits required by the\n"
+      ]
+    },
+    {
+      "start": 1267,
+      "end": 1268,
+      "before": [
+        "by the weighted arithmetic-mean bound. For nonzero \\(x\\), some\n"
+      ],
+      "after": [
+        "by the inequality for the weighted arithmetic mean. For nonzero \\(x\\), some\n"
+      ]
+    },
+    {
+      "start": 1278,
+      "end": 1279,
+      "before": [
+        "construction at \\(p=3\\) using the standard counting-measure norm.\n"
+      ],
+      "after": [
+        "construction at \\(p=3\\) using the standard norm for counting measure.\n"
+      ]
+    },
+    {
+      "start": 1302,
+      "end": 1303,
+      "before": [
+        "rational finite-support target \\(b\\), choose its arbitrarily late\n"
+      ],
+      "after": [
+        "rational target of finite support \\(b\\), choose its arbitrarily late\n"
+      ]
+    },
+    {
+      "start": 1312,
+      "end": 1314,
+      "before": [
+        "The finite-exponent constructions choose their operators separately\n",
+        "for each sequence-space norm and scalar field. The remaining\n"
+      ],
+      "after": [
+        "The constructions at finite exponents choose their operators separately\n",
+        "for each sequence space norm and each scalar field. The remaining\n"
+      ]
+    },
+    {
+      "start": 1418,
+      "end": 1421,
+      "before": [
+        "Sections~\\ref{sec:positive-finite}--\\ref{sec:pair};\n",
+        "Theorem~\\ref{thm:halfline} is proved in Section~\\ref{sec:halfline};\n",
+        "and the atomic construction of Theorem~\\ref{thm:atomic} is proved in\n"
+      ],
+      "after": [
+        "Sections~\\ref{sec:positive-finite} through~\\ref{sec:pair}.\n",
+        "Theorem~\\ref{thm:halfline} is proved in Section~\\ref{sec:halfline}.\n",
+        "The atomic construction of Theorem~\\ref{thm:atomic} is proved in\n"
+      ]
+    },
+    {
+      "start": 1429,
+      "end": 1431,
+      "before": [
+        "CoolRmal's finite interpolation and weighted sequence-space\n",
+        "development~\\cite{lin}. The two-slot real formulation and the dual\n"
+      ],
+      "after": [
+        "CoolRmal's finite interpolation and weighted development for sequence spaces~\\cite{lin}. The two-slot real formulation and the dual\n"
+      ]
+    },
+    {
+      "start": 1433,
+      "end": 1434,
+      "before": [
+        "all-real scalar multipliers is in \\cite[Section~9c]{badea}.\n"
+      ],
+      "after": [
+        "scalar multipliers that are all real is in \\cite[Section~9c]{badea}.\n"
+      ]
+    },
+    {
+      "start": 1440,
+      "end": 1441,
+      "before": [
+        "revision in \\cite{lin}. Shared finite-grid sources are recompiled in\n"
+      ],
+      "after": [
+        "revision in \\cite{lin}. Shared sources for the finite grid are recompiled in\n"
+      ]
+    },
+    {
+      "start": 1456,
+      "end": 1457,
+      "before": [
+        "The formal construction builds the finite successors and their cyclic bases in normalized dyadic coordinates. Repetition intertwines exact inclusion, so the prescribed norm bounds control the coupled successors in the ambient operator algebra. The tolerance schedule gives both summable movements and fast estimates for powers at the nilpotence orders. The stage pairing proof uses a finite primal reweighting argument in place of the conjugate-exponent calculation in Section~\\ref{sec:halfline-limit}.\n"
+      ],
+      "after": [
+        "The formal construction builds the finite successors and their cyclic bases in normalized dyadic coordinates. Repetition intertwines exact inclusion, so the prescribed norm bounds control the coupled successors in the ambient operator algebra. The tolerance schedule gives both summable movements and fast estimates for powers at the nilpotence orders. The stage pairing proof uses a finite primal reweighting argument in place of the calculation with conjugate exponents in Section~\\ref{sec:halfline-limit}.\n"
+      ]
+    },
+    {
+      "start": 1464,
+      "end": 1465,
+      "before": [
+        "The theorem \\texttt{CommonLimits.operator\\_spec} gives the claimed limit properties from that single schedule, and \\texttt{CommonLimits.op\\_render} verifies its real matrix action on dyadic cell values. Joint density in two finite \\(L^p\\) norms and uniqueness of limits in measure prove almost-everywhere agreement on their intersection. This is \\texttt{CommonLimits.agrees}. The theorem \\texttt{CommonLimits.restricts\\_real} proves that the complex limit restricts to the real limit.\n"
+      ],
+      "after": [
+        "The theorem \\texttt{CommonLimits.operator\\_spec} gives the claimed limit properties from that single schedule, and \\texttt{CommonLimits.op\\_render} verifies its real matrix action on dyadic cell values. Joint density in two finite \\(L^p\\) norms and uniqueness of limits in measure prove agreement almost everywhere on their intersection. This is \\texttt{CommonLimits.agrees}. The theorem \\texttt{CommonLimits.restricts\\_real} proves that the complex limit restricts to the real limit.\n"
+      ]
+    },
+    {
+      "start": 1476,
+      "end": 1477,
+      "before": [
+        "of \\cite{lin}; the order-two adapter is included as\n"
+      ],
+      "after": [
+        "of \\cite{lin}. The adapter for the order-two ideal is included as\n"
+      ]
+    },
+    {
+      "start": 1478,
+      "end": 1479,
+      "before": [
+        "The real finite-exponent and real \\(c_0\\) formal existence proofs use\n"
+      ],
+      "after": [
+        "The formal existence proofs for real spaces at finite exponents and for real \\(c_0\\) use\n"
+      ]
+    },
+    {
+      "start": 1490,
+      "end": 1491,
+      "before": [
+        "checks 103 local modules and prints 157 axiom records; the atomic\n"
+      ],
+      "after": [
+        "checks 103 local modules and prints 157 axiom records. The atomic\n"
+      ]
+    },
+    {
+      "start": 1495,
+      "end": 1497,
+      "before": [
+        "\\path{Quot.sound}. The atomic replay also checks the signed-grid\n",
+        "dependencies of the final complex finite-exponent theorem.\n"
+      ],
+      "after": [
+        "\\path{Quot.sound}. The atomic replay also checks the dependencies on the signed grid in the final complex theorem at finite exponents.\n"
+      ]
+    },
+    {
+      "start": 1505,
+      "end": 1506,
+      "before": [
+        "rational enclosures for square-root expressions. Its eight finite\n"
+      ],
+      "after": [
+        "rational enclosures for expressions involving square roots. Its eight finite\n"
+      ]
+    },
+    {
+      "start": 1523,
+      "end": 1524,
+      "before": [
+        "The manuscript and project-specific additions are presented under\n"
+      ],
+      "after": [
+        "The manuscript and additions specific to this project are presented under\n"
+      ]
+    },
+    {
+      "start": 1525,
+      "end": 1526,
+      "before": [
+        "The accompanying records describe the checks performed; they do not\n"
+      ],
+      "after": [
+        "The accompanying records describe the checks performed. They do not\n"
+      ]
+    },
+    {
+      "start": 1547,
+      "end": 1550,
+      "before": [
+        "Finite interpolation: \\path{TransitiveOperators/SeqSpace/Interpolation.lean};\n",
+        "weighted recurrence: \\path{TransitiveOperators/SeqSpace/RecordCyclic.lean};\n",
+        "dense-power inputs: \\path{TransitiveOperators/SeqSpace/HypTargets.lean}.\n"
+      ],
+      "after": [
+        "Finite interpolation: \\path{TransitiveOperators/SeqSpace/Interpolation.lean}.\n",
+        "Weighted recurrence: \\path{TransitiveOperators/SeqSpace/RecordCyclic.lean}.\n",
+        "Dense-power inputs: \\path{TransitiveOperators/SeqSpace/HypTargets.lean}.\n"
+      ]
+    }
+  ]
+}

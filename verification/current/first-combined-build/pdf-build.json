@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-12-08T00:00:19.933989+00:00",
+  "engine": "tectonic",
+  "status": "failed",
+  "files": [
+    {
+      "source": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+      "source_sha256": "61319e1dab21c76b5c5c3f85a416a77ced3bef4bc9710b373a51980e22a8baa8",
+      "returncode": 0,
+      "layout_or_reference_warnings": [
+        "Overfull \\hbox (11.24261pt too wide) in paragraph at lines 1433--1440",
+        "Overfull \\hbox (3.83403pt too wide) in paragraph at lines 1441--1449",
+        "Overfull \\hbox (26.81937pt too wide) in paragraph at lines 1465--1471",
+        "Overfull \\hbox (5.51878pt too wide) in paragraph at lines 1472--1484"
+      ],
+      "status": "failed"
+    }
+  ],
+  "scope": "Compilation and log checks; visual inspection is recorded separately."
+}

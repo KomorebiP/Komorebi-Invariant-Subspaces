@@ -1,0 +1,6 @@
+info: proofwidgets: checking out revision '5ba14dbfd751c6cabd0e00ec7e483dbb058a4d1a'
+info: stderr:
+fatal: Unable to create '/workspace/scratch/c4a1e63eeab3/review/upstream-lin/.lake/packages/proofwidgets/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+error: external command 'git' exited with code 128

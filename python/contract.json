@@ -1,0 +1,64 @@
+{
+  "claim_id": "KOMOREBI_FINITE_COMPANION_V1",
+  "mathematics": {
+    "assertion_tested": "The eight named finite suites satisfy their exact endpoint, signed grid, positive companion, chart, weight, reading, perturbation, and obstruction identities on the explicitly enumerated inputs.",
+    "coefficient_domain": "Exact rational matrices and vectors; exact square-root sums with certified rational enclosures for p=1 weights.",
+    "conventions": "Matrices act on column vectors. Slot ordering and actual coordinate ordering are explicitly distinguished. Powers have exponent zero equal to identity.",
+    "inputs": [
+      "81 two-by-two matrices over {-1,0,1}, 3 positive rational weights, 25 vectors",
+      "Signed grids at d=1,2,3,4, tau=1/3, including exact real conjugate-pair blocks",
+      "Three ordinary-coordinate charts with old dimension 2 and middle dimensions 1,3,7",
+      "Rational weight groups N=0..64; p=1 radical weight groups N=0..16",
+      "Finite binary reading trees of depths 1..6 with 5 deterministic leaf patterns",
+      "Three contraction pairs, powers 0..12 and polynomial degrees 0..8",
+      "One 2x2 cone example, one d=3 three-copy example, and 41 tail-mass stages",
+      "Positive companions at d=1,2,3, m=max(2,d), nonuniform weights, guard ordering and exact rational eta and kappa; independent endpoint examples at d=3"
+    ],
+    "bounds": {
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "signed_old_dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "largest_signed_dimension": 80,
+      "random_cases": 0,
+      "positive_old_dimensions": [
+        1,
+        2,
+        3
+      ],
+      "largest_positive_dimension": 13
+    },
+    "non_claims": [
+      "No infinite-dimensional existence or cyclicity theorem is computationally proved.",
+      "No universal coverage of p, dimension, scalar field, or arbitrary positive tolerance is claimed.",
+      "No interpolation theorem or Lean proof is verified by this companion.",
+      "The obstruction examples do not refute the weighted recurrence or assert actual cancellation for every polynomial."
+    ]
+  },
+  "execution_artifacts": [
+    "python/exact.py",
+    "python/checks.py",
+    "python/test_exact.py",
+    "python/verify.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

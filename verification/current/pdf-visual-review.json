@@ -1,0 +1,88 @@
+{
+  "checked_at_utc": "2026-12-08T00:27:55.741356+00:00",
+  "review_date_america_chicago": "2026-12-07",
+  "status": "passed",
+  "source": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+  "source_sha256": "dcb403af660655ed540237cb6a27e4d614c22d523acd87c7cf534592c6c061da",
+  "pdf": "manuscript/Komorebi_Invariant_Subspaces_Complete.pdf",
+  "pdf_sha256": "71f395d3cdccafd3d67574fcbbb950a01f30779d992e421f591cb6eb21ee9c05",
+  "pages": 23,
+  "pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "method": "Rendered every page with pdftoppm at 100 dpi and inspected all pages on four contact sheets. Checked extracted text block coordinates against each page boundary.",
+  "checks": [
+    "Traditional title page without edition or version label",
+    "Pagination and section transitions",
+    "Displayed mathematics, tables, diagrams, and bibliography",
+    "Text within page bounds"
+  ],
+  "out_of_page_text_boxes": 0,
+  "bookmarks": [
+    [
+      1,
+      "Introduction",
+      2
+    ],
+    [
+      1,
+      "The weighted finite successor",
+      3
+    ],
+    [
+      1,
+      "Realization on the unit interval",
+      6
+    ],
+    [
+      1,
+      "Density of the polynomial orbits",
+      8
+    ],
+    [
+      1,
+      "Compatible operators on the half-line",
+      10
+    ],
+    [
+      1,
+      "Operators on atomic sequence spaces",
+      14
+    ],
+    [
+      1,
+      "Realification and weak star transfer",
+      20
+    ],
+    [
+      1,
+      "Proof dependencies and verification",
+      21
+    ]
+  ],
+  "pdf_author": "Komorebi P.",
+  "findings": [],
+  "scope": "Visual layout review of the exact edited PDF; prior mathematical and formal evidence is retained separately."
+}

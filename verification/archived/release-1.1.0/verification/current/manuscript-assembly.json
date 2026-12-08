@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "edition": "1.1.0",
+  "output": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+  "output_sha256": "bd38f0a5a08d3a2bc989465e00fd45cf2793388d83895fa2960d30c66456efa2",
+  "source_sha256": {
+    "Komorebi_Invariant_Subspaces.tex": "8a7569c0b1c8f6fca6698b895ed5f91a65c9ddb400824585c97bd1d9e972f200",
+    "Komorebi_Coupled_Nilpotent_Blocks.tex": "624e72f78494acae75c7e39e436b25e7c94f6260d45990d3ab0da4b846286ec7",
+    "Komorebi_Atomic_Sequence_Spaces.tex": "12fe52182e5cff8706da54e25f7afde2f85d498e44eb37189f4ab6ead7f4bada"
+  },
+  "protected_blocks": [
+    {
+      "block": "positive_interval_proof",
+      "source_math_expressions": 415,
+      "combined_math_expressions": 509,
+      "source_expressions_preserved_in_order": true
+    },
+    {
+      "block": "halfline_theorem",
+      "source_math_expressions": 6,
+      "combined_math_expressions": 7,
+      "source_expressions_preserved_in_order": true
+    },
+    {
+      "block": "halfline_complete_proof",
+      "source_math_expressions": 308,
+      "combined_math_expressions": 308,
+      "source_expressions_preserved_in_order": true
+    },
+    {
+      "block": "atomic_finite_and_infinite_proof",
+      "source_math_expressions": 308,
+      "combined_math_expressions": 311,
+      "source_expressions_preserved_in_order": true
+    },
+    {
+      "block": "realification_and_full_adjoint_proof",
+      "source_math_expressions": 62,
+      "combined_math_expressions": 62,
+      "source_expressions_preserved_in_order": true
+    },
+    {
+      "block": "formal_halfline_reweighting",
+      "source_math_expressions": 26,
+      "combined_math_expressions": 26,
+      "source_expressions_preserved_in_order": true
+    }
+  ],
+  "explicit_mathematical_notation_additions": [
+    "Delta F = F(z) - F(z') before the atomic field inequalities.",
+    "P_- and P_+ explicitly identified as the first- and last-slot projections.",
+    "d = dim E_m specified at the new-field range condition."
+  ],
+  "proof_scope": "All three full constructions retained. The duplicated main atomic overview is replaced by the full atomic proof. The short atomic transpose summary is replaced by the fuller existing main transpose proof; the norm-separability obstruction and separate-operator qualifier are retained.",
+  "limitation": "Expression preservation checks TeX math tokens up to whitespace in the listed blocks. It is not a proof audit or a complete semantic equivalence check; separate reviewers inspect the integration."
+}

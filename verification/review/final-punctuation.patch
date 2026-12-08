@@ -1,0 +1,339 @@
+--- previous title revision
++++ final publication manuscript
+@@ -51,16 +51,16 @@
+ and complexification are compatible quasinilpotent contractions on
+ \(L^p(0,1)\) for every \(1\le p\le\infty\). Every nonzero vector has
+ a polynomial orbit dense in norm at finite exponents and dense in the
+-weak star topology at infinity; the latter operator is weak star
++weak star topology at infinity. The operator at infinity is weak star
+ continuous. Weighted matrix estimates control the \(L^1\) and
+-\(L^\infty\) norms simultaneously. We then give a signed coupled-block
+-construction of a compatible family on real and complex
++\(L^\infty\) norms simultaneously. We then use signed coupled blocks to construct a compatible family
++on real and complex
+ \(L^p(0,\infty)\), \(1\le p<\infty\), and a complete atomic recurrence
+ on real and complex \(\ell^p\) at finite exponents and on \(c_0\).
+ The atomic operators are chosen separately for each exponent and
+ field. Banach transposition supplies the weak star endpoint on
+ \(\ell^\infty\). The three constructions are presented in full,
+-with their finite interpolation and alternative dense-power inputs
++with their finite interpolation and alternative inputs for dense powers
+ identified. We give the correspondence with the Lean formalizations
+ in two pinned environments and state the scope of the exact finite
+ Python checks.
+@@ -190,7 +190,7 @@
+ \(\pair{P(T)x}{g}\ne0\) for a given nonzero pair \(x,g\).
+ 
+ \subsection{Organization and local notation}
+-Sections~\ref{sec:positive-finite}--\ref{sec:pair} prove the positive
++Sections~\ref{sec:positive-finite} through~\ref{sec:pair} prove the positive
+ interval theorem. Section~\ref{sec:halfline} gives the complete signed
+ half-line construction. Section~\ref{sec:sequence} gives the atomic
+ recurrence, and Section~\ref{sec:transfer} supplies the alternative
+@@ -200,13 +200,13 @@
+ The stage parameters and matrix symbols are local to each construction.
+ In particular, the weighted unit ball
+ \(\mathcal I_{\F}(t,w)\) of Section~\ref{sec:positive-finite}, the
+-chosen-\(p\) unit ball \(\mathcal I_1(t)\) of
++unit ball at a fixed \(p\), denoted \(\mathcal I_1(t)\), in
+ Section~\ref{sec:halfline-finite}, and the full order-two ideal
+ \(I_2(A)=A^2\F[A]\) of Section~\ref{sec:atomic-finite} have different
+ norm conventions. Each is defined where it is used. Matrices act on
+ column vectors, and operator norms are induced by the stated vector
+ norms. The three constructions also use different realizations of
+-finite matrices on their limiting spaces; those realizations are
++finite matrices on their limiting spaces. These realizations are
+ specified separately.
+ 
+ \section{The weighted finite successor}\label{sec:positive-finite}
+@@ -743,10 +743,10 @@
+ \section{Compatible operators on the half-line}\label{sec:halfline}
+ The matrix symbols and stage parameters in this section are independent
+ of those in the positive interval construction. The family constructed
+-here is signed; no positivity assertion is made.
++here is signed. No positivity assertion is made.
+ 
+ \begin{theorem}[Simultaneous half-line construction]\label{thm:halfline}
+-There is one sequence of real matrices whose operator-norm limits, on a common set of dyadic step functions, give compatible contractions \(T_p\) on \(L^p(0,\infty;\mathbb F)\) for every \(1\le p<\infty\) and \(\mathbb F=\mathbb R,\mathbb C\). Each \(T_p\) is quasinilpotent and every nonzero vector is cyclic over its scalar field. In particular, each real and complex \(L^p(0,1)\) admits such an operator, and so does every separable infinite-dimensional real Hilbert space.
++There is one sequence of real matrices whose limits in operator norm, on a common set of dyadic step functions, give compatible contractions \(T_p\) on \(L^p(0,\infty;\mathbb F)\) for every \(1\le p<\infty\) and \(\mathbb F=\mathbb R,\mathbb C\). Each \(T_p\) is quasinilpotent and every nonzero vector is cyclic over its scalar field. In particular, each real and complex \(L^p(0,1)\) admits such an operator, and so does every separable infinite-dimensional real Hilbert space.
+ \end{theorem}
+ 
+ Anthropic's finite construction combines cyclicity and approximate independent endpoint actions. Two changes carry it to the spaces above. Real two-slot matrices implement the conjugate pairs in the multiplier identity. In the limit proof, a single almost norming vector and a scalar convexity estimate control the dual endpoint, including for \(p=1\). See \cite{anthropic}.
+@@ -814,7 +814,7 @@
+ \|W_\pm-X^2E_\pm\|\le (9\tau+4\tau)/2.
+ \]
+ 
+-The polynomial perturbation bound shows that evaluating each canonical \(p_{A_\pm}\) at \(S\) in place of \(X\) costs at most \(L(t)\tau\); see \cite[power and polynomial defect bounds]{paperii}. Hence \(G_0=\sum_\pm p_{A_\pm}(S)W_\pm\) is within \(15L(t)\tau\) of the target block diagonal, whose norm is at most one. Divide by \(1+16L(t)\tau\) to get the required \(G\).
++The polynomial perturbation bound shows that evaluating each canonical \(p_{A_\pm}\) at \(S\) in place of \(X\) costs at most \(L(t)\tau\) (see \cite[power and polynomial defect bounds]{paperii}). Hence \(G_0=\sum_\pm p_{A_\pm}(S)W_\pm\) is within \(15L(t)\tau\) of the target block diagonal, whose norm is at most one. Divide by \(1+16L(t)\tau\) to get the required \(G\).
+ 
+ \subsection{A single tower on a common function space}\label{sec:halfline-tower}
+ 
+@@ -838,7 +838,7 @@
+ \|T_p-\widehat t_n\|\le2\tau_{n+1}.
+ \]
+ 
+-These are the summable-tail estimates in each \(L^p\) operator norm; see also \cite[Theorem~KS71]{space}. Vector-norm convergence implies convergence in measure for the images of every step function, so the limits for different exponents agree there. For an input in two spaces, \(P_nx\) approximates it in both norms, which proves agreement on the intersection. Complex limits restrict to the real ones.
++These estimates bound the summable tails in each \(L^p\) operator norm (see also \cite[Theorem~KS71]{space}). Convergence in norm implies convergence in measure for the images of every step function, so the limits for different exponents agree there. For an input in two spaces, \(P_nx\) approximates it in both norms, which proves agreement on the intersection. Complex limits restrict to the real ones.
+ 
+ As \(\widehat t_n^{d_n}=0\), the norm estimate for the difference of two operator powers gives \(\|T_p^{d_n}\|\le 2d_n\tau_{n+1}\le2^{-nd_n}\), and submultiplicativity gives quasinilpotence. Badea \cite[Theorem~8.3]{badea} and Nayak \cite[Corollary~5.6]{nayak} also give this argument for complex Hilbert space.
+ 
+@@ -857,7 +857,7 @@
+ \tfrac12\big((W^-f)(b)+(W^+f)(b)\big)=f(i(b)),
+ \]
+ 
+-since \(2^{1/q}/2=2^{-1/p}\). For a prescribed terminal choice such as \(+\), expectations of nonnegative quantities over the other choices are at most twice their full-path expectations.
++since \(2^{1/q}/2=2^{-1/p}\). For a prescribed terminal choice such as \(+\), expectations of nonnegative quantities over the other choices are at most twice their expectations over all paths.
+ 
+ Choose \(n\ge1\) so that \(a=P_{n-1}x\) is within \(1/64\) of \(x\) and a unit vector \(b\) in stage \(n-1\) satisfies \(\operatorname{Re}\varphi(b)\ge1-\eta\). Both requests follow from density. For finite \(q\), set \(c_q=2^{-q}-1+q/2>0\) and choose \(0<\eta\le c_q/(16q)\). For \(q=\infty\), choose \(0<\eta\le1/32\).
+ 
+@@ -896,7 +896,7 @@
+ \]
+ from \((0,1)\) to \((0,\infty)\). The simultaneous statement in
+ Theorem~\ref{thm:halfline} refers to the common half-line model.
+-The real Hilbert-space assertion follows from the \(p=2\) case and
++The assertion for real Hilbert spaces follows from the \(p=2\) case and
+ a real linear isometry.
+ 
+ \section{Operators on atomic sequence spaces}\label{sec:sequence}
+@@ -907,8 +907,8 @@
+ \begin{theorem}[Sequence spaces]\label{thm:atomic}
+ For each fixed \(1\le p<\infty\) and each field
+ \(\mathbb F=\mathbb R,\mathbb C\), there is a quasinilpotent contraction
+-on the counting-measure space \(\ell^p(\mathbb N;\mathbb F)\) for which
+-every nonzero vector has a norm-dense polynomial orbit. The same
++on the sequence space \(\ell^p(\mathbb N;\mathbb F)\), with counting measure, for which
++the polynomial orbit of every nonzero vector is dense in norm. The same
+ construction with supremum norms gives the result on
+ \(c_0(\mathbb N;\mathbb F)\). Taking the Banach adjoint of the \(p=1\)
+ construction gives a quasinilpotent weak star continuous contraction on
+@@ -916,8 +916,8 @@
+ \end{theorem}
+ 
+ The proof uses the signed finite grid of
+-Sections~\ref{sec:halfline-grid}--\ref{sec:halfline-finite} and the
+-weighted recurrent-target method of CoolRmal~\cite{lin}. Its finite
++Sections~\ref{sec:halfline-grid} through~\ref{sec:halfline-finite} and the
++weighted method of CoolRmal with recurrent targets~\cite{lin}. Its finite
+ interpolation input is the theorem
+ \path{TransitiveOperators.exists_interpolation} at the pinned revision
+ specified in the bibliography. We give the full atomic recurrence
+@@ -956,7 +956,7 @@
+ subdiagonal is still \(\tau I\), the auxiliary operator \(Y\) commutes
+ with \(X\), and \(Y\) differs from \(Z=X(P_+-P_-)\) by \(O_A(\tau)\) in
+ the slot norm, independently of \(D\). Here \(P_-,P_+\) are the
+-first- and last-slot projections, respectively. With the grid basis and tiny
++projections onto the first and last slots, respectively. With the grid basis and tiny
+ coupling \(\xi>0\), the successor \(S_0\) satisfies \(S_0^d=\xi Y\) and
+ \(\|S_0-X\|\le\tau\). Because \(Y\) has first row \((-A,0,\ldots,0)\)
+ and acts as \(A\) on the last slot, \(S_0^{d^2}\) has zero first output
+@@ -978,7 +978,7 @@
+ range flags, and increases the finite errors by at most that condition
+ number. Choose \(s\) first to control the movement from the zero middle,
+ then choose \(\tau\) to meet both error budgets.
+-The signed grid and endpoint actions were established in Sections~\ref{sec:halfline-grid}--\ref{sec:halfline-finite}.
++The signed grid and endpoint actions were established in Sections~\ref{sec:halfline-grid} through~\ref{sec:halfline-finite}.
+ 
+ \textbf{Interpolation in the order-two ideal.} Suppose a compactly
+ supported Lipschitz field \(H\) takes values in \(F_{2h+2}(S)\) and its
+@@ -1031,7 +1031,7 @@
+ and its auxiliary operator norm is \(\|B\|_{Y_m}\), the norm in
+ \(|\cdot|_m\).
+ 
+-Write \(\pi_{N,m}:E_m\to E_N\) for repeated last-slot projection. Choose
++Write \(\pi_{N,m}:E_m\to E_N\) for repeated projection onto the last slot. Choose
+ targets \(b_N\in E_N\) so every vector with finite support and rational
+ coordinates (rational real and imaginary parts for \(\mathbb C\)) occurs
+ infinitely often in actual coordinates. This can be scheduled during
+@@ -1103,10 +1103,10 @@
+ bound, by estimating along the line segment to the boundary. The
+ constants used here depend only on the old field and the two chart
+ norms, uniformly in the middle dimension. Thus choose \(\eta\) to make
+-the ordinary test-ball error at most \(e_m/2\) and the auxiliary
++the error on the ordinary test ball at most \(e_m/2\) and the auxiliary
+ Lipschitz error at most \(e_m/4\). The operator norm of \(Q\) in the
+ auxiliary norm is bounded by the old field's supremum plus \(e_m\),
+-using the block-diagonal auxiliary norm of the exact lift and making
++using the auxiliary norm for the block diagonal of the exact lift and making
+ \(\eta\) smaller if necessary.
+ 
+ For the \textbf{new field}, multiply \(H_{N,m}\) by another cutoff of
+@@ -1144,7 +1144,7 @@
+ \min\{2^{-n-2}/C_n,\,2^{-(n+1)d_n}/d_n\}.
+ \]
+ 
+-At stage \(m\), all right-hand side budgets through \(n=m\) are known.
++At stage \(m\), all budgets on the right side through \(n=m\) are known.
+ Take \(\delta_m\) at most \(2^{-m-2}\) times the minimum of one and
+ those budgets. Both operator norms of \(A_m\) are at most one by
+ induction from the reference norm formula. In the full atomic space
+@@ -1168,7 +1168,7 @@
+ a constant independent of the power.
+ 
+ For fixed group \(N\), fixed \(x\), and \(j\ge N\), let \(x_j\) be the
+-actual-coordinate truncation and choose the canonical \(q_j\)
++truncation in the actual coordinates and choose the canonical \(q_j\)
+ representing \(P_{N,j}(x_j)\). Its coefficient bound is \(C_j B_N\).
+ Norm continuity of polynomial evaluation along the contraction chain
+ gives
+@@ -1186,7 +1186,7 @@
+ \(B_N(1+2^{-j-2})\), by the second bound and \(q_j(0)=0\). Thus
+ \(\|q_j(T)x-f_{N,j}(x_j)\|\to0\) as \(j\to\infty\) for each fixed group
+ \(N\). In this comparison \(f_{N,j}(x_j)\) is embedded by the actual
+-coordinates. This is the polynomial-orbit comparison required by the
++coordinates. This is the comparison of polynomial orbits required by the
+ recurrence.
+ 
+ \subsection{The group estimate}\label{sec:atomic-group}
+@@ -1266,7 +1266,7 @@
+ distance estimate is at most \(2^{1/p}\sup_{m\ge N}d_m(x)\), which tends
+ to zero. To obtain eventual detection, the auxiliary norm gives
+ \(a_{m+1}^p\ge(1-\alpha_m)a_m^p\) and \(a_m-a_{m+1}\le\alpha_m d_m(x)\)
+-by the weighted arithmetic-mean bound. For nonzero \(x\), some
++by the inequality for the weighted arithmetic mean. For nonzero \(x\), some
+ \(a_j>0\), so \(a_n\ge c(n+1)^{-1/p}\) for \(n\ge j\). If \(a_m\) tended
+ to zero on a subsequence, telescoping the other inequality to that
+ subsequence and using Hölder with conjugate exponent \(q\) would give
+@@ -1277,7 +1277,7 @@
+ \]
+ 
+ This contradicts the lower bound. In particular this closes the
+-construction at \(p=3\) using the standard counting-measure norm.
++construction at \(p=3\) using the standard norm for counting measure.
+ 
+ \textbf{For \(p=1\)} take \(1-\alpha_m=\sqrt{(m+1)/(m+2)}\) and
+ \(\omega_m=(m+2)^{-1/2}\). Then \(\nu_{N,m}=\sqrt{(N+1)/(m+1)}\),
+@@ -1301,7 +1301,7 @@
+ 
+ In each case rescale the nonzero input once so \(a_N\ge1\) eventually.
+ This leaves its polynomial orbit subspace unchanged. For each fixed
+-rational finite-support target \(b\), choose its arbitrarily late
++rational target of finite support \(b\), choose its arbitrarily late
+ occurrences \(b_N=b\). The actual and auxiliary norms of the target are
+ constant along those occurrences because the inclusions are isometries
+ for both. The constants \(C_N'\) stay bounded, the distance estimate
+@@ -1311,8 +1311,8 @@
+ split with independent endpoint actions, followed by the
+ difference-coordinate embeddings.
+ 
+-The finite-exponent constructions choose their operators separately
+-for each sequence-space norm and scalar field. The remaining
++The constructions at finite exponents choose their operators separately
++for each sequence space norm and each scalar field. The remaining
+ \(\ell^\infty\) assertion of Theorem~\ref{thm:atomic} follows from
+ the transpose argument in Section~\ref{sec:dual}.
+ 
+@@ -1417,9 +1417,9 @@
+ \section{Proof dependencies and verification}\label{sec:verification}
+ \subsection{Written proofs and formal statements}
+ Theorem~\ref{thm:main} is proved in
+-Sections~\ref{sec:positive-finite}--\ref{sec:pair};
+-Theorem~\ref{thm:halfline} is proved in Section~\ref{sec:halfline};
+-and the atomic construction of Theorem~\ref{thm:atomic} is proved in
++Sections~\ref{sec:positive-finite} through~\ref{sec:pair}.
++Theorem~\ref{thm:halfline} is proved in Section~\ref{sec:halfline}.
++The atomic construction of Theorem~\ref{thm:atomic} is proved in
+ Section~\ref{sec:sequence}, with its weak star endpoint in
+ Section~\ref{sec:dual}. The positive interval and signed half-line
+ families are simultaneous in their respective exponent ranges.
+@@ -1428,18 +1428,17 @@
+ The positive finite companion follows Tradacete~\cite{tradacete}.
+ The signed blocks and splitting build on the polynomial method of
+ Claude and Anthropic~\cite{anthropic}. The atomic recurrence uses
+-CoolRmal's finite interpolation and weighted sequence-space
+-development~\cite{lin}. The two-slot real formulation and the dual
++CoolRmal's finite interpolation and weighted development for sequence spaces~\cite{lin}. The two-slot real formulation and the dual
+ estimate in Section~\ref{sec:halfline} supply the real construction
+ and the \(L^1\) endpoint. Badea's discussion of the obstruction for
+-all-real scalar multipliers is in \cite[Section~9c]{badea}.
++scalar multipliers that are all real is in \cite[Section~9c]{badea}.
+ 
+ The source release contains two separate Lean environments. The
+ Lebesgue development uses Lean 4.34.1 with Mathlib revision
+ \path{d13f23b723b8a846827a245b89c10fc7d3f11612}. The atomic development
+ uses Lean 4.37.0-rc2 with Mathlib revision
+ \path{0c200c9b54fe785fbaeea52be8f47c60245788bc} and the exact upstream
+-revision in \cite{lin}. Shared finite-grid sources are recompiled in
++revision in \cite{lin}. Shared sources for the finite grid are recompiled in
+ the atomic environment.
+ 
+ The declaration for the positive interval theorem is
+@@ -1455,7 +1454,7 @@
+ 
+ The Lean theorem \texttt{KomorebiLp.all\_finite\_lp} proves that for each \(1\le p<\infty\), over either \(\mathbb R\) or \(\mathbb C\), Lebesgue \(L^p(0,1)\) admits a contraction with spectral radius zero and no proper nonzero closed invariant subspace. The proof uses Lean 4.34.1 and the Mathlib revision pinned in the project manifest.
+ 
+-The formal construction builds the finite successors and their cyclic bases in normalized dyadic coordinates. Repetition intertwines exact inclusion, so the prescribed norm bounds control the coupled successors in the ambient operator algebra. The tolerance schedule gives both summable movements and fast estimates for powers at the nilpotence orders. The stage pairing proof uses a finite primal reweighting argument in place of the conjugate-exponent calculation in Section~\ref{sec:halfline-limit}.
++The formal construction builds the finite successors and their cyclic bases in normalized dyadic coordinates. Repetition intertwines exact inclusion, so the prescribed norm bounds control the coupled successors in the ambient operator algebra. The tolerance schedule gives both summable movements and fast estimates for powers at the nilpotence orders. The stage pairing proof uses a finite primal reweighting argument in place of the calculation with conjugate exponents in Section~\ref{sec:halfline-limit}.
+ 
+ In that argument, let \(z_s\) denote the real dual pairing on a path, and let \(m\) be the mass of paths on which \(z_s\le1/2\). If the starting vector almost norms the functional, then \(\mathbb E z\ge1-\eta\). Reweight the primal vector by \(1-t\) on those paths and by \(1\) elsewhere. The exact primal norm identity gives \(1-\eta\le (1-mu)^{1/p}+tm/2\), where \(u=1-(1-t)^p\). Concavity bounds the first term by \(1-mu/p\). One can choose \(t>0\) with \(u/p\ge3t/4\) and then set \(\eta=t/64\). This gives \(m\le1/16\) and, after conditioning on the last slot, a bad mass of at most \(1/8\). The same argument applies at \(p=1\).
+ 
+@@ -1463,7 +1462,7 @@
+ 
+ The simultaneous result starts from the real matrix sequence in \texttt{CommonSchedule.states}. Once the dimension \(D\) of a successor is fixed, the construction can choose its seam perturbation with real \(\ell^1\) operator norm error at most \(\tau/D^2\). Each matrix entry is bounded by that norm, and the sum of their absolute values bounds the induced operator norm in every \(\ell^p\) geometry over either field. Thus the seam has error at most \(\tau\) in all the spaces. Lean also verifies a common coefficient budget and a common positive separation margin before choosing each subsequent tolerance.
+ 
+-The theorem \texttt{CommonLimits.operator\_spec} gives the claimed limit properties from that single schedule, and \texttt{CommonLimits.op\_render} verifies its real matrix action on dyadic cell values. Joint density in two finite \(L^p\) norms and uniqueness of limits in measure prove almost-everywhere agreement on their intersection. This is \texttt{CommonLimits.agrees}. The theorem \texttt{CommonLimits.restricts\_real} proves that the complex limit restricts to the real limit.
++The theorem \texttt{CommonLimits.operator\_spec} gives the claimed limit properties from that single schedule, and \texttt{CommonLimits.op\_render} verifies its real matrix action on dyadic cell values. Joint density in two finite \(L^p\) norms and uniqueness of limits in measure prove agreement almost everywhere on their intersection. This is \texttt{CommonLimits.agrees}. The theorem \texttt{CommonLimits.restricts\_real} proves that the complex limit restricts to the real limit.
+ 
+ \subsection{Atomic formalization and alternative inputs}
+ The complex signed recurrence at finite exponents is represented by
+@@ -1475,9 +1474,9 @@
+ 
+ The finite interpolation input is
+ \path{TransitiveOperators.exists_interpolation} at the pinned revision
+-of \cite{lin}; the order-two adapter is included as
++of \cite{lin}. The adapter for the order-two ideal is included as
+ \path{lean-atomic/KomorebiOrderTwoInterpolation.lean}.
+-The real finite-exponent and real \(c_0\) formal existence proofs use
++The formal existence proofs for real spaces at finite exponents and for real \(c_0\) use
+ the upstream dense-power theorem and the realification of
+ Section~\ref{sec:realification}. The complex \(c_0\) formal proof
+ uses the upstream null-sequence theorem and normalization. Thus the
+@@ -1489,13 +1488,12 @@
+ \subsection{Verification records and finite computation}
+ The accompanying December 7, 2026 source release contains successful
+ fresh replay records for both environments. The Lebesgue replay
+-checks 103 local modules and prints 157 axiom records; the atomic
++checks 103 local modules and prints 157 axiom records. The atomic
+ replay checks 55 local modules and prints 63 axiom records.
+ Their 32 shared sources are checked under both compilers, so the two
+ replays cover all 126 packaged Lean files. The printed axiom sets
+ contain only \path{propext}, \path{Classical.choice}, and
+-\path{Quot.sound}. The atomic replay also checks the signed-grid
+-dependencies of the final complex finite-exponent theorem.
++\path{Quot.sound}. The atomic replay also checks the dependencies on the signed grid in the final complex theorem at finite exponents.
+ 
+ The unified edition changes exposition and organization. Its Lean
+ and finite Python execution sources are unchanged from those recorded
+@@ -1504,7 +1502,7 @@
+ manuscript build and proofreading.
+ 
+ The Python companion uses exact rational arithmetic and certified
+-rational enclosures for square-root expressions. Its eight finite
++rational enclosures for expressions involving square roots. Its eight finite
+ suites check weighted matrix endpoints, atomic coordinate charts,
+ group weights, disjoint readings, polynomial perturbation budgets,
+ earlier obstruction examples, signed successors at old dimensions
+@@ -1522,9 +1520,9 @@
+ written proofs.
+ 
+ \paragraph{Authorship and review.}
+-The manuscript and project-specific additions are presented under
++The manuscript and additions specific to this project are presented under
+ the name Komorebi P. AI assistance was used in preparation and review.
+-The accompanying records describe the checks performed; they do not
++The accompanying records describe the checks performed. They do not
+ represent external peer review or a determination of priority.
+ 
+ \begingroup
+@@ -1546,9 +1544,9 @@
+ spectra, inversion, dense orbits and norm closure}.
+ \href{https://github.com/CoolRmal/transitive-operators/tree/370686330be62860af62527c9f4aa1683fb56afe}{Lean formalization}, 2026, revision
+ \path{370686330be62860af62527c9f4aa1683fb56afe}.
+-Finite interpolation: \path{TransitiveOperators/SeqSpace/Interpolation.lean};
+-weighted recurrence: \path{TransitiveOperators/SeqSpace/RecordCyclic.lean};
+-dense-power inputs: \path{TransitiveOperators/SeqSpace/HypTargets.lean}.
++Finite interpolation: \path{TransitiveOperators/SeqSpace/Interpolation.lean}.
++Weighted recurrence: \path{TransitiveOperators/SeqSpace/RecordCyclic.lean}.
++Dense-power inputs: \path{TransitiveOperators/SeqSpace/HypTargets.lean}.
+ \bibitem{paperii} Komorebi P.
+ \emph{Projector-Resolved Seed Calculus II: Refinement Towers, Weighted
+ Transfer, and Integral Separation of Operator Packets}.

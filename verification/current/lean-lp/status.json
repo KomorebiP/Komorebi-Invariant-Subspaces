@@ -1,0 +1,1429 @@
+{
+  "mode": "lp",
+  "pins": {
+    "lean": "4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  "started_utc": "20261207T225348Z",
+  "source_sha256": {
+    "KomorebiLp.RealBlocks": "97f9bf5202ba07e09ee1545b4dd6c5bf4273b3fcb773d964581672da71fc3ff5",
+    "KomorebiLp.Multipliers": "c495a840eaa63cc042511b95e9fa4446071e1764d5b76c68fc539a1a4aabe186",
+    "KomorebiLp.Reach": "3bef5f74f5ee83be3b07c14bdae7fa34462e8cf36ff25d8eed5f2733a4241255",
+    "KomorebiLp.Seams": "14399742e7e25b2b0c0f155287564f3d2c88874aa62f5ad7038b5f614d0a040a",
+    "KomorebiLp.Fibers": "c3682ae95c8ba3a2f50d30915f304c215a5f4f281aa729809e0b6fb573028cec",
+    "KomorebiLp.Limit": "fc485450140022c42524e152b2bf6e5a2ce864deb3f939729b69d513e661ec10",
+    "KomorebiLp.Decay": "57ec7301d31290a9b25bd0863f1f4938dc8bed2d70a04f8e77168512d7e2ee8e",
+    "KomorebiLp.Dyadic": "bae0f0f62e8d462c0e4e3575a61ce71f28b0d8c6b973c90a5c268ad87d61b702",
+    "KomorebiLp.Statement": "063d4864fd8d5f6903bddeafbfc0e46a89de8a7c5ba3064f79236dc04669e48a",
+    "KomorebiLp.Assembler": "26a35a6d2846a84fb83f346fb96f6f3f2bfbc8be6ed440f28b84f0f0650fd06b",
+    "KomorebiLp.Ambient": "20c7129295359df9719df0f94be7ae2fa25234a389bb7def5321eb71390361a5",
+    "KomorebiLp.StepSpace": "aeea2bcd39268b9f8d256fc0da0aab1eb7b8fb93cbf71d960dffb53dafaad865",
+    "KomorebiLp.DyadicStages": "4f54aa473344e12770beab6e10345e5751e7b42cc66d003d74b0874502e15709",
+    "KomorebiLp.ChartRange": "4c59ac961373233555391f1be6ee81ce796d5166c0be84291fdc3f8541eca7e0",
+    "KomorebiLp.SlotOperators": "62b776fbabbb8f02bf37bf224efa87bd56cc97cc3f125f9c317a9ced275bc675",
+    "KomorebiLp.Wiring": "a898abf201e5ffbd2c5a3a1ae5c1d0a5a4c3f366004c99189da1abb5f837b804",
+    "KomorebiLp.Propagation": "2ea52f2b7a5fa54176b529bd5498c8a2aefb91821e0302e978eb6c950380384a",
+    "KomorebiLp.Split": "d20f22cb2e8cc02c8c680826c50c21a47524dd350b8181f8dc87e7cf73eb1088",
+    "KomorebiLp.SmallFactors": "28d1bccb12a124a54d83c603b5911fcf76bee82218b8c77456b0831042101591",
+    "KomorebiLp.RootPairs": "d2329c9107ca408a00424ec09802e5baca95df0ef5c4003a2d5f4d8f7f9f7cd8",
+    "KomorebiLp.MultiplierProduct": "2204f060dfdcc2f0b9ce3f88cf927296bde6ab8b31b7a4d0398e6c177c2bea4d",
+    "KomorebiLp.TriangularBasis": "40f412f8557f6c13e5b6c39b219931aaac1fedae6e337b262060bf6b04d9031f",
+    "KomorebiLp.GridShape": "38496019c2ca2225df8ab39fd707e9e9e67221e5796a409f236f0e0c4b8b33c9",
+    "KomorebiLp.Sewing": "b24476f563b15bd75648af8d5e9d856c0f23027f34c600274b43aaf49aa0749d",
+    "KomorebiLp.DenseApprox": "a43215945743e9cb366e200066e7f92b9906470160aaf50253481a8f81f3afae",
+    "KomorebiLp.DyadicDense": "d613e1178e071214a262ed1acc90784ab018f6f8fbff8b4377b6750de6a5ccdf",
+    "KomorebiLp.MainBridge": "4c76a2b76b0181fc878f19e950ed669f7097afae1d15c8350705f2b7c750e7a7",
+    "KomorebiLp.CyclicBasis": "d886149cd5241fc55173d0f9a2ee6e551041224ffaa6bb7a8712c85ea4439945",
+    "KomorebiLp.Truncated": "122f49b6c18a846aa95c5d165e452a099704ea17bcf622d0777c93099281b9fb",
+    "KomorebiLp.OrderedBlocks": "857abdb73a75d739ae49652165b4a5914194f8887bc04d188d01d00e9971039a",
+    "KomorebiLp.OrderedRows": "123474c33d2ab1dcc0054e38fa5d1932b45b40af5b65beb2410e3b3a5126c77d",
+    "KomorebiLp.MatrixAction": "c992bbf5be7d1b14246385f3594788e33f8383d823d7cefd4929f12d62b48756",
+    "KomorebiLp.Banded": "3d255bd3463cc41855845c69e491b784a8148a114a1238ac15a3620513be1ce2",
+    "KomorebiLp.MultiplierBlock": "0becb07b6c028301bcda58dba042957394785f65ee85934ef9e018478f99242b",
+    "KomorebiLp.CyclicReach": "735c1cd338ab563e1c37e0626c587f3e8a3ef8d99b165c47c3adea34a6f9c300",
+    "KomorebiLp.UniformReach": "7c1907893f446cfd6a2c7f2fff81aa7f59175189e7cbc64fecc09b8d15238551",
+    "KomorebiLp.FiniteCoupling": "fa976ad50ea0e2dbdf83c866ab497050b0a7b7fb908e543f9270d8cd800653de",
+    "KomorebiLp.CoefficientBudget": "b118a46418249b513e61e2b3b123a53729506ef221bc71d46e4eefbac4400f41",
+    "KomorebiLp.FiniteSplit": "5390dd3a2ec5bc40ac6668a886b0bf705b3b034eb5fdf0926de3126446dfb27e",
+    "KomorebiLp.AtomicBlocks": "2eb478bf49f9935ad84a4ad72bfb0737f72833df34191104eace2f0782492776",
+    "KomorebiLp.AtomicTransport": "617e4421aef134649fdc4b9a23b0cf4ab923769c51b482c666930e347e2cf6a9",
+    "KomorebiLp.AtomicLinearSplit": "e2ae6171965d98afb3314a35d88075d998a673bb9a17bc0b5d5e074be688f3c0",
+    "KomorebiLp.AtomicFinite": "80378b5e879951a166396ed4fec09ceebde018734ca895bab51cf4db18b099ac",
+    "KomorebiLp.DyadicLayout": "a54ed547dbf9089b5cfe632c1f02652c0e123afccb4c6b7b010b1b6e05d9d40b",
+    "KomorebiLp.DyadicWiring": "a924ca94d94c083ba4559ed52791026e21e03e1b05e14d238389e95ba26fc7b2",
+    "KomorebiLp.TowerBlock": "60fd4a1c0605324704502165248b395f347eff9a8679c9ebcec5d4b3344e6947",
+    "KomorebiLp.TowerSchedule": "313bfb640e87da9f64324b68c0b31dd32450ad2bb14256f2eb8ef3611a331ba4",
+    "KomorebiLp.AmbientTails": "eb232b47d5b8402d8df5227e5d35a2cb8a354b399d26e930c268bc3dadf7a178",
+    "KomorebiLp.DyadicTower": "bf8392cd7cd8a94cbc672de62cca3dd8ca361ba7e2ef9862530962b3aa0a46e3",
+    "KomorebiLp.ScalarFiber": "b90c3d0c55bf34c939422e8ec90e41e84fffb93ce422b8baef5d9e952d463841",
+    "KomorebiLp.BinaryObservers": "5651346c3505479c1aa139e4387889c3d927f4cc127ebb55fa4aca68ed604b6e",
+    "KomorebiLp.SlotFibers": "f95d3bfd9db2db9cb8d6972ac6b8467bdd8915b53c099d83ae484e86824f3dbd",
+    "KomorebiLp.TowerSplitting": "dce131cd74e4728ed6fc67232750cfe9dbdc484f4b65a76c9e753689581e9e5f",
+    "KomorebiLp.BottomObservers": "b0196186145b1cc17938ee96633c8d450ce5d28083ed0eba12dd8d2061c0052b",
+    "KomorebiLp.TowerObservers": "b3969b57a0d03f59cc782812a4186b30a137bcc319e010d826d4a5bbe3956838",
+    "KomorebiLp.TowerSelection": "a7f37e48eb2e4a2cd16e20236b2549cae049f660c3aa802b1f0dc020def1bd1b",
+    "KomorebiLp.HalfLineResult": "d9f018c6d6b7a5dff8ba2bc85f328b6c90e466e14cd4e7a49f4c9c27b0ef912e",
+    "KomorebiLp.UnitTransfer": "7c68029caffa99b84abf3be82f93ead936c58c2b459921f074fdcd77ea186840",
+    "KomorebiLp.CommonMatrix": "20c0467ab9d8a78ed447c8870e66bf63540a797352f991da67e31f7e97df924c",
+    "KomorebiLp.CommonSlots": "33094539d7289495c7322be67b3df07be6ee2db80f2084b48ee9c63f0a45c1f2",
+    "KomorebiLp.CommonCyclic": "46a477e7a7502b478247cc270481536ef23b91980c26b9323f30a230cbea6b72",
+    "KomorebiLp.CommonMultiplier": "7aaa52f826cab5c8ef79f643bb5cd6c0b509583dcaf030f949302dcbf21d1ef0",
+    "KomorebiLp.CommonSuccessor": "d5bd05711544729185e44654855d51aaf3e731831764cba0d48d85d36ce654ee",
+    "KomorebiLp.CommonReach": "52b6fe7b5931afe33e3c99af4733e57cd9eb996105512b58a9f6acc22212e5db",
+    "KomorebiLp.CommonStageReach": "e7a16d50cd476d19965f61e40bc032e0077583af25894ea6c7aa3038a01650d4",
+    "KomorebiLp.CommonBudget": "41a0f8540dc72d2056f822785096c22520abbfffb426dd90f92b24665673cee9",
+    "KomorebiLp.CommonSchedule": "64f8ff978c36e916194bd4a05a2e59970c591edfbc4b7ab0717c863847fb9f63",
+    "KomorebiLp.CommonTower": "8d5a4ef3fc54fc17ff0d5e3aca6ccde7f88b94a6d6a3ed7b1d7c6538dcc080ab",
+    "KomorebiLp.CompatibleLimits": "d4c30a2c94478224ab03ce0f2be20681972fe71f11542d8d2df9f0a116830f8f",
+    "KomorebiLp.DyadicMatrixValues": "852c010f966f4393668e3fdbdf22b4adadb3b6e987fb056ca789151de22e38de",
+    "KomorebiLp.JointDensity": "31bc19d7f28ed2d3c6b05971be5dccfb13e531f01368f135802d37efa7d7c514",
+    "KomorebiLp.CommonLimits": "d51cb5e9a55bbc13ee3c6236e46fd59a02e3fa038eb6eaf1a76bc3222db18c0f",
+    "KomorebiLp.WeightedEndpoints": "8b692eb1d74f7bb0c3d0f27c715867841b696a4076eb9f118a570d0f0ab8b179",
+    "KomorebiLp.PositiveCompanion.Finite": "cb2178d53a1fa96ff911dd581f67b94a13b9eb39f58e85dd0b7486362c2efeae",
+    "KomorebiLp.PositiveCompanion.Step": "05979718c1edf143486c078e83e1181d3f2d18de1dc05fb533e6b0f23d5cbd88",
+    "KomorebiLp.PositiveCompanion.Cells": "36fe1b00286847e56621cc96bb67050fe598359527d2c0711d1a309458e2c295",
+    "KomorebiLp.PositiveCells": "5fd8580f4d278015fd6b0b7af3c9548da54aa18572e85530c7cedd8e571fcf18",
+    "KomorebiLp.WeightedSuccessor": "7ebcfa58d7398f69ebb62c3158bc1f57407a30be9afd19fc557a745d3ab923d6",
+    "KomorebiLp.PositiveAffineNorm": "b8595e4c7d5afd579e7fdad439257cec197f1f2581f21beeeaa025174881f59f",
+    "KomorebiLp.PositiveMatrixTower": "4a582ffbfcbd9b9842b81f12834a9fe4c595493d9f0710b98c17ab5e3ffae25c",
+    "KomorebiLp.WeakEndpoint": "1f3ce33eaf7b929f4b8602ab0183e23ef2857bc9d877060b39435f7a752337e0",
+    "KomorebiLp.PositiveLimit": "2139be76e3eafe1d92073a647dc8e66cc8d841a6327d10a45b517297fb1dd806",
+    "KomorebiLp.PositiveCone": "d3516f1cbf495d9e513dbe00c2c29633080e8feeba7f337f344856d927f37537",
+    "KomorebiLp.PositiveReach": "e4e30a3314af9ee134229354f95fa181ae9dcef2ac6f546f692ff7e43267634b",
+    "KomorebiLp.PositivePathSplit": "2094443b6c371c502c064765bba26e73085b79d826a3267503e82d387eab4391",
+    "KomorebiLp.PositiveSchedule": "bf59a512e1f9689e55507ed3d50bf5382d4e56ebd6a222ccde5d38cf69c2d553",
+    "KomorebiLp.PositiveLebesgueTower": "efb3f165871056426f48da9613212ee2352e1e78c2db7f9039836d4ba261cdb6",
+    "KomorebiLp.PositivePreadjoint": "0716d4152d0eaf6e6f32b1ba520897f1ae93f6acef7f1f8eaa065d1a30b768e8",
+    "KomorebiLp.PositiveAffinePairing": "253ea800290d0c526f24edb8cae3c284c48a0f87fd8ac16e59bbd7f3e3dfb884",
+    "KomorebiLp.PositiveWeakLimit": "5704f627a5d8f7e12e5741cd09585ae46afe83fb6b0d91832a7258720e02d96a",
+    "KomorebiLp.PositiveStepFunctions": "0e2aabde91c0e00bc752608dc47c6030451e4d1ca357ee048350409fb1f67ba6",
+    "KomorebiLp.FiniteLpFunctional": "5aa2a9ea1a627b18b1f7d16e42fc7a8a2c13e19ef7dcda3bcc73e9a29cfc099b",
+    "KomorebiLp.PositivePathPairing": "537ae4dfb8cc82b02afeaf505c7685cbdcfe8bf0a32436007534a7dbc3b0f455",
+    "KomorebiLp.PositiveSeparation": "1d2531c1b08d1e8ef770a0f0d2b5f7425a4b6414c98bccbbfdc2f84946bd5968",
+    "KomorebiLp.PositiveProjection": "27945b6a528d6958f5209d8772448f297091cc8c8c5fd2eed5de64661d7792d6",
+    "KomorebiLp.PositiveStepPairing": "5cccea904fd117b4f09f89d6bf9fbd42bb3e068655c0be126d3e285793671728",
+    "KomorebiLp.PositivePolynomialLimit": "cfa56d1f3460e5c4be40bc42d1d855e1283dc597ba9cbbc291e74a60cb83dab0",
+    "KomorebiLp.PositiveOrbit": "bc5ab5fef86a5d6d5f1134eba509e22fc7540480c07d688fa8b96c759a88a352",
+    "KomorebiLp.PositiveFiniteOrbit": "1367c807e8de92e9cfb9bdd16207284374246f06b0c5bd08b8e07eac7423a5d0",
+    "KomorebiLp.PositiveRealLimit": "b18e11b00e7c3385e5a253e17c8f7556169d40ca87c988c56ddd69c21f791c44",
+    "KomorebiLp.PositiveTheorem": "2850e11910e0b3a5254b59df1c536b1e2b4bed1f74d586fb8832e0687a27c534",
+    "KomorebiLp": "2734f11c8a56536ba7fd7ea89d63653034a66000f5ec28ae093d173eb0a4f212",
+    "PrintAxioms": "dd07e7474f8697cd99fc7a97a7e5533126548eb923b4f732e317c4b224473c64"
+  },
+  "status": "passed",
+  "kernel_checked": true,
+  "axioms": [
+    {
+      "declaration": "KomorebiLp.Multipliers.clear_one_coeff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RealBlocks.charpoly_companion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RealBlocks.conjugate_factor",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RealBlocks.homogenize",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RealBlocks.homogenize_multiset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RealBlocks.pow_eq_zero_of_mapped_multiplier_product",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RealBlocks.lower_block_charpoly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RealBlocks.pow_eq_zero_of_charpoly",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Seams.advance_crossing",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Reach.first_coefficient_detects",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Reach.stationary_indices",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Reach.convolution_lower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Fibers.good_mass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Fibers.mean_pairing_ge",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Fibers.dual_rpow_bad_mass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Fibers.dual_infty_bad_mass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Limit.norm_aeval_sub_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Limit.noInvariant_of_separates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Limit.noInvariant_of_witnesses",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Limit.dense_orbit_of_noInvariant",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Decay.geometric_tower_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Decay.spectralRadius_eq_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Dyadic.volume_cell",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Dyadic.cell_bisect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerCertificate.conclusion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.lp_of_tower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.SmallFactors.clear_all_coeffs",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.SmallFactors.root_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.RootPairs.root_blocks",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.MultiplierProduct.exists_multipliers",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TriangularBasis.exists_basis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.GridShape.grid_basis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Sewing.exists_small_cyclic_seam_of_commuting",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.SlotOperators.norm_replicate_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.SlotOperators.norm_gap_three_shifts",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Wiring.entry_below_diagonal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Wiring.first_row",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Wiring.last_slot",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Wiring.norm_gap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Wiring.commute_replicate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Split.endpoint_in_square",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Split.split_polynomial",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Propagation.split_tree",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.StepSpace.norm_step_equal_measure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicStages.dyadicEquiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicStages.dyadicChart_refine_single",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicStages.normalization_ratio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicDense.dense_growing_stages",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DenseApprox.stage_approximation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DenseApprox.norming_vector_in_stage",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Ambient.amplify_compat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Ambient.Representation.ambientAlg",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Ambient.Representation.norm_ambient_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Assembler.StageEstimates.exists_certificate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.dyadic_approximants",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.halfLineLp_of_stage_estimates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Truncated.extend_injective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Truncated.evaluate_root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.OrderedBlocks.exists_ordered_multipliers",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.OrderedBlocks.charpoly_map_roots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.OrderedBlocks.nilpotent_truncated",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.OrderedBlocks.matrix_lower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.OrderedBlocks.last_column",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.MatrixAction.ringHom",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.Banded.action_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.MultiplierBlock.exists_multiplier",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CyclicBasis.exists_basis",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CyclicReach.reach_kernel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.UniformReach.endpoint_margin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.FiniteCoupling.sew_multiplier",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.FiniteCoupling.endpoint_annihilation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.FiniteCoupling.exists_coupled_successor",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CoefficientBudget.exists_coefficient_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CoefficientBudget.square_cost",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.FiniteSplit.norm_endpoints_sub_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.FiniteSplit.exists_split_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicLayout.layout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicLayout.flatten_single",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicWiring.include_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicWiring.repeatStage_compat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.AmbientTails.embedding_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.AmbientTails.embedding_norm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerBlock.Step.next",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerSchedule.fast",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerSchedule.split_error_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerSplitting.split_tree",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicTower.op_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicTower.exists_norm_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicTower.estimates",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.ScalarFiber.dual_bad_mass_of_weights",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.BinaryObservers.avg_restrict_norm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.BinaryObservers.avg_project_norm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.BinaryObservers.assemble_pairing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.BottomObservers.bad_mass_right",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerObservers.uniform_right_test",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerObservers.leaf_reach",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerObservers.lift_good_pairings",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.TowerSelection.reach_at_depth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.HalfLineResult.pairing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.HalfLineResult.exists_operator",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.UnitTransfer.toHalfLine_surjective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.UnitTransfer.noInvariant_conjugate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.all_finite_lp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonMatrix.realAction_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonMatrix.norm_realAction_compare",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonSlots.conjugate_slot_action",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonMultiplier.ordered_action",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonCyclic.basis_cyclic",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonSuccessor.exists_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonSuccessor.Step.realizeStep_next",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonBudget.exists_common",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonReach.transfer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonStageReach.uniform_margin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonSchedule.states",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonTower.stages_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonTower.exists_shared_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicMatrixValues.action_in_chart",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.DyadicMatrixValues.chart_actions_real_complex",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.JointDensity.compact_approx",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.JointDensity.joint_render",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CompatibleLimits.operator_limit_ae_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonLimits.operator_spec",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonLimits.op_render",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonLimits.agrees",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.CommonLimits.restricts_real",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeightedEndpoints.abs_mulVec_le_of_row",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeightedEndpoints.weightedMass_mulVec_le_of_column",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeightedEndpoints.weightedPair_mulVec",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeightedEndpoints.good_mass_two_l1_errors",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeightedSuccessor.exists_weighted_split",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeightedSuccessor.weighted_reach_on_compact",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeightedSuccessor.Bound.weighted_rpow_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveMatrixTower.stages_step",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveMatrixTower.cellAction_repeat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositivePathSplit.exists_separator",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveAffineNorm.cellOperator_agrees",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveCone.isClosed_nonnegative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveLebesgueTower.exists_common_positive_norm_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositivePreadjoint.bound_transpose",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositivePreadjoint.weighted_pair_transpose",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveLimit.Stages.exists_weak_endpoint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.WeakEndpoint.dense_orbit_of_cyclic_preadjoint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveAffinePairing.integral_cellAction_adjoint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveWeakLimit.stage_pair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveWeakLimit.exists_common_weakly_continuous_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveReach.exists_margin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveSchedule.split_and_limit_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveSeparation.exists_large_pair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveProjection.average_tendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositivePolynomialLimit.exists_polynomial_close",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveOrbit.exists_stage_separator",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveOrbit.endpoint_dense_orbit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.FiniteLpFunctional.exists_density_on_indicators",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveFiniteOrbit.noInvariant",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveRealLimit.real_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveRealLimit.polynomial_shadow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "KomorebiLp.PositiveTheorem.positive_simultaneous_lp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/replay-lp",
+      "exit_code": 0,
+      "seconds": 91.964,
+      "log": "01.log"
+    },
+    {
+      "command": [
+        "lake",
+        "exe",
+        "cache",
+        "get"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/replay-lp",
+      "exit_code": 0,
+      "seconds": 64.058,
+      "log": "02.log"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/replay-lp/.lake/packages/mathlib",
+      "exit_code": 0,
+      "seconds": 0.003,
+      "log": "03.log"
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/replay-lp",
+      "exit_code": 0,
+      "seconds": 174.165,
+      "log": "04.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "PrintAxioms.lean"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/replay-lp",
+      "exit_code": 0,
+      "seconds": 2.531,
+      "log": "05.log"
+    }
+  ]
+}

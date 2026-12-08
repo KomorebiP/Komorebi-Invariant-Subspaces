@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "title": "Exact finite verification companion",
+  "started_at": "2026-12-07T23:01:02.911620+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "arithmetic": "fractions.Fraction; exact radical sums with certified rational enclosures for square-root weights",
+  "randomness": {
+    "used": false
+  },
+  "source_sha256_before": {
+    "exact.py": "13cad1959d4f73dfc7593bddcd51f8dceefd811288f55eb0a25143c972d64e61",
+    "checks.py": "1c76a63e04e8113d4926dc2061f396084c73711413584b8b1cbf7d7a4b332298",
+    "test_exact.py": "5236f7b72aa03e5e54df5f36dcdd4263ecd5b05760d29b6688bb1596eef11010",
+    "verify.py": "17152c2c00b50cd5484b602718f3381aef586eacbad097806e7cbbe7980822ef"
+  },
+  "status": "passed",
+  "checks": [
+    {
+      "name": "weighted_matrix_endpoints",
+      "status": "passed",
+      "cases": 30375,
+      "assertion_tested": "sum w_i |(Ax)_i|^p <= R^(p-1) C sum w_i |x_i|^p",
+      "matrices": 81,
+      "weight_vectors": 3,
+      "input_vectors": 25,
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "population": "exhaustive only in the finite Cartesian products listed",
+      "sharp_endpoint_formulas_checked": true,
+      "runtime_seconds": 0.36845
+    },
+    {
+      "name": "atomic_coordinate_charts",
+      "status": "passed",
+      "cases": 108,
+      "assertion_tested": "The actual chart, two embedding isometries, diagonal reference, and zero-constant polynomial identity hold",
+      "old_dimension": 2,
+      "middle_dimensions": [
+        1,
+        3,
+        7
+      ],
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "runtime_seconds": 0.014063
+    },
+    {
+      "name": "finite_group_weights",
+      "status": "passed",
+      "cases": 82,
+      "assertion_tested": "Finite products, normalizations, maximal weights and stated endpoint bounds hold",
+      "rational_group_N": [
+        0,
+        64
+      ],
+      "p1_group_N": [
+        0,
+        16
+      ],
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "p1_arithmetic": "exact radical sums; inequalities certified by rational enclosing intervals from integer square roots",
+      "runtime_seconds": 0.063993
+    },
+    {
+      "name": "finite_disjoint_readings",
+      "status": "passed",
+      "cases": 120,
+      "assertion_tested": "The recursively propagated readings satisfy the weighted disjointness inequality",
+      "group_start_N": 0,
+      "depths": [
+        1,
+        6
+      ],
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leaf_patterns": 5,
+      "middle_mass": "nonzero deterministic values included",
+      "runtime_seconds": 0.018653
+    },
+    {
+      "name": "polynomial_perturbation_budgets",
+      "status": "passed",
+      "cases": 78,
+      "assertion_tested": "Exact noncommutative telescoping and coefficient bounds hold; finite budgets admit the stated geometric envelope",
+      "matrix_pairs": 3,
+      "powers": [
+        0,
+        12
+      ],
+      "polynomial_degrees": [
+        0,
+        8
+      ],
+      "schedule_stages": 12,
+      "schedule_dimensions": "d_n=n+1 is a budget fixture, not a constructed atomic tower",
+      "runtime_seconds": 0.044389
+    },
+    {
+      "name": "obstruction_regressions",
+      "status": "passed",
+      "cases": 356,
+      "assertion_tested": "Admissible finite cone, three-copy ideal, and tail-mass examples exhibit the stated obstructions",
+      "cone_pairs": 25,
+      "sampled_commutant_operators": 289,
+      "three_copy": {
+        "d": 3,
+        "k": 2,
+        "next_degree": 5,
+        "dimension": 9
+      },
+      "tail_stages": [
+        0,
+        40
+      ],
+      "non_claim": "No actual cancellation for all polynomials is asserted; the revised weighted recurrence is not refuted",
+      "runtime_seconds": 0.029466
+    },
+    {
+      "name": "signed_successor",
+      "status": "passed",
+      "cases": 4,
+      "assertion_tested": "Real conjugate-pair grids satisfy the listed exact nilpotence, chain, endpoint, and range identities",
+      "specimens": [
+        {
+          "old_dimension": 1,
+          "slots": 3,
+          "dimension": 3,
+          "conjugate_pairs": 0,
+          "tau": "1/3",
+          "epsilon": "1/1000",
+          "Y_minus_Z_norm_star": "1/3",
+          "S_minus_X_norm_star": "1/3000",
+          "endpoint_selector_error_bound": "1001/18000",
+          "similarity_condition_number": "1"
+        },
+        {
+          "old_dimension": 2,
+          "slots": 6,
+          "dimension": 12,
+          "conjugate_pairs": 0,
+          "tau": "1/3",
+          "epsilon": "1/10000",
+          "Y_minus_Z_norm_star": "1/3",
+          "S_minus_X_norm_star": "1/4000",
+          "endpoint_selector_error_bound": "8803/28800",
+          "similarity_condition_number": "4"
+        },
+        {
+          "old_dimension": 3,
+          "slots": 20,
+          "dimension": 60,
+          "conjugate_pairs": 9,
+          "tau": "1/3",
+          "epsilon": "1/152000",
+          "Y_minus_Z_norm_star": "5/12",
+          "S_minus_X_norm_star": "1/16000",
+          "endpoint_selector_error_bound": "44003/115200",
+          "similarity_condition_number": "16"
+        },
+        {
+          "old_dimension": 4,
+          "slots": 20,
+          "dimension": 80,
+          "conjugate_pairs": 9,
+          "tau": "1/3",
+          "epsilon": "1/2128000",
+          "Y_minus_Z_norm_star": "5/12",
+          "S_minus_X_norm_star": "1/64000",
+          "endpoint_selector_error_bound": "176003/460800",
+          "similarity_condition_number": "64"
+        }
+      ],
+      "limitation": "Only d=1,2,3,4 at tau=1/3; no arbitrary-tolerance or arbitrary-dimension conclusion is computed",
+      "runtime_seconds": 3.066615
+    },
+    {
+      "name": "positive_companion",
+      "status": "passed",
+      "cases": 3,
+      "assertion_tested": "The positive companion identities, weighted contraction, cyclicity, guard ordering, order-two reach and endpoint budgets hold",
+      "specimens": [
+        {
+          "old_dimension": 1,
+          "m": 2,
+          "dimension": 4,
+          "minus_indices_zero_based": [
+            0
+          ],
+          "guard_index_zero_based": 1,
+          "plus_indices_zero_based": [
+            2
+          ],
+          "old_weights": [
+            "1"
+          ],
+          "new_weights": [
+            "1/2",
+            "7/5",
+            "1/2",
+            "4/11"
+          ],
+          "eta": "1/38000",
+          "kappa": "1/1331150823014566400000000",
+          "h_eta_degree": 3,
+          "selector_error_upper_bound": "1/38000",
+          "independent_endpoint_examples": 0
+        },
+        {
+          "old_dimension": 2,
+          "m": 2,
+          "dimension": 7,
+          "minus_indices_zero_based": [
+            0,
+            1
+          ],
+          "guard_index_zero_based": 2,
+          "plus_indices_zero_based": [
+            3,
+            5
+          ],
+          "old_weights": [
+            "1",
+            "3/2"
+          ],
+          "new_weights": [
+            "1/2",
+            "3/4",
+            "7/5",
+            "1/2",
+            "4/11",
+            "3/4",
+            "6/11"
+          ],
+          "eta": "1/30625",
+          "kappa": "4/1954964273932340627364507450860880615234375",
+          "h_eta_degree": 5,
+          "selector_error_upper_bound": "1/30625",
+          "independent_endpoint_examples": 0
+        },
+        {
+          "old_dimension": 3,
+          "m": 3,
+          "dimension": 13,
+          "minus_indices_zero_based": [
+            0,
+            1,
+            2
+          ],
+          "guard_index_zero_based": 3,
+          "plus_indices_zero_based": [
+            4,
+            7,
+            10
+          ],
+          "old_weights": [
+            "1",
+            "3/2",
+            "2"
+          ],
+          "new_weights": [
+            "1/2",
+            "3/4",
+            "1",
+            "7/5",
+            "1/2",
+            "4/11",
+            "6/11",
+            "3/4",
+            "6/11",
+            "9/11",
+            "1",
+            "8/11",
+            "12/11"
+          ],
+          "eta": "1/30000",
+          "kappa": "1/14205417930000430467210000012400290000000328050000000007290000000000000000",
+          "h_eta_degree": 19,
+          "selector_error_upper_bound": "1/30000",
+          "independent_endpoint_examples": 2
+        }
+      ],
+      "limitation": "Three rational finite specimens only; this does not compute the compact minimum margin or prove an infinite tower",
+      "runtime_seconds": 0.090525
+    }
+  ],
+  "non_claims": [
+    "No proof of an infinite-dimensional existence, cyclicity, interpolation, or limiting theorem is supplied by these computations.",
+    "Only the finite domains and exponents explicitly listed in each result were checked.",
+    "The code neither constructs the full atomic tower nor evaluates its limiting operator.",
+    "No Lean build, Lean axiom audit, external theorem verification, or upstream historical replay is performed here.",
+    "All matrices and sampled vectors are real. Complex scalar cases are not exhaustively computed."
+  ],
+  "unit_tests": {
+    "count": 8,
+    "failures": 0,
+    "errors": 0,
+    "passed": true
+  },
+  "outcome": "implementation and finite assertion verified in the stated range",
+  "source_sha256_after": {
+    "exact.py": "13cad1959d4f73dfc7593bddcd51f8dceefd811288f55eb0a25143c972d64e61",
+    "checks.py": "1c76a63e04e8113d4926dc2061f396084c73711413584b8b1cbf7d7a4b332298",
+    "test_exact.py": "5236f7b72aa03e5e54df5f36dcdd4263ecd5b05760d29b6688bb1596eef11010",
+    "verify.py": "17152c2c00b50cd5484b602718f3381aef586eacbad097806e7cbbe7980822ef"
+  },
+  "runtime_seconds": 3.703454
+}

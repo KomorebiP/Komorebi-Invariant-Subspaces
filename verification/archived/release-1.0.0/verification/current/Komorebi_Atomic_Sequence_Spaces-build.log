@@ -1,0 +1,9 @@
+note: Running TeX ...
+warning: Komorebi_Atomic_Sequence_Spaces.tex:375: Underfull \hbox (badness 1142) in paragraph at lines 366--375
+note: Rerunning TeX because "Komorebi_Atomic_Sequence_Spaces.aux" changed ...
+warning: Komorebi_Atomic_Sequence_Spaces.tex:375: Underfull \hbox (badness 1142) in paragraph at lines 366--375
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `/workspace/scratch/c4a1e63eeab3/release/build/pdf/Komorebi_Atomic_Sequence_Spaces.log` (19.0009765625 KiB)
+note: Writing `/workspace/scratch/c4a1e63eeab3/release/build/pdf/Komorebi_Atomic_Sequence_Spaces.pdf` (85.84765625 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

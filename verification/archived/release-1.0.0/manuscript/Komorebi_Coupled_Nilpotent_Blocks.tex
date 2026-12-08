@@ -1,0 +1,196 @@
+
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Coupled nilpotent blocks on real and complex Lebesgue spaces},pdfauthor={Komorebi P.}}
+\setlist{leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{Coupled nilpotent blocks on real and complex Lebesgue spaces}
+\author{Komorebi P.}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the coupled-nilpotent-block construction of an operator with no
+proper nonzero closed invariant subspace to the real and complex Lebesgue
+spaces \(L^p\) for \(1\le p<\infty\). Real companion blocks realize the
+conjugate multiplier factors while preserving the two endpoint actions.
+A finite dual estimate carries the separation argument through the limit,
+including for \(L^1\). The same real matrices provide the approximants for
+every exponent in a common half-line model. We give the full written argument
+and verify the simultaneous construction and its compatibility in Lean.
+\end{abstract}
+
+
+\section*{Theorem}
+
+There is one sequence of real matrices whose operator-norm limits, on a common set of dyadic step functions, give compatible contractions \(T_p\) on \(L^p(0,\infty;\mathbb F)\) for every \(1\le p<\infty\) and \(\mathbb F=\mathbb R,\mathbb C\). Each \(T_p\) is quasinilpotent and every nonzero vector is cyclic over its scalar field. In particular, each real and complex \(L^p(0,1)\) admits such an operator, and so does every separable infinite-dimensional real Hilbert space.
+
+Anthropic's finite construction combines cyclicity and approximate independent endpoint actions. Two changes carry it to the spaces above. Real two-slot matrices implement the conjugate pairs in the multiplier identity. In the limit proof, a single almost norming vector and a scalar convexity estimate control the dual endpoint, including for \(p=1\). \href{https://hexagonmath.org/pdf/2612.00240v1}{Anthropic's construction}.
+
+\section{Real blocks and simultaneous norm bounds}
+
+For a matrix \(A\), let \(\|A\|_*\) be the maximum of its induced \(\ell^1\) and \(\ell^\infty\) norms. It bounds every induced \(\ell^p\) norm over either field. In fact, for \(1<p<\infty\), the weighted Hölder inequality in each row and summation over rows give
+
+\[
+\|Ax\|_p^p\le \|A\|_\infty^{p-1}\|A\|_1\|x\|_p^p.
+\]
+
+Let \(t\) be a real cyclic nilpotent matrix of size \(d\), with real cyclic vector \(e\). Take \(0<\tau\le1/3\) with \(\|t\|_*+\tau\le1\). Put \(X=\operatorname{diag}(t,\ldots,t)\) on \(D\) slots. We want a real matrix \(Y\) with these properties:
+
+\begin{itemize}
+\item It commutes with \(X\), is nilpotent of order at most \(D\), and has \(\tau I\) on its first subdiagonal, with zero entries on all lower subdiagonals.
+\item Its first output slot is \(-t\) applied to the first input. Its action on vectors supported in the last slot is \(t\) in that slot.
+\item With \(E_-,E_+\) the first and last slot projections and \(Z=X(E_+-E_-)\), the bound \(\|Y-Z\|_*\le3\tau\) holds.
+
+\end{itemize}
+Start with \(P(z)=1-z^2\), and for each \(k=1,\ldots,d-1\) let \(a_k\) be the current coefficient of \(z^k\). If \(a_k\ne0\), choose an integer \(m\ge1\) with \(|a_k/m|\le\tau^k\) and multiply \(P(z)\) by \((1-(a_k/m)z^k)^m\). This adds \(-a_k\) to the coefficient of \(z^k\) and preserves the coefficients of lower degrees. The new multipliers are the \(k\)-th roots of the real number \(a_k/m\), each repeated \(m\) times. They have modulus at most \(\tau\) and occur with their complex conjugates. Keep the two multipliers \(-1,+1\) of \(1-z^2\) as marked endpoints. After the last cancellation the full list satisfies \(\prod_j(1-u_jz)\equiv1\pmod{z^d}\). Zero multipliers can be added to reach any larger \(D\), in particular one with \(D\ge 2d+1\).
+
+Work first over the commutative ring \(\mathbb R[x]/(x^d)\). A singleton multiplier \(u\in\mathbb R\) contributes diagonal entry \(ux\). An interior pair \(a\pm ib\) occupies adjacent slots and contributes the two-by-two block
+
+\[
+\begin{pmatrix}
+ ax&-b^2x^2/\tau\\
+ \tau&ax
+\end{pmatrix}.
+\]
+
+Place \(\tau\) on the first subdiagonal between successive blocks as well. The matrix is block lower triangular with singleton first and last blocks. The two-by-two determinant is \((\lambda-ax)^2+b^2x^2\). After factoring over \(\mathbb C[x]/(x^d)\), the characteristic polynomial of the whole matrix is \(\prod_j(\lambda-u_jx)\). Its coefficient at \(\lambda^{D-k}\) is \(x^k[z^k]\prod_j(1-u_jz)\). For \(1\le k<d\) the latter coefficient is zero, and for \(k\ge d\) we have \(x^k=0\). Hence the characteristic polynomial is \(\lambda^D\). The identity holds in the real ring because it embeds in the complex one. Cayley-Hamilton applies over a commutative ring by the universal matrix identity, giving the vanishing of the \(D\)-th power. Substitute \(t\) for \(x\) to obtain \(Y\). All entries are polynomials in \(t\), which proves commutation with \(X\).
+
+In \(Y-Z\), the interior diagonal has norm at most \(\tau\|t\|_*\) and the lower shift has norm \(\tau\). The upper entries of the interior pairs form a partial shift, with norm at most \(\tau\|t^2\|_*\) since \(|b|\le\tau\). These bounds prove the required \(3\tau\) estimate. The endpoint properties follow from the endpoint blocks being singletons.
+
+The \(dD\) vectors \(g_{ij}=X^iY^j[e]_0\), \(0\le i<d\), \(0\le j<D\), form a real basis. Their last possible nonzero slot is \(j\), where the vector equals \(\tau^j t^ie\). In this basis \(X\) increments \(i\) and \(Y\) increments \(j\), with zero at their respective last indices. Define \(R g_{d-1,j}=g_{0,j+1}\) for \(j<D-1\) and set the other entries to zero. For \(\varepsilon>0\) with \(\varepsilon\|R\|_*\le\tau\), let \(S=X+\varepsilon R\). It follows the entire basis in a single weighted chain and satisfies
+
+\[
+ S^{dD}=0,\qquad S^d=\varepsilon Y,\qquad \|S-X\|_*\le\tau.
+\]
+
+In particular \(S\) is a contraction in every \(\ell^p\) norm, including the endpoint matrix norms used to define \(\|\cdot\|_*\).
+
+\section{Finite separation and independent endpoint actions}
+
+Fix \(1\le p<\infty\) and let \(q\) be the conjugate exponent, with \(q=\infty\) when \(p=1\). Use linear functionals \(f\) in the dual. In normalized \(\ell^p\) coordinates define \(V^\pm v=2^{1/p}v_\pm\), where \(v_\pm\) is an endpoint component. Dually set \(W^\pm f=2^{1/q}f_\pm\). Write \(\mathcal I_1(t)\) for the operators \(t^2a(t)\) of norm at most one, with coefficients in \(\mathbb F\) and the operator norm for the chosen \(p\).
+
+\textbf{Separation.} There is \(\mu>0\), independent of \(p\) and \(\mathbb F\), such that whenever \(\|v\|_p,\|f\|_q\le8\) and \(\|V^-v\|_p,\|W^+f\|_q\ge1/2\), some \(A\in\mathcal I_1(S)\) satisfies \(\operatorname{Re}f(Av)\ge\mu\).
+
+Let \(N=dD\), \(B=d^2\), and \(Q_i=S^i[e]_0\). Output in the first slot vanishes on \(\operatorname{ran}S^B\), since the first row of \(Y\) is \((-t,0,\ldots,0)\) and \(S^B=\varepsilon^dY^d\). Similarly the last slot is contained in \(\ker S^B=\operatorname{ran}S^{N-B}\). Write \(v=\sum_i a_iQ_i\) and \(b_j=f(Q_{N-1-j})\). Choose a common \(C\ge1\) bounding all column \(\ell^1\) norms of \(Q\) and the induced \(\ell^\infty\) norm of its inverse. Then all coefficients are bounded by \(M=8C\). The first slot of \(v\) has norm at least \(1/4\) and only the first \(B\) columns of \(Q\) contribute, so \(\max_{i<B}|a_i|\ge 1/(4BC)\). The same lower bound holds for \(\max_{j<B}|b_j|\), by evaluating \(f\) on a unit vector supported in the last slot which norms \(f_+\), and expanding that vector in the last \(B\) columns.
+
+For completeness, start with \(r_0=1/(4BC)\) and let \(r_{h+1}=r_h^2/(4NM)\). The first indices at which \(|a_i|,|b_j|\) reach these thresholds start at most \(B-1\) and move only down. One of the first \(2B-1\) transitions keeps both indices fixed. At their sum \(k\), the resulting leading product in \((a*b)_k\) has modulus at least \(r_h^2\), and the other summands total at most \(NMr_{h+1}\) in absolute value. Thus
+
+\[
+ |f(S^{N-1-k}v)|=|(a*b)_k|\ge \tfrac34 r_h^2.
+\]
+
+Here \(k\le2B-2\), so \(N-1-k\ge2\). Multiply that power of \(S\) by a sign or phase and take \(\mu=r_{2B-2}^2/2\).
+
+\textbf{Splitting.} There is \(L(t)\ge1\), independent of \(p,\mathbb F\), such that for \(A_\pm\in\mathcal I_1(t)\) some \(G\in\mathcal I_1(S)\) is within \(32L(t)\tau\) of \(A_-\oplus0\oplus\cdots\oplus0\oplus A_+\). To see this, take the canonical representative \(A=t^2p_A(t)\) with \(\deg p_A<d-2\) when \(d>2\), and \(p_A=0\) otherwise. The map from \(A\) to its coefficients is linear on the ideal, so the weighted coefficient norm \(\sum_j(j+1)|[z^j]p_A|\) is bounded by a fixed constant times the largest absolute entry of \(A\). For \(A\) of norm at most one in any \(\ell^p\) geometry, its entries have modulus at most one. This gives \(L(t)\) uniform in \(p\) and the field.
+
+Set \(W_\pm=(Y^2\pm SY)/2\) for this paragraph. These are in \(S^2\mathbb F[S]\) by \(S^d=\varepsilon Y\). Since \(X^2E_\pm=(Z^2\pm XZ)/2\), \(\|Y-Z\|\le3\tau\), \(\|Y\|\le2\), and \(\|S-X\|\le\tau\), we have
+
+\[
+\|W_\pm-X^2E_\pm\|\le (9\tau+4\tau)/2.
+\]
+
+The polynomial perturbation bound shows that evaluating each canonical \(p_{A_\pm}\) at \(S\) in place of \(X\) costs at most \(L(t)\tau\); see \href{https://github.com/KomorebiP/The-Komorebi-Program/blob/05399dfff2f86cd319351edd090df2ff3913fe3f/papers/paper-ii/editable/traditional/Paper_II_Traditional_Final.tex\#L2212-L2280}{Komorebi Paper II, power and polynomial defect bounds}. Hence \(G_0=\sum_\pm p_{A_\pm}(S)W_\pm\) is within \(15L(t)\tau\) of the target block diagonal, whose norm is at most one. Divide by \(1+16L(t)\tau\) to get the required \(G\).
+
+\section{A single tower on a common function space}
+
+Start with \(t_0=0\) of dimension one, \(\tau_0=1/2\), and \(\mu_0=1\). Write \(d_n\) for the size of \(t_n\) and \(L_n=L(t_n)\). Before choosing the next matrix take \(\tau_{n+1}>0\) with
+
+\[
+\tau_{n+1}\le\tfrac12\tau_n,\qquad
+\gamma_{n+1}:=32L_n\tau_{n+1}\le 2^{-n-3}\min_{j\le n}\mu_j,\qquad
+2d_n\tau_{n+1}\le2^{-nd_n}.
+\]
+
+The finite construction gives \(t_{n+1}=S\) and \(\mu_{n+1}\). The bound \(\|t_n\|_*\le\sum_{j\le n,\ j\ge1}\tau_j\le1/2\) supplies the contraction hypotheses at each step. All choices are common to the entire family of exponents and both fields.
+
+Represent stage \(n\) by step functions supported on \([0,2^{-n}d_n)\) and constant on intervals of length \(2^{-n}\). To go up one level, bisect the existing cells and assign their left and right halves to the first and last slots. Append \((D_{n+1}-2)d_n\) new cells to the right for the interior slots, in any fixed order. The coordinate order for the bisected cells is inherited from stage \(n\). The union \(\mathcal D\) of these stage spaces is dense in every \(L^p(0,\infty)\) with finite \(p\). Indeed \(D_{n+1}\ge3\) makes \(2^{-n}d_n\) tend to infinity, and the mesh tends to zero, so compactly supported continuous functions are approximated in each \(L^p\) norm. Taking means on the stage cells and setting the value elsewhere to zero gives a contractive projection \(P_n\) onto the stage space. Its norm convergence \(P_nx\to x\) follows by density and contractivity.
+
+In coordinates normalized by the \(L^p\) norm of each cell indicator, the inclusion is \(i(b)=2^{-1/p}([b]_-+[b]_+)\), where \([b]_\pm\) inserts a vector in the specified slot. A stage matrix \(A\) acts on all later stages by iterating equal block diagonal repetitions. The repetitions agree on nested stages and have the same norm as \(A\), and this extension \(\widehat A\) respects products. The actual action on step functions is independent of \(p\): changing from cell values to normalized coordinates at any fixed stage multiplies all coordinates by a common scalar. The norm estimates for the limit are
+
+\[
+\|\widehat t_{n+1}-\widehat t_n\|\le\tau_{n+1},\qquad
+T_p=\lim_n\widehat t_n,\qquad
+\|T_p-\widehat t_n\|\le2\tau_{n+1}.
+\]
+
+These are the summable-tail estimates in each \(L^p\) operator norm. Vector-norm convergence implies convergence in measure for the images of every step function, so the limits for different exponents agree there. For an input in two spaces, \(P_nx\) approximates it in both norms, which proves agreement on the intersection. Complex limits restrict to the real ones. \href{https://github.com/KomorebiP/The-Komorebi-Program/blob/68eac89310fa81448ae11439a6b1fc6dc592e716/monographs/komorebi-space/source/chapters/05c_iteration.tex\#L13-L39}{Komorebi Space, summable-movement theorem}.
+
+As \(\widehat t_n^{d_n}=0\), the norm estimate for the difference of two operator powers gives \(\|T_p^{d_n}\|\le 2d_n\tau_{n+1}\le2^{-nd_n}\), and submultiplicativity gives quasinilpotence. Badea and Nayak also give this argument for complex Hilbert space. \href{https://hexagonmath.org/pdf/2612.00458v1\#page=40}{Badea, §8} and \href{https://hexagonmath.org/pdf/2612.00541v1}{Nayak, Corollary 5.6}.
+
+\section{Separation on the limit, including the \(L^1\) endpoint}
+
+Fix \(p<\infty\) and its conjugate exponent \(q\), and a unit vector \(x\) and unit linear functional \(\varphi\) on \(L^p\). Use the norms of the normalized finite coordinates in this proof. For a step down a level, \(V^\pm\) and \(W^\pm\) are the scaled primal and dual coordinate maps from §2. Iterated paths from level \(m\) to level \(n\) have all endpoint choices equally likely and maps \(V_s,W_s\), respectively. At each level,
+
+\[
+\mathbb E_\pm\|V^\pm v\|_p^p\le\|v\|_p^p,\qquad
+\mathbb E_\pm\|W^\pm f\|_q^q\le\|f\|_q^q\quad(q<\infty),
+\]
+
+and for \(q=\infty\) each dual map is contractive. These follow by summing just the two endpoint coordinates in the relevant direct sum norm. Each primal map fixes previously embedded vectors, interpreted in the earlier stage. Also
+
+\[
+\tfrac12\big((W^-f)(b)+(W^+f)(b)\big)=f(i(b)),
+\]
+
+since \(2^{1/q}/2=2^{-1/p}\). For a prescribed terminal choice such as \(+\), expectations of nonnegative quantities over the other choices are at most twice their full-path expectations.
+
+Choose \(n\ge1\) so that \(a=P_{n-1}x\) is within \(1/64\) of \(x\) and a unit vector \(b\) in stage \(n-1\) satisfies \(\operatorname{Re}\varphi(b)\ge1-\eta\). Both requests follow from density. For finite \(q\), set \(c_q=2^{-q}-1+q/2>0\) and choose \(0<\eta\le c_q/(16q)\). For \(q=\infty\), choose \(0<\eta\le1/32\).
+
+For \(m\ge n\), let \(v=P_mx\) and \(f=\varphi|_{K_m}\), with \(K_m\) the stage space. Their norms are at most one, and \(\|v-a\|\le1/64\). For paths \(s\) from \(m\) to \(n\), the following four conditions hold together on at least half the paths:
+
+\begin{enumerate}
+\item \(\|V_sv\|_p\le8\). By the moment bound the failure probability is at most \(8^{-p}\le1/8\).
+\item \(\|W_sf\|_q\le8\). For finite \(q\) the failure probability is at most \(8^{-q}\le1/8\), and for \(q=\infty\) the inequality holds on every path.
+\item \(\|V_n^-V_sv\|_p\ge1/2\). The mean of \(\|V_n^-V_s(v-a)\|_p^p\) is at most \(2/64^p\). The error exceeds \(1/4\) on at most \(2/16^p\le1/8\) of the paths. On the other paths the scaled first component has norm at least \(\|a\|-1/4>1/2\).
+\item \(\|W_n^+W_sf\|_q\ge1/2\). Including both possible terminal choices, put \(z=\operatorname{Re}((W_n^\pm W_sf)(b))\). The mean of \(z\) equals \(\operatorname{Re}\varphi(b)\). For finite \(q\), \(\mathbb E|z|^q\le1\), and the nonnegative function \(F_q(z)=|z|^q-1-q(z-1)\) has expectation at most \(q\eta\) and is at least \(c_q\) wherever \(z\le1/2\). After conditioning on the \(+\) terminal choice, \(z<1/2\) therefore has probability at most \(2q\eta/c_q\le1/8\). For \(q=\infty\), \(|z|\le1\) and \(\mathbb E(1-z)\le\eta\), so conditioning on \(+\) gives failure probability at most \(4\eta\le1/8\). This proves the condition without an approximation of \(\varphi\) in dual norm.
+
+\end{enumerate}
+On each good path, the separation result produces \(A_s\in\mathcal I_1(t_n)\) with \(\operatorname{Re}((W_sf)(A_sV_sv))\ge\mu_n\). Use zero for the other paths. Write \(U^\pm b=2^{1/q}[b]_\pm\), so \(W^\pm f=f\circ U^\pm\). Let \(U_s\) denote the composition up the path and put \(C_m=\mathbb E_s U_s A_s V_s\). Thus \(\operatorname{Re} f(C_mv)\ge\mu_n/2\). At every level, \(\tfrac12 U^\pm B V^\pm\) acts as \(B\) in the indicated slot and zero elsewhere, because \(2^{1/p+1/q}=2\). Consequently \(C_m\) is assembled by repeatedly taking block diagonals at the endpoints. Its norm is at most one.
+
+Apply finite splitting inductively starting from the \(A_s\). There is \(A_m\in\mathcal I_1(t_m)\) with \(\|A_m-C_m\|\le\sum_{n<j\le m}\gamma_j\). Indeed the two child errors combine by their maximum, after which the parent splitting adds at most \(\gamma_j\). Write \(h_m=z^2p_{A_m}\) for the defining polynomial, whose degree-weighted coefficient sum is at most \(2L_m\). Then
+
+\[
+\|h_m(T_p)-\widehat A_m\|\le4L_m\tau_{m+1}\le\gamma_{m+1}.
+\]
+
+Only the input needs a norm approximation. We have \(\varphi(\widehat A_mv)=f(A_mv)\) exactly since \(v\) and \(A_mv\) are in stage \(m\), and \(\|\widehat A_m\|\le1\). It follows that
+
+\[
+\operatorname{Re}\varphi(h_m(T_p)x)
+\ge \mu_n/2-\sum_{j>n}\gamma_j-\|x-P_mx\|
+\ge \mu_n/4-\|x-P_mx\|>0
+\]
+
+for large \(m\). Every nonzero linear functional therefore detects some point in the polynomial orbit of each nonzero vector. By Hahn-Banach the polynomial orbit is dense. The proof uses real polynomials in the real case.
+
+\section{Lean formalization}
+
+The Lean theorem \texttt{KomorebiLp.all\_finite\_lp} proves that for each \(1\le p<\infty\), over either \(\mathbb R\) or \(\mathbb C\), Lebesgue \(L^p(0,1)\) admits a contraction with spectral radius zero and no proper nonzero closed invariant subspace. The proof uses Lean 4.34.1 and the Mathlib revision pinned in the project manifest.
+
+The formal construction builds the finite successors and their cyclic bases in normalized dyadic coordinates. Repetition intertwines exact inclusion, so the prescribed norm bounds control the coupled successors in the ambient operator algebra. The tolerance schedule gives both summable movements and fast estimates for powers at the nilpotence orders. The stage pairing proof uses a finite primal reweighting argument in place of the conjugate-exponent calculation in Section 4.
+
+In that argument, let \(z_s\) denote the real dual pairing on a path, and let \(m\) be the mass of paths on which \(z_s\le1/2\). If the starting vector almost norms the functional, then \(\mathbb E z\ge1-\eta\). Reweight the primal vector by \(1-t\) on those paths and by \(1\) elsewhere. The exact primal norm identity gives \(1-\eta\le (1-mu)^{1/p}+tm/2\), where \(u=1-(1-t)^p\). Concavity bounds the first term by \(1-mu/p\). One can choose \(t>0\) with \(u/p\ge3t/4\) and then set \(\eta=t/64\). This gives \(m\le1/16\) and, after conditioning on the last slot, a bad mass of at most \(1/8\). The same argument applies at \(p=1\).
+
+Lean then lifts the positive pairings on at least half the paths to a uniform positive pairing at each sufficiently late stage, transfers it to the limit and applies Hahn-Banach. The change of variables to the unit interval is verified by the one-dimensional Jacobian formula and an explicit inverse for the induced \(L^p\) isometry.
+
+The simultaneous result starts from the real matrix sequence in \texttt{CommonSchedule.states}. Once the dimension \(D\) of a successor is fixed, the construction can choose its seam perturbation with real \(\ell^1\) operator norm error at most \(\tau/D^2\). Each matrix entry is bounded by that norm, and the sum of their absolute values bounds the induced operator norm in every \(\ell^p\) geometry over either field. Thus the seam has error at most \(\tau\) in all the spaces. Lean also verifies a common coefficient budget and a common positive separation margin before choosing each subsequent tolerance.
+
+The theorem \texttt{CommonLimits.operator\_spec} gives the claimed limit properties from that single schedule, and \texttt{CommonLimits.op\_render} verifies its real matrix action on dyadic cell values. Joint density in two finite \(L^p\) norms and uniqueness of limits in measure prove almost-everywhere agreement on their intersection. This is \texttt{CommonLimits.agrees}. The theorem \texttt{CommonLimits.restricts\_real} proves that the complex limit restricts to the real limit.
+
+\section*{Scope and verification}
+
+\begin{itemize}
+\item The individual statement on \(L^p(0,1)\) follows by the isometric change of variables \((U_pf)(s)=(1+s)^{-2/p} f(s/(1+s))\) from \((0,1)\) to \((0,\infty)\). The simultaneous statement refers to the common half-line model.
+\item The endpoint \(L^\infty(0,1)\) has a separate obstruction. On any nonseparable Banach space, the closed linear span of the forward iterates of any nonzero vector is separable and is a proper nonzero closed invariant subspace.
+\item The proof builds on Anthropic's finite blocks and splitting, and on the perturbation and summable-tail estimates identified above. Badea's fast-tail refinement applies already to complex Hilbert space, and its discussion in §9c identifies the difficulty with all-real scalar multipliers. The two-slot reformulation and the dual estimate above are derived here. See \href{https://hexagonmath.org/pdf/2612.00458v1\#page=40}{Badea, §§8-9}.
+\item The written proof was self-reviewed. The exact finite checker tests the first real matrices where a nonzero \(t^2\) term is required. The written argument uses no computational premise.
+\end{itemize}
+\end{document}

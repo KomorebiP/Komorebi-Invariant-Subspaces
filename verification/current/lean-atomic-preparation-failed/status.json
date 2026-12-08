@@ -1,0 +1,107 @@
+{
+  "mode": "atomic",
+  "pins": {
+    "lean": "4.37.0-rc2",
+    "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+    "lin": "370686330be62860af62527c9f4aa1683fb56afe"
+  },
+  "started_utc": "20261207T230010Z",
+  "source_sha256": {
+    "KomorebiLp.RealBlocks": "97f9bf5202ba07e09ee1545b4dd6c5bf4273b3fcb773d964581672da71fc3ff5",
+    "KomorebiLp.Multipliers": "c495a840eaa63cc042511b95e9fa4446071e1764d5b76c68fc539a1a4aabe186",
+    "KomorebiLp.SmallFactors": "28d1bccb12a124a54d83c603b5911fcf76bee82218b8c77456b0831042101591",
+    "KomorebiLp.RootPairs": "d2329c9107ca408a00424ec09802e5baca95df0ef5c4003a2d5f4d8f7f9f7cd8",
+    "KomorebiLp.MultiplierProduct": "2204f060dfdcc2f0b9ce3f88cf927296bde6ab8b31b7a4d0398e6c177c2bea4d",
+    "KomorebiLp.Truncated": "122f49b6c18a846aa95c5d165e452a099704ea17bcf622d0777c93099281b9fb",
+    "KomorebiLp.OrderedBlocks": "857abdb73a75d739ae49652165b4a5914194f8887bc04d188d01d00e9971039a",
+    "KomorebiLp.Seams": "14399742e7e25b2b0c0f155287564f3d2c88874aa62f5ad7038b5f614d0a040a",
+    "KomorebiLp.Limit": "fc485450140022c42524e152b2bf6e5a2ce864deb3f939729b69d513e661ec10",
+    "KomorebiLp.Sewing": "b24476f563b15bd75648af8d5e9d856c0f23027f34c600274b43aaf49aa0749d",
+    "KomorebiLp.CyclicBasis": "d886149cd5241fc55173d0f9a2ee6e551041224ffaa6bb7a8712c85ea4439945",
+    "KomorebiLp.CyclicReach": "735c1cd338ab563e1c37e0626c587f3e8a3ef8d99b165c47c3adea34a6f9c300",
+    "KomorebiLp.AtomicBlocks": "2eb478bf49f9935ad84a4ad72bfb0737f72833df34191104eace2f0782492776",
+    "KomorebiLp.SlotOperators": "62b776fbabbb8f02bf37bf224efa87bd56cc97cc3f125f9c317a9ced275bc675",
+    "KomorebiLp.AtomicTransport": "617e4421aef134649fdc4b9a23b0cf4ab923769c51b482c666930e347e2cf6a9",
+    "KomorebiLp.OrderedRows": "123474c33d2ab1dcc0054e38fa5d1932b45b40af5b65beb2410e3b3a5126c77d",
+    "KomorebiLp.Wiring": "a898abf201e5ffbd2c5a3a1ae5c1d0a5a4c3f366004c99189da1abb5f837b804",
+    "KomorebiLp.MatrixAction": "c992bbf5be7d1b14246385f3594788e33f8383d823d7cefd4929f12d62b48756",
+    "KomorebiLp.Banded": "3d255bd3463cc41855845c69e491b784a8148a114a1238ac15a3620513be1ce2",
+    "KomorebiLp.MultiplierBlock": "0becb07b6c028301bcda58dba042957394785f65ee85934ef9e018478f99242b",
+    "KomorebiLp.Split": "d20f22cb2e8cc02c8c680826c50c21a47524dd350b8181f8dc87e7cf73eb1088",
+    "KomorebiLp.Decay": "57ec7301d31290a9b25bd0863f1f4938dc8bed2d70a04f8e77168512d7e2ee8e",
+    "KomorebiLp.Statement": "063d4864fd8d5f6903bddeafbfc0e46a89de8a7c5ba3064f79236dc04669e48a",
+    "KomorebiLp.Assembler": "26a35a6d2846a84fb83f346fb96f6f3f2bfbc8be6ed440f28b84f0f0650fd06b",
+    "KomorebiLp.CoefficientBudget": "b118a46418249b513e61e2b3b123a53729506ef221bc71d46e4eefbac4400f41",
+    "KomorebiLp.FiniteSplit": "5390dd3a2ec5bc40ac6668a886b0bf705b3b034eb5fdf0926de3126446dfb27e",
+    "KomorebiLp.AtomicLinearSplit": "e2ae6171965d98afb3314a35d88075d998a673bb9a17bc0b5d5e074be688f3c0",
+    "KomorebiLp.TriangularBasis": "40f412f8557f6c13e5b6c39b219931aaac1fedae6e337b262060bf6b04d9031f",
+    "KomorebiLp.GridShape": "38496019c2ca2225df8ab39fd707e9e9e67221e5796a409f236f0e0c4b8b33c9",
+    "KomorebiLp.UniformReach": "7c1907893f446cfd6a2c7f2fff81aa7f59175189e7cbc64fecc09b8d15238551",
+    "KomorebiLp.FiniteCoupling": "fa976ad50ea0e2dbdf83c866ab497050b0a7b7fb908e543f9270d8cd800653de",
+    "KomorebiLp.AtomicFinite": "80378b5e879951a166396ed4fec09ceebde018734ca895bab51cf4db18b099ac",
+    "KomorebiOrderTwoInterpolation": "72e9aa09ae045546b0f12a5b65827c4247090f2eb5dcf09aebb44ae0edadf36e",
+    "KomorebiAtomicCharts": "bc62f97c3bde349cf85b4429100728bf9bb382a5833c9aeb513f3a8b12ee9ed7",
+    "KomorebiAtomicEndpointFields": "365848cf730803505a6e87a031e3f7284014a7f312a0fa51a2185828c4291153",
+    "KomorebiAtomicGridChart": "f19a73d5d5877033d74f612f9cefd26e4cd14b88e7c7d598307605da38ccbc40",
+    "KomorebiAtomicStageFields": "6a851d0e5c1fdfe1e4b61bc408237ff96b6086ca5dce3fb9e3d6916f45b438f9",
+    "KomorebiAtomicSignedCoupling": "80a8dc1ef429c6d1d680debad975f4f08d9ca5103ae39416d9175dcd506bbdfd",
+    "KomorebiAtomicLimit": "7a60ed99897562e711633a21f2cb9c08d6171b139a7bb4af40f813c277c65a15",
+    "KomorebiAtomicGroups": "78411699f9b8dc9c795762e06f6cb03262b0ec2486ee86343c532381b0fa9aa9",
+    "KomorebiAtomicCoefficients": "d2c2cf962714fb14e2e45fe9108de65e6e42cb0384f2de0880dc6b8ccd75956c",
+    "KomorebiAtomicWeighted": "1e60c7f79ef685843d91a2631b2487685e347125cb1c8b4bc43c561c0cb0dccb",
+    "KomorebiAtomicTelescoping": "72ed7dafe25cf4c9834297794ea748ab122338bf402b8be6e7669637530bf727",
+    "KomorebiAtomicAssembly": "5d71f67ed4a45e240326e630a1999bcb803be7c42b755c95f12ec1a4dfe749bf",
+    "KomorebiAtomicSeqLp": "182e4fd866d2d7e409c8b1aacdc42a3b3b15e9cd49d2c9e70742d99b0071e62e",
+    "KomorebiAtomicSignedStages": "259f7b8a2147b2706b974941bcd211a02353884e02b6d0d9e8d3c76ecd831b8a",
+    "KomorebiAtomicSignedCertificate": "a006e371331844eb3131ebf293c1ba8697cab9c6a99d11cf9117b47ec89a661e",
+    "CheckSignedDependencies": "20590c58f049dbf8279d12052bdf1b9535e0531395b6411118bf07d56cb2f4d9",
+    "KomorebiAtomicRealification": "db4f8a69601818bf70c2e2bed3a22131ebb39d935146067406f2b393982e32df",
+    "KomorebiAtomicRealSeqLp": "e407bdd0a378ed292179779a859366b2e8129bf44bc376ba8de658b61402da28",
+    "KomorebiAtomicC0": "1ea81eae1d25ee0ad8252fd758d3c70d74d01afa7850e8033dfe4682b42b1eb8",
+    "KomorebiAtomicEllOneDual": "185dae11d67c1ef1039cba94785ce4e4a6a9036abc88f47e1b4e06fb265405e9",
+    "KomorebiAtomicWeakAdjoint": "35f15452d029e58655546094d77c4e55b74bcac49abac4223e44de543104b041",
+    "KomorebiAtomicWeakEllInfinity": "6894fb371256c79da7415620b7cce28929a44db60c989996e659c5e185835e12",
+    "KomorebiAtomicRescaling": "8262870fce981c0109e3127e15bcae09019917ae43c801ccfa35515e438e7e26"
+  },
+  "status": "failed",
+  "kernel_checked": false,
+  "error": "Command failed with exit 1; see /workspace/scratch/c4a1e63eeab3/review/fresh-atomic/03.log",
+  "steps": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/upstream-lin",
+      "exit_code": 0,
+      "seconds": 0.002,
+      "log": "01.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/upstream-lin",
+      "exit_code": 0,
+      "seconds": 0.05,
+      "log": "02.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/c4a1e63eeab3/review/upstream-lin",
+      "exit_code": 1,
+      "seconds": 0.715,
+      "log": "03.log"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "pass_id": "lean-static",
+  "issues": [],
+  "checks": {
+    "scope": "All 126 packaged Lean sources; public theorem statement interfaces; local import closure; two fresh pinned kernel replays; upstream source and license pins.",
+    "source_archive_sha256": "18a5d608c9252174d12bdb072ed11145289f422c2a54b02eabddef3172b98680",
+    "static_report": "../lean-static.json",
+    "source_preservation": "../lean-source-preservation.json",
+    "fresh_summary": "../lean-summary.json",
+    "detailed_report": "../lean-reproducibility.md",
+    "fresh_lp_result": {
+      "status": "passed",
+      "axiom_records": 157,
+      "source_modules": 103
+    },
+    "fresh_atomic_result": {
+      "status": "passed",
+      "axiom_records": 63,
+      "source_modules": 55,
+      "signed_dependency_checks": 2,
+      "warnings": 18
+    },
+    "recovered_failure": {
+      "evidence": "lean-atomic-preparation-failed/status.json",
+      "cause": "A preparatory Lake dependency checkout and the first driver launch overlapped, causing a Git index lock; no local proof compilation had begun.",
+      "resolution": "Waited for setup to finish, then repeated the full atomic replay in a new output/log directory; it passed."
+    },
+    "unreviewed_scope": "The full handwritten proof and novelty assessment are outside this reproducibility pass. The omitted historical standalone EllThreeReplay is outside the packaged proof dependency graph.",
+    "method": "Delegated tool-assisted self-review with inherited project context. Fresh compilation and exact declaration/definition inspection.",
+    "model_assignment": {
+      "assignment_source": null,
+      "requested_model": null,
+      "requested_reasoning": null,
+      "actual_model": null,
+      "actual_reasoning": null,
+      "fallback_reason": null
+    }
+  }
+}

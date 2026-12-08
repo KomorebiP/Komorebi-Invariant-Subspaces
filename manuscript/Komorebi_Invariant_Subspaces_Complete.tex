@@ -1,0 +1,1569 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{xurl}
+\setlist{leftmargin=*}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={Counterexamples to the invariant subspace problem on ell(p), c0, Lp(0,1), and Lp(0,infinity): all finite exponents over both scalar fields, with weak-star endpoints},
+  pdfauthor={Komorebi P.}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rn}{\mathcal R}
+\newcommand{\cn}{\mathcal C}
+\definecolor{diagramink}{RGB}{28,52,64}
+\definecolor{minusink}{RGB}{30,99,118}
+\definecolor{plusink}{RGB}{135,74,38}
+\tikzset{
+  diagram line/.style={draw=diagramink, line width=.6pt},
+  diagram arrow/.style={diagram line, -{Latex[length=5pt]}},
+  diagram box/.style={diagram line, rounded corners=2pt, fill=diagramink!4,
+    align=center, inner xsep=6pt, inner ysep=6pt},
+  minus box/.style={diagram box, draw=minusink, fill=minusink!10},
+  plus box/.style={diagram box, draw=plusink, fill=plusink!10}
+}
+\title{Counterexamples to the invariant subspace problem\\
+on \(\ell^p\), \(c_0\), \(L^p(0,1)\), and \(L^p(0,\infty)\)\\[.4em]
+{\large All finite exponents over both scalar fields, with weak-star endpoints}}
+\author{Komorebi P.}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a positive real operator on \(L^1(0,1)\) whose restrictions
+and complexification are compatible quasinilpotent contractions on
+\(L^p(0,1)\) for every \(1\le p\le\infty\). Every nonzero vector has
+a polynomial orbit dense in norm at finite exponents and dense in the
+weak star topology at infinity. The operator at infinity is weak star
+continuous. Weighted matrix estimates control the \(L^1\) and
+\(L^\infty\) norms simultaneously. We then use signed coupled blocks to construct a compatible family
+on real and complex
+\(L^p(0,\infty)\), \(1\le p<\infty\), and a complete atomic recurrence
+on real and complex \(\ell^p\) at finite exponents and on \(c_0\).
+The atomic operators are chosen separately for each exponent and
+field. Banach transposition supplies the weak star endpoint on
+\(\ell^\infty\). The three constructions are presented in full,
+with their finite interpolation and alternative inputs for dense powers
+identified. We give the correspondence with the Lean formalizations
+in two pinned environments and state the scope of the exact finite
+Python checks.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+For a bounded linear operator \(T\) on a Banach space \(X\), a
+linear subspace \(M\) is invariant under \(T\) if \(T(M)\subseteq M\).
+Claude and Anthropic constructed a bounded operator on complex \(\ell^2\)
+whose only norm closed invariant subspaces are \(\{0\}\) and the whole
+space \cite[Theorem~1.1]{anthropic}. Our complex sequence space theorem
+recovers that conclusion at \(p=2\). It gives a quasinilpotent
+contraction on \(\ell^p(\mathbb N,\mathbb C)\) for every
+\(1\le p<\infty\). We also obtain the real \(\ell^p\) results for
+the same exponents and the real and complex \(c_0\) results using
+the constructions of CoolRmal \cite{lin}.
+In each case the polynomial orbit of every nonzero vector is dense
+in the norm, which is the supremum norm on \(c_0\). These existence
+statements choose an operator for each space and scalar field.
+
+On the unit interval we prove a simultaneous positive result.
+Tradacete obtained a positive example on \(L^2(0,1)\) \cite{tradacete}.
+We construct one positive real operator on \(L^1(0,1)\) whose
+restrictions, along with their complexifications, give
+quasinilpotent contractions on \(L^p(0,1)\) for every
+\(1\le p\le\infty\). Positivity means that functions nonnegative
+almost everywhere have nonnegative images. The construction is
+simultaneous in the sense that the actions at two exponents agree
+on every function in their intersection. For \(L^p(0,\infty)\),
+the common matrix construction in Section~\ref{sec:halfline} gives a second
+simultaneous family over both fields for \(1\le p<\infty\),
+with polynomial orbits dense in the norm for every nonzero vector.
+
+For finite \(p\), density on \(L^p(0,1)\) is also in the norm.
+For \(L^\infty(0,1)\) and \(\ell^\infty(\mathbb N)\), the
+operators are weak star continuous and the polynomial orbit of
+every nonzero vector is dense in the weak star topology. The
+tests for density are integration against \(L^1(0,1)\) and
+summation against \(\ell^1(\mathbb N)\), respectively.
+The invariant subspace conclusion at these two endpoints
+therefore concerns subspaces closed in the weak star topology.
+
+The proof uses the finite construction of Tradacete \cite[Section~2]{tradacete},
+the polynomial method of Claude and Anthropic \cite{anthropic}, and the
+common choice of approximating matrices in Section~\ref{sec:halfline}. The partitions
+of the interval have cells of unequal lengths. We control the induced
+\(L^1\) and \(L^\infty\) operator norms with a single matrix estimate so
+that every step works for all \(p\). We begin the density proof by
+approximating both functions in the \(L^1\) norm. We then use
+their \(L^p\) and \(L^q\) norms, where \(p\) and \(q\) are conjugate
+exponents, to bound the error in passing to the limit.
+
+For a polynomial \(P(z)=\sum_{j=0}^k a_jz^j\), write
+\(P(T)=\sum_{j=0}^k a_jT^j\), with \(T^0=I\). The polynomial orbit
+of \(f\) is the set of all \(P(T)f\). We write \(\F\) for the
+scalar field \(\mathbb R\) or \(\mathbb C\).
+
+\begin{theorem}\label{thm:main}
+There is a positive real linear operator on \(L^1((0,1),\mathbb R)\)
+whose restrictions and whose complexification give contractions
+\(T_p\) on \(L^p((0,1),\F)\) for all \(1\le p\le\infty\).
+Each \(T_p\) has spectral radius zero. At finite \(p\), the polynomial
+orbit of every nonzero \(f\) is dense in the \(L^p\) norm.
+The operator \(T_\infty\) is continuous for
+\(\sigma(L^\infty,L^1)\), and the polynomial orbit of every nonzero
+\(f\) is dense in that topology.
+\end{theorem}
+
+We use the bilinear pairing
+\[
+ \pair{f}{g}=\int_0^1 f(s)g(s)\,ds
+\]
+over both fields. For complex scalars, this amounts to replacing the
+second argument of the sesquilinear pairing by its complex conjugate.
+The weak star topology on \(L^\infty\), denoted
+\(\sigma(L^\infty,L^1)\), is the coarsest topology that makes
+\(f\mapsto\pair{f}{g}\) continuous for every \(g\in L^1\).
+
+Table~\ref{tab:results} summarizes this theorem together with
+Theorems~\ref{thm:halfline} and~\ref{thm:atomic} below. Each row covers both
+scalar fields and gives a quasinilpotent contraction. The density
+claims apply to every nonzero vector. The existence statements
+in the table have formal proofs in Lean. Section~\ref{sec:verification}
+identifies their source files and the scope of the accompanying checks.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{0.94\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Space & Conclusion \\
+\midrule
+\(\ell^p(\mathbb N)\), finite \(p\) & Orbits dense in the norm. The construction is for a fixed \(p\) and field. \\
+\(c_0(\mathbb N)\) & Orbits dense in the supremum norm. \\
+\(\ell^\infty(\mathbb N)\) & Continuity and density for the weak star topology of the \(\ell^1\) pairing. \\
+\(L^p(0,1)\), \(1\le p\le\infty\) & Positive and simultaneous across all \(p\). Norm density at finite \(p\), with weak star continuity and density at infinity. \\
+\(L^p(0,\infty)\), finite \(p\) & Simultaneous across finite exponents, with norm density. \\
+\bottomrule
+\end{tabularx}
+\caption{Existence and density on the spaces considered. The finite
+ exponent range is \(1\le p<\infty\).}
+\label{tab:results}
+\end{table}
+
+\subsection{Polynomial orbits and the topology at infinity}
+The polynomial orbit \(\{P(T)x:P\in\F[z]\}\) is a linear subspace.
+It is invariant because \(TP(T)x=Q(T)x\) for \(Q(z)=zP(z)\).
+Its closure is invariant in any topology for which \(T\) is
+continuous. Conversely, a closed invariant subspace containing \(x\)
+contains the polynomial orbit and its closure. Hence every nonzero
+vector has a dense polynomial orbit precisely when the only closed
+invariant subspaces are \(\{0\}\) and the entire space.
+
+To test density, fix \(x\ne0\). A proper closed linear subspace is
+annihilated by some nonzero continuous linear functional. It therefore
+suffices, for each such functional, to find one polynomial \(P\)
+on which the functional does not vanish when applied to \(P(T)x\).
+On the unit interval and for finite \(p\), every continuous linear
+functional on \(L^p\) is given by pairing with a function \(g\in L^q\).
+Here \(1/p+1/q=1\), with \(1/\infty=0\).
+At \(p=\infty\), the continuous linear functionals for
+\(\sigma(L^\infty,L^1)\) are exactly the pairings with \(g\in L^1\).
+Thus at every exponent we need to find \(P\) such that
+\(\pair{P(T)x}{g}\ne0\) for a given nonzero pair \(x,g\).
+
+\subsection{Organization and local notation}
+Sections~\ref{sec:positive-finite} through~\ref{sec:pair} prove the positive
+interval theorem. Section~\ref{sec:halfline} gives the complete signed
+half-line construction. Section~\ref{sec:sequence} gives the atomic
+recurrence, and Section~\ref{sec:transfer} supplies the alternative
+realification argument and the weak star transfer. The correspondence
+with the formal proofs is given in Section~\ref{sec:verification}.
+
+The stage parameters and matrix symbols are local to each construction.
+In particular, the weighted unit ball
+\(\mathcal I_{\F}(t,w)\) of Section~\ref{sec:positive-finite}, the
+unit ball at a fixed \(p\), denoted \(\mathcal I_1(t)\), in
+Section~\ref{sec:halfline-finite}, and the full order-two ideal
+\(I_2(A)=A^2\F[A]\) of Section~\ref{sec:atomic-finite} have different
+norm conventions. Each is defined where it is used. Matrices act on
+column vectors, and operator norms are induced by the stated vector
+norms. The three constructions also use different realizations of
+finite matrices on their limiting spaces. These realizations are
+specified separately.
+
+\section{The weighted finite successor}\label{sec:positive-finite}
+For a vector of positive cell lengths \(w=(w_i)\), let
+\(\norm{v}_{p,w}=(\sum_i w_i|v_i|^p)^{1/p}\) for finite \(p\), and
+\(\norm{v}_{\infty,w}=\max_i|v_i|\). Write
+\[
+ \rn(A)=\max_i\sum_j |A_{ij}|,\qquad
+ \cn_w(A)=\max_j w_j^{-1}\sum_i w_i|A_{ij}|,\qquad
+ \norm{A}_{*,w}=\max\{\rn(A),\cn_w(A)\}.
+\]
+The row sum \(\rn(A)\) is the operator norm for the supremum norm,
+and \(\cn_w(A)\) is the operator norm for \(\norm{\cdot}_{1,w}\).
+The quotient \(w_i/w_j\) in the latter converts mass on the input
+coordinate \(j\) to mass on the output coordinate \(i\).
+For \(1<p<\infty\), applying the weighted Hölder inequality to each
+row and then summing gives
+\[
+ \sum_i w_i |(Av)_i|^p
+ \le \rn(A)^{p-1}\sum_{i,j} w_i|A_{ij}|\,|v_j|^p
+ \le \rn(A)^{p-1}\cn_w(A)\norm{v}_{p,w}^p.
+\]
+This proves \(\norm{A}_{p,w\to p,w}\le\norm{A}_{*,w}\) for all
+\(1\le p\le\infty\). The maximum of the two endpoint operator norms
+is submultiplicative because each of the operator norms is.
+For a nilpotent matrix \(t\), let \(\F[t]=\{P(t):P\in\F[z]\}\)
+and set
+\[
+ \mathcal I_{\F}(t,w)=
+ \{A\in t^2\F[t]:\norm{A}_{*,w}\le1\}.
+\]
+The factor of \(t^2\) lets us use polynomials with zero constant and
+linear terms. In the proof below it also means the reach estimate
+must come from the powers \(S^2,S^3,\ldots\) of the successor.
+
+\begin{lemma}\label{lem:step}
+Let \(t\) be a nonnegative real \(d\times d\) matrix, \(d\ge1\), strictly
+lower triangular with positive first subdiagonal, and
+\(\norm{t}_{*,w}<1\). Take \(m=\max\{2,d\}\) and \(d'=d+1+md\).
+Distinguish two disjoint copies of the \(d\) old indices in the
+successor. Give each old index in each of those two copies weight
+\(w_i/2\). Fix arbitrary positive weights for the remaining indices.
+Denote the new weights by \(w'\). For matrices on the old indices,
+let \(D(A_-,A_+)\) act by these two blocks and by zero on the remaining
+coordinates. Denote the indices of the two copies by \(J_-\) and \(J_+\).
+
+For any \(\delta,\gamma>0\), there is a real nonnegative matrix \(S\)
+on the successor indices, strictly lower triangular with positive
+first subdiagonal in an ordering specified below, such that
+\[
+ \norm{S-D(t,t)}_{*,w'}\le\delta,\qquad \norm{S}_{*,w'}<1 .
+\]
+For either \(\F\) and every pair \(A_-,A_+\in\mathcal I_\F(t,w)\),
+there is a polynomial action \(G\in\mathcal I_\F(S,w')\) with
+\(\norm{G-D(A_-,A_+)}_{*,w'}\le\gamma\).
+There is a \(\mu>0\) valid over both fields with the following property.
+If \(\norm{v}_{1,w'},\norm{g}_{1,w'}\le2\) and
+\[
+ \sum_{i\in J_-}w'_i|v_i|\ge\tfrac14,\qquad
+ \sum_{i\in J_+}w'_i|g_i|\ge\tfrac14 ,
+\]
+then some \(A\in\mathcal I_\F(S,w')\) satisfies
+\(\operatorname{Re}\sum_i w'_i(Av)_i g_i\ge\mu\).
+\end{lemma}
+
+\begin{proof}
+We use the ordering from \cite[Lemma~2.1 and Proposition~2.2]{tradacete}.
+The first \(d\) indices form the minus copy. The next index is a
+single extra coordinate, called the guard. The remaining \(md\)
+indices form \(m\) copies of the old set, numbered from \(0\) to \(m-1\).
+Copy \(0\) is the plus copy. On these \(md\) indices, order first by
+the old index and then by the copy number. Figure~\ref{fig:successor}
+shows the couplings for \(m=3\).
+
+Let \(X=D(t,t)\). The half weights give
+\(\norm{D(A_-,A_+)}_{*,w'}=\max\{\norm{A_-}_{*,w},\norm{A_+}_{*,w}\}\).
+On the last \(m\) copies define
+\[
+ B_\eta(v_0,\ldots,v_{m-1})
+  =(tv_0+\eta tv_{m-1},\,\eta v_0,\ldots,\eta v_{m-2}).
+\]
+Set \(U_\eta=t\oplus0\oplus B_\eta\), and let \(Y\) be zero on the
+first block and guard, with \(t\) repeated across the last \(m\) copies.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small, every node/.style={text=diagramink}]
+  \node[minus box, minimum width=2.1cm] (minus) at (0,0)
+    {\textbf{Minus copy}\\\(t\) on the old block};
+  \node[diagram box] at (2.38,0) {Guard\\\(0\)};
+  \node[plus box, minimum width=2cm] (plus) at (4.5,0)
+    {\textbf{Plus copy}\\\(v_0\), with \(t\)};
+  \node[diagram box, minimum width=1.2cm] (mid) at (7.0,0) {\(v_1\)};
+  \node[diagram box, minimum width=1.2cm] (last) at (9.2,0) {\(v_2\)};
+  \node[font=\small\bfseries] at (6.85,1.12) {Coupled group \(B_\eta\)};
+  \draw[diagram line] (3.42,.70) -- (10.0,.70);
+  \draw[diagram arrow] (plus.east) -- node[above] {\(\eta I\)} (mid.west);
+  \draw[diagram arrow] (mid.east) -- node[above] {\(\eta I\)} (last.west);
+  \draw[diagram arrow, rounded corners=5pt]
+    (last.south) -- (9.2,-1.05) -- node[below] {\(\eta t\)} (4.5,-1.05) -- (plus.south);
+\end{tikzpicture}
+\caption{The successor before adding \(\kappa F\), with the copies
+ drawn separately for \(m=3\). Each marked copy has cell weights
+ \(w_i/2\). The return arrow applies \(t\) and increases the old index.}
+\label{fig:successor}
+\end{figure}
+
+We can regard \(B_\eta\) as an \(m\times m\) matrix over the
+commutative algebra \(\F[t]\). Expanding \(\det(zI-B_\eta)\) along
+the first row gives \(z^m-tz^{m-1}-\eta^mt\).
+A matrix over a commutative algebra satisfies its characteristic
+polynomial, which gives the first identity below. Here \(Z\) acts by
+\(t\) in each of the last \(m\) copies.
+\[
+ B_\eta^m=Z(B_\eta^{m-1}+\eta^m I),\qquad B_\eta^{md}=0 .
+\]
+For the second identity, raise both sides to power \(d\),
+using \(Z^d=0\) and the fact that \(Z\) commutes with \(B_\eta\).
+The factor \(B_\eta^{m-1}+\eta^m I\) is invertible for \(\eta>0\).
+Its inverse is a finite geometric sum in the nilpotent
+\(-\eta^{-m}B_\eta^{m-1}\), so we may take
+\[
+ h_\eta(z)=\eta^{-m}z^m
+   \sum_{r=0}^{md-1}\bigl(-\eta^{-m}z^{m-1}\bigr)^r .
+\]
+This gives \(h_\eta(B_\eta)=Z\) and \(h_\eta(U_\eta)=Y\).
+Here \(h_\eta(t)=0\) because \(m\ge d\).
+The coefficients may be large for small \(\eta\), so we first fix
+\(\eta\) and then choose the subdiagonal perturbation \(\kappa F\).
+
+In the stated ordering, a term \(\eta v_j\) increases the copy
+number while a term involving \(t\) increases the old index.
+Thus \(U_\eta\) is strictly lower triangular and nonnegative.
+Let \(F\) have ones on the first subdiagonal and zeros elsewhere.
+For \(0<\kappa\le\eta\), the matrix \(S=U_\eta+\kappa F\) has a
+strictly positive first subdiagonal. The difference \(U_\eta-X\)
+is \(\eta\) times a fixed matrix. With the weights fixed, there is
+a constant \(C\), independent of \(\eta,\kappa\), such that
+\(\norm{S-X}_{*,w'}\le C\eta\).
+We take \(\eta\) small enough to have \(C\eta\le\delta\) and
+\(\norm{X}_{*,w'}+C\eta<1\), and impose one more bound on \(\eta\)
+below. After fixing \(\eta\), we choose \(\kappa>0\) by continuity
+of \(h_\eta\) at \(U_\eta\) so that
+\(\norm{h_\eta(S)-Y}_{*,w'}\le\eta\).
+
+Put \(W_+=Sh_\eta(S)\) and \(W_-=S^2-W_+\). These are in \(S^2\F[S]\).
+The identities \(XY=D(0,t^2)\) and \(X^2-XY=D(t^2,0)\) give
+\[
+ \norm{W_+-D(0,t^2)}_{*,w'}\le (1+C\norm{Y}_{*,w'})\eta,\qquad
+ \norm{W_--D(t^2,0)}_{*,w'}\le (2C+1+C\norm{Y}_{*,w'})\eta.
+\]
+The positive subdiagonal gives \(t^{d-1}e_1\ne0\), and
+\(t^d=0\) by triangularity. Thus the minimal polynomial is \(z^d\).
+Each \(A\in\mathcal I_\F(t,w)\) has a unique polynomial representative
+\(q_A=z^2p_A\) of degree less than \(d\), taking \(q_A=0\) for
+\(A=0\). Its coefficients depend linearly on \(A\). On the compact
+unit ball in this finite dimensional space, the sum
+\(\sum_k(k+1)|[z^k]p_A|\) is bounded by a constant \(K\) that
+depends only on \(t,w\). We take \(K\) valid over both fields.
+For \(P=p_A\), this gives
+\(\norm{P(S)}_{*,w'}\le K\) and
+\(\norm{P(S)-P(X)}_{*,w'}\le KC\eta\) by telescoping powers.
+Put
+\[
+ G_0=p_{A_-}(S)W_-+p_{A_+}(S)W_+
+\]
+and write \(D_-=D(t^2,0)\), \(D_+=D(0,t^2)\). Since
+\(p_{A_-}(X)D_-+p_{A_+}(X)D_+=D(A_-,A_+)\), we have
+\[
+ \norm{G_0-D(A_-,A_+)}_{*,w'}
+ \le K\sum_{\varepsilon\in\{-,+\}}
+       \bigl(\norm{W_\varepsilon-D_\varepsilon}_{*,w'}
+             +C\eta\norm{D_\varepsilon}_{*,w'}\bigr)
+ \le C'\eta
+\]
+for a constant \(C'\) fixed before \(\eta\). The reference
+\(D(A_-,A_+)\) has norm at most one, so rescaling \(G_0\) by
+\(\max(1,\norm{G_0}_{*,w'})^{-1}\) adds at most \(C'\eta\) to
+the error. The remaining bound \(2C'\eta\le\gamma\) gives the
+required approximation.
+
+To prove the pairing bound, let \(r\) be the first nonzero
+coordinate of \(v\). For \(2\le k\le d'-r\), the first nonzero
+coordinate of \(S^kv\) is \(r+k\), with value
+\(v_r\prod_{j=0}^{k-1}S_{r+j+1,r+j}\). These vectors have
+distinct first nonzero coordinates and form a basis of the
+coordinate subspace supported from \(r+2\) through \(d'\).
+The mass on \(J_-\) gives \(r\le d\), and the plus copy starts
+at or after \(d+2\). We can therefore find \(P\in S^2\F[S]\)
+such that \(Pv\) equals \(\overline{g}\) on the plus copy and
+zero elsewhere. This gives the positive pairing
+\(\sum_{i\in J_+}w'_i|g_i|^2\). Rescale \(P\) into
+\(\mathcal I_\F(S,w')\). For each admissible pair \(v,g\), the
+maximum of the real pairing over this matrix ball is now
+positive. It varies continuously with \(v,g\) because the
+pairing is jointly continuous and the matrix ball is compact.
+Its minimum on the compact set of admissible pairs is positive.
+Taking the smaller of the two minima gives \(\mu\) for both fields.
+\end{proof}
+
+\paragraph{Example with \(d=3\).}
+With equal old weights, let \(t e_1=a e_2\), \(t e_2=a e_3\), and
+\(t e_3=0\) for \(0<a<1\). Here \(m=3\), \(d'=13\), and
+\(t^2e_1=a^2e_3\). The two lifts \(W_-\) and \(W_+\) approximate
+the action of \(t^2\) on the corresponding single marked copy.
+For instance \(W_--W_+\) approaches \(D(t^2,-t^2)\) as the prescribed
+tolerance goes to zero. The two outputs from the first coordinate
+of the marked copies are then approximately \(a^2e_3\) and \(-a^2e_3\)
+in their own copies. This is the independent endpoint action that
+will allow different polynomials in different branches of the
+refinement tree.
+
+\section{Realization on the unit interval}\label{sec:interval-realization}
+Start with the one cell \([0,1/2)\) and \(t_0=0\). At stage \(n+1\)
+bisect each stage \(n\) interval, placing the two halves in the minus
+and plus copies. Divide the fresh interval
+\([1-2^{-(n+1)},1-2^{-(n+2)})\) equally among the remaining indices
+of Lemma~\ref{lem:step}. This defines the weights before the small
+matrix parameters are chosen. The support of stage \(n\) is
+\([0,1-2^{-(n+1)})\) and its mesh is at most \(2^{-(n+1)}\).
+At the first step \(d=1\) and \(m=2\), so the marked cells have
+length \(1/4\) and the new guard and auxiliary cells each have
+length \(1/8\), as shown in Figure~\ref{fig:cells}. The order of the
+coordinates in the matrix is independent of the spatial order of the
+intervals.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=10.7cm,y=.9cm,font=\small,
+    every node/.style={text=diagramink}]
+  \node[anchor=east,font=\small\bfseries] at (-.02,1.66) {Stage 0};
+  \node[anchor=east,font=\small\bfseries] at (-.02,-.01) {Stage 1};
+  \draw[diagram line, dashed, draw=diagramink!55] (0,1.35) -- (0,.29);
+  \draw[diagram line, dashed, draw=diagramink!55] (.5,1.35) -- (.5,.29);
+  \draw[diagram line, fill=diagramink!9] (0,1.35) rectangle (.5,1.97);
+  \draw[diagram line, dotted] (.5,1.35) rectangle (1,1.97);
+  \node at (.25,1.66) {Old cell of length \(1/2\)};
+  \node at (.75,1.66) {Outside stage support};
+  \draw[diagram line, fill=minusink!14] (0,-.30) rectangle (.25,.29);
+  \draw[diagram line, fill=plusink!15] (.25,-.30) rectangle (.5,.29);
+  \draw[diagram line, fill=diagramink!12] (.5,-.30) rectangle (.625,.29);
+  \draw[diagram line, fill=diagramink!5] (.625,-.30) rectangle (.75,.29);
+  \draw[diagram line, dotted] (.75,-.30) rectangle (1,.29);
+  \node at (.125,0) {Minus half};
+  \node at (.375,0) {Plus half};
+  \node at (.5625,0) {Guard};
+  \node at (.6875,0) {Extra};
+  \node at (.875,0) {Outside};
+  \draw[diagram line] (.5,.47) -- (.75,.47);
+  \node[above] at (.625,.47) {New interval};
+  \foreach \x/\name in {0/0,.25/{\frac14},.5/{\frac12},.625/{\frac58},.75/{\frac34},1/1}
+    \node[below] at (\x,-.34) {\(\name\)};
+\end{tikzpicture}
+\caption{First interval refinement. Splitting the old cell preserves
+ its total length. Dividing the new interval supplies both extra cell
+ weights before the coupling parameters are selected.}
+\label{fig:cells}
+\end{figure}
+
+On each cell \(I\) at stage \(n\), define \(P_nf\) to have the
+constant value \(|I|^{-1}\int_I f\). Put \(P_nf=0\) off the union
+of the cells. Averaging is contractive on each \(L^p\), and integration
+over the cells gives \(\pair{P_n f}{g}=\pair{f}{P_n g}\).
+For a continuous \(f\) on \([0,1]\), write \(\omega_f(\rho)\) for the
+largest oscillation of \(f\) between points at distance at most
+\(\rho\). On the cells the pointwise error is at most
+\(\omega_f(2^{-(n+1)})\), and the interval left over has length
+\(2^{-(n+1)}\). Thus for finite \(p\),
+\[
+ \norm{P_n f-f}_p
+ \le \omega_f(2^{-(n+1)})+\norm{f}_\infty\,2^{-(n+1)/p}.
+\]
+Since continuous functions are dense in \(L^p\) for finite \(p\),
+the contractivity of \(P_n\) extends this convergence to every
+function in those spaces.
+
+Write \(I_i=[a_i,a_i+w_i)\) for the cells of any fixed stage. The
+ambient realization \(\widehat A\) of a matrix \(A\) at this stage
+is given for \(0<u<1\) by
+\[
+ (\widehat A f)(a_i+w_i u)=\sum_j A_{ij}f(a_j+w_j u),
+\]
+with zero output off the cells. Affine maps preserve null sets.
+Writing \(F_j(u)=f(a_j+w_j u)\), for finite \(p\) we obtain
+\[
+ \norm{\widehat A f}_p^p
+ =\int_0^1\norm{A F(u)}_{p,w}^p\,du
+ \le \norm{A}_{*,w}^p\int_0^1\norm{F(u)}_{p,w}^p\,du
+ \le \norm{A}_{*,w}^p\norm{f}_p^p.
+\]
+Taking the essential supremum gives the same bound at \(p=\infty\).
+At each \(u\), composing two realizations amounts to multiplying
+their matrices. Averaging in \(u\) commutes with that matrix action,
+so \(\widehat A\) commutes with \(P_n\). The identity matrix acts as
+multiplication by the indicator of the union of the cells. For
+polynomials \(q\) with \(q(0)=0\), multiplicativity therefore gives
+\(q(\widehat A)=\widehat{q(A)}\).
+
+The realization of \(D(A,A)\) at stage \(n+1\) equals the realization
+of \(A\) at stage \(n\). A point with normalized coordinate \(v\)
+in a minus or plus half has normalized coordinate \(v/2\) or
+\((1+v)/2\) in the parent cell. The formula for \(\widehat A\) at
+these parent coordinates uses exactly the same input points as the
+copy of \(A\) acting on the corresponding halves. Both realizations
+vanish on the fresh interval.
+
+\subsection{Choosing the tolerances}
+Let \(d_n\) be the size of \(t_n\), and let \(\mu_n>0\) be the
+reach margin from Lemma~\ref{lem:step} when \(t_n\) was constructed,
+with \(\mu_0=1\). Let \(L_n\ge1\) bound
+\(\sum_{k\ge1} k|[z^k]q_A|\) for the reduced representatives
+of \(\mathcal I_\F(t_n,w^{(n)})\) over both fields. Put
+\[
+ \gamma_{n+1}=2^{-n-4}\min_{0\le j\le n}\mu_j .
+\]
+Starting from \(\delta_0=1/2\), take \(\delta_{n+1}>0\) with
+\[
+ \delta_{n+1}\le\tfrac12\delta_n,\qquad
+ 2L_n\delta_{n+1}\le\gamma_{n+1},\qquad
+ 2d_n\delta_{n+1}\le 2^{-(n+1)d_n}.
+\]
+The first bound makes the sum of all later perturbations at most
+\(2\delta_{n+1}\). For contractions \(A,B\), writing \(A^k-B^k\)
+as a sum of \(k\) terms each containing \(A-B\) gives, for
+\(q(z)=\sum_kq_kz^k\),
+\[
+ \norm{q(A)-q(B)}\le\left(\sum_{k\ge1}k|q_k|\right)\norm{A-B}.
+\]
+The second bound consequently limits the error in polynomial evaluation
+when the operator at stage \(n\) is replaced by the limit. The third
+does the same for the power \(d_n\), which is zero on the operator
+at stage \(n\). The data in these three bounds are fixed when we
+choose \(\delta_{n+1}\).
+
+Use Lemma~\ref{lem:step} with \(\delta=\delta_{n+1}\) and
+\(\gamma=\gamma_{n+1}\) to define \(t_{n+1}\). Repeating a matrix
+in the two marked copies preserves its norm, so
+\(\norm{t_n}_{*,w^{(n)}}\le\sum_{j=1}^n\delta_j\le1/2\).
+Thus the strict norm bound in Lemma~\ref{lem:step} holds at every
+stage.
+
+The identity for repeated matrices gives
+\(\norm{\widehat t_{n+1}-\widehat t_n}_{p\to p}\le\delta_{n+1}\).
+Consequently the operators converge in norm on each \(L^p\), with
+limit \(T_p\) and \(\norm{T_p-\widehat t_n}_{p\to p}\le2\delta_{n+1}\).
+Each \(\widehat t_n\) preserves nonnegative functions, and so does
+the limit because the positive cone is norm closed. The finite
+formulas agree across exponents. Since convergence in \(L^p(0,1)\)
+implies convergence in \(L^1(0,1)\), \(T_p f=T_1 f\) for \(f\in L^p\).
+All matrices are real, so their limits also agree under complexification.
+Telescoping powers and using \(\widehat t_n^{d_n}=0\) gives
+\[
+ \norm{T_p^{d_n}}_{p\to p}\le 2d_n\delta_{n+1}
+ \le 2^{-(n+1)d_n}.
+\]
+Over the complex field, the spectral radius formula bounds the radius
+by the root of order \(d_n\) of \(\norm{T_p^{d_n}}_{p\to p}\), which
+is at most \(2^{-(n+1)}\) for every \(n\). Thus the spectral radius
+is zero. The same power estimate holds for the real operator.
+
+On \(L^1\), use the affine formula with matrix
+\(A^\dagger_{ji}=(w_i/w_j)A_{ij}\). Changing variables from each
+cell to \(u\) gives
+\[
+ \int (\widehat A f)g
+  =\sum_{i,j} w_i A_{ij}\int_0^1
+      f(a_j+w_j u)g(a_i+w_i u)\,du
+  =\int f\,\widehat{A^\dagger}g .
+\]
+Thus \(\widehat{A^\dagger}\) is a preadjoint of \(\widehat A\).
+The preadjoints at successive stages converge in operator norm on
+\(L^1\), since a bounded operator and its adjoint have equal norms,
+including for the differences of successive stages.
+The adjoint of their limit is \(T_\infty\). Pairing \(T_\infty f\)
+with \(g\in L^1\) therefore amounts to pairing \(f\) with the image
+of \(g\) under the preadjoint. This proves continuity for the weak
+star topology.
+
+\section{Density of the polynomial orbits}
+\label{sec:pair}
+Fix \(1\le p\le\infty\), let \(q\) be its conjugate exponent, and
+take nonzero \(f\in L^p\) and \(g\in L^q\).
+Both functions belong to \(L^1\) on the unit interval. Scaling
+them by positive constants has no effect on whether the pairing
+is zero, so we take \(\norm{f}_1=\norm{g}_1=1\).
+Write \(M=\norm{f}_p\norm{g}_q\) and choose \(n\ge1\) with
+\[
+ a=P_{n-1}f,\quad b=P_{n-1}g,\qquad
+ \norm{f-a}_1,\norm{g-b}_1\le1/64,\qquad
+ M\,2^{-n-3}\le1/8 .
+\]
+With \(n\) fixed, the lower bound \(\mu_n\) from Lemma~\ref{lem:step}
+is fixed as well. We will use later stages \(N\) to make the
+projection errors small relative to this bound.
+
+\subsection{Selecting descendant pairs}
+Fix \(N\ge n\) and let \(v,w\) be the vectors of values of
+\(P_N f,P_N g\) on the stage \(N\) cells. For each word \(s\) of length
+\(k=N-n\) in the two symbols minus and plus, follow the indicated
+sequence of halves from every cell at stage \(n\). The resulting
+family has one descendant for each stage \(n\) cell. Let \(v_s,w_s\)
+be the values of \(P_N f,P_N g\) on these descendants. Each descendant
+has length \(2^{-k}\) times its ancestor length, and the \(2^k\)
+families are disjoint. Since \(a,b\) are constant on each stage \(n\)
+cell, their values on all the descendant families are the same.
+
+Write \(\mathbb E_s\) for the average over these words. The factor
+\(2^{-k}\) in the average converts each stage \(n\) weight to
+the length of its descendant. Thus the first average below is at
+most the \(L^1\) error \(\norm{P_N f-a}_1\), and the same holds
+for \(g,b\). Because \(P_Na=a\) and \(P_Nb=b\), contractivity
+gives the last inequalities:
+\[
+ \mathbb E_s\norm{v_s-a}_{1,w^{(n)}}\le\norm{P_N f-a}_1\le1/64,\qquad
+ \mathbb E_s\norm{w_s-b}_{1,w^{(n)}}\le\norm{P_N g-b}_1\le1/64 .
+\]
+For either of these errors, the fraction of words on which it exceeds
+\(1/8\) is at most \((1/64)/(1/8)=1/8\) by Markov's inequality.
+Thus on at least \(3/4\) of the words both errors are at most \(1/8\).
+For such a word, \(\norm{v_s}_{1,w^{(n)}}\) and
+\(\norm{w_s}_{1,w^{(n)}}\) are at most \(9/8\), since
+\(\norm{a}_1,\norm{b}_1\le1\). The minus halves at stage \(n\)
+carry half the mass of \(a\), which was constant on each cell at stage
+\(n-1\) and zero outside those cells. Similarly the plus halves carry
+half the mass of \(b\). Since \(\norm{a}_1,\norm{b}_1\ge63/64\),
+the corresponding masses of \(v_s\) and \(w_s\) are at least
+\(\tfrac12(63/64)-1/8>1/4\). Lemma~\ref{lem:step} gives an
+\(A_s\in\mathcal I_\F(t_n,w^{(n)})\) with real pairing at least
+\(\mu_n\). On the remaining words take \(A_s=0\).
+
+Let \(C_N\) act by \(A_s\) in the indicated descendant coordinates
+and by zero on the remaining coordinates. The descendant lengths
+give the identity
+\[
+ \pair{C_N v}{w}_{w^{(N)}}
+   =2^{-(N-n)}\sum_s\pair{A_s v_s}{w_s}_{w^{(n)}} .
+\]
+Here \(\pair{x}{y}_{w^{(j)}}=\sum_i w_i^{(j)}x_i y_i\).
+At least \(3/4\) of the terms have real part at least \(\mu_n\),
+and the others are zero, so the real part of the average is
+at least \(\mu_n/2\).
+
+\subsection{Combining the local actions}
+The actions \(A_s\) can vary independently with the word \(s\).
+We assemble a single polynomial by applying the splitting part of
+Lemma~\ref{lem:step} at every parent in the binary tree.
+Figure~\ref{fig:tree} shows the first two levels above the selected
+operators.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small,every node/.style={text=diagramink}]
+  \node[minus box,minimum width=1.55cm] (ll) at (-4.25,0) {\(A_{--}\)};
+  \node[plus box,minimum width=1.55cm] (lr) at (-1.42,0) {\(A_{-+}\)};
+  \node[minus box,minimum width=1.55cm] (rl) at (1.42,0) {\(A_{+-}\)};
+  \node[plus box,minimum width=1.55cm] (rr) at (4.25,0) {\(A_{++}\)};
+  \node[minus box,minimum width=1.55cm] (l) at (-2.83,1.4) {\(G_-\)};
+  \node[plus box,minimum width=1.55cm] (r) at (2.83,1.4) {\(G_+\)};
+  \node[diagram box,minimum width=1.85cm] (top) at (0,2.8) {\(A_{n+2}\)};
+  \draw[diagram arrow] (ll.north) -- (l.south west);
+  \draw[diagram arrow] (lr.north) -- (l.south east);
+  \draw[diagram arrow] (rl.north) -- (r.south west);
+  \draw[diagram arrow] (rr.north) -- (r.south east);
+  \draw[diagram arrow] (l.north) -- (top.south west);
+  \draw[diagram arrow] (r.north) -- (top.south east);
+  \node at (0,.72) {error \(\le\gamma_{n+1}\)};
+  \node at (0,1.92) {error \(\le\gamma_{n+1}+\gamma_{n+2}\)};
+  \node[font=\footnotesize] at (0,-.67) {Local polynomial actions at stage \(n\)};
+\end{tikzpicture}
+\caption{Polynomial splitting for \(N=n+2\). The actions at the bottom
+ are prescribed separately. A polynomial of the next matrix
+ approximates each pair of actions on the corresponding copies.
+ Taking the maximum of the two inherited errors gives the bounds
+ shown at the two levels.}
+\label{fig:tree}
+\end{figure}
+
+To track the error, suppose the two child actions differ from the
+desired actions on their descendant cells by at most \(E_j\) in the
+weighted matrix norm. Putting their errors in the two marked copies
+has norm at most \(E_j\) because the norm of a block diagonal matrix is the maximum
+of the two norms. The new separator then adds at most
+\(\gamma_{j+1}\). Starting with exact actions at the leaves, these
+estimates give \(E_n=0\) and \(E_{j+1}\le E_j+\gamma_{j+1}\). Thus
+we obtain \(A_N\in\mathcal I_\F(t_N,w^{(N)})\) with
+\[
+ \norm{A_N-C_N}_{*,w^{(N)}}\le\sum_{j=n+1}^{N}\gamma_j .
+\]
+
+\subsection{Passing the pairing to the limit}
+Let \(Q_N\) be the reduced polynomial representing \(A_N\).
+It has \(Q_N(0)=0\), so \(Q_N(\widehat t_N)=\widehat A_N\).
+The bound on its coefficients and the bound on
+\(\norm{T_p-\widehat t_N}_{p\to p}\) give
+\[
+ \norm{Q_N(T_p)-\widehat A_N}_{p\to p}\le2L_N\delta_{N+1}
+ \le\gamma_{N+1}.
+\]
+The other operator error, between \(\widehat A_N\) and \(\widehat C_N\),
+is at most \(\sum_{j=n+1}^N\gamma_j\) by the weighted matrix estimate.
+We pair the first error against \(f,g\) and the second against
+\(P_N f,P_N g\). Contractivity of \(P_N\) gives a factor of at most
+\(M\) in both bounds.
+For \(j>n\), the definition of \(\gamma_j\) gives
+\(\gamma_j\le2^{-j-3}\mu_n\), hence
+\[
+ M\sum_{j>n}\gamma_j\le M2^{-n-3}\mu_n\le\mu_n/8.
+\]
+
+We still have to replace the step functions by the original
+functions. Since \(\widehat A_N\) commutes with \(P_N\),
+\[
+ \pair{\widehat A_N P_N f}{P_N g}
+ =\pair{\widehat A_N P_N f}{g}
+ =\pair{\widehat A_N f}{P_N g}.
+\]
+The first equality uses that \(\widehat A_N P_N f\) lies in the
+range of \(P_N\). The second follows by moving \(P_N\) across the
+pairing. We can therefore bound the difference from
+\(\pair{\widehat A_N f}{g}\) by \(\norm{f-P_N f}_p\norm{g}_q\)
+for finite \(p\). At \(p=\infty\) we instead use
+\(\norm{f}_\infty\norm{g-P_N g}_1\). Each bound tends to zero in its
+stated case. Taking \(N\) large enough that this last error is at
+most \(\mu_n/8\), the stage pairing lower bound \(\mu_n/2\)
+leaves
+\[
+ \operatorname{Re}\pair{Q_N(T_p)f}{g}\ge\mu_n/4>0.
+\]
+This establishes the separation test for each \(f\ne0\).
+The polynomial orbit is therefore dense in the norm for finite
+\(p\) and in the weak star topology at \(p=\infty\), as required by
+Theorem~\ref{thm:main}.
+
+\section{Compatible operators on the half-line}\label{sec:halfline}
+The matrix symbols and stage parameters in this section are independent
+of those in the positive interval construction. The family constructed
+here is signed. No positivity assertion is made.
+
+\begin{theorem}[Simultaneous half-line construction]\label{thm:halfline}
+There is one sequence of real matrices whose limits in operator norm, on a common set of dyadic step functions, give compatible contractions \(T_p\) on \(L^p(0,\infty;\mathbb F)\) for every \(1\le p<\infty\) and \(\mathbb F=\mathbb R,\mathbb C\). Each \(T_p\) is quasinilpotent and every nonzero vector is cyclic over its scalar field. In particular, each real and complex \(L^p(0,1)\) admits such an operator, and so does every separable infinite-dimensional real Hilbert space.
+\end{theorem}
+
+Anthropic's finite construction combines cyclicity and approximate independent endpoint actions. Two changes carry it to the spaces above. Real two-slot matrices implement the conjugate pairs in the multiplier identity. In the limit proof, a single almost norming vector and a scalar convexity estimate control the dual endpoint, including for \(p=1\). See \cite{anthropic}.
+
+\subsection{Real blocks and simultaneous norm bounds}\label{sec:halfline-grid}
+
+For a matrix \(A\), let \(\|A\|_*\) be the maximum of its induced \(\ell^1\) and \(\ell^\infty\) norms. It bounds every induced \(\ell^p\) norm over either field. In fact, for \(1<p<\infty\), the weighted Hölder inequality in each row and summation over rows give
+
+\[
+\|Ax\|_p^p\le \|A\|_\infty^{p-1}\|A\|_1\|x\|_p^p.
+\]
+
+Let \(t\) be a real cyclic nilpotent matrix of size \(d\), with real cyclic vector \(e\). Take \(0<\tau\le1/3\) with \(\|t\|_*+\tau\le1\). Put \(X=\operatorname{diag}(t,\ldots,t)\) on \(D\) slots. We want a real matrix \(Y\) with these properties:
+
+\begin{itemize}
+\item It commutes with \(X\), is nilpotent of order at most \(D\), and has \(\tau I\) on its first subdiagonal, with zero entries on all lower subdiagonals.
+\item Its first output slot is \(-t\) applied to the first input. Its action on vectors supported in the last slot is \(t\) in that slot.
+\item With \(E_-,E_+\) the first and last slot projections and \(Z=X(E_+-E_-)\), the bound \(\|Y-Z\|_*\le3\tau\) holds.
+
+\end{itemize}
+Start with \(P(z)=1-z^2\), and for each \(k=1,\ldots,d-1\) let \(a_k\) be the current coefficient of \(z^k\). If \(a_k\ne0\), choose an integer \(m\ge1\) with \(|a_k/m|\le\tau^k\) and multiply \(P(z)\) by \((1-(a_k/m)z^k)^m\). This adds \(-a_k\) to the coefficient of \(z^k\) and preserves the coefficients of lower degrees. The new multipliers are the \(k\)-th roots of the real number \(a_k/m\), each repeated \(m\) times. They have modulus at most \(\tau\) and occur with their complex conjugates. Keep the two multipliers \(-1,+1\) of \(1-z^2\) as marked endpoints. After the last cancellation the full list satisfies \(\prod_j(1-u_jz)\equiv1\pmod{z^d}\). Zero multipliers can be added to reach any larger \(D\), in particular one with \(D\ge 2d+1\).
+
+Work first over the commutative ring \(\mathbb R[x]/(x^d)\). A singleton multiplier \(u\in\mathbb R\) contributes diagonal entry \(ux\). An interior pair \(a\pm ib\) occupies adjacent slots and contributes the two-by-two block
+
+\[
+\begin{pmatrix}
+ ax&-b^2x^2/\tau\\
+ \tau&ax
+\end{pmatrix}.
+\]
+
+Place \(\tau\) on the first subdiagonal between successive blocks as well. The matrix is block lower triangular with singleton first and last blocks. The two-by-two determinant is \((\lambda-ax)^2+b^2x^2\). After factoring over \(\mathbb C[x]/(x^d)\), the characteristic polynomial of the whole matrix is \(\prod_j(\lambda-u_jx)\). Its coefficient at \(\lambda^{D-k}\) is \(x^k[z^k]\prod_j(1-u_jz)\). For \(1\le k<d\) the latter coefficient is zero, and for \(k\ge d\) we have \(x^k=0\). Hence the characteristic polynomial is \(\lambda^D\). The identity holds in the real ring because it embeds in the complex one. Cayley-Hamilton applies over a commutative ring by the universal matrix identity, giving the vanishing of the \(D\)-th power. Substitute \(t\) for \(x\) to obtain \(Y\). All entries are polynomials in \(t\), which proves commutation with \(X\).
+
+In \(Y-Z\), the interior diagonal has norm at most \(\tau\|t\|_*\) and the lower shift has norm \(\tau\). The upper entries of the interior pairs form a partial shift, with norm at most \(\tau\|t^2\|_*\) since \(|b|\le\tau\). These bounds prove the required \(3\tau\) estimate. The endpoint properties follow from the endpoint blocks being singletons.
+
+The \(dD\) vectors \(g_{ij}=X^iY^j[e]_0\), \(0\le i<d\), \(0\le j<D\), form a real basis. Their last possible nonzero slot is \(j\), where the vector equals \(\tau^j t^ie\). In this basis \(X\) increments \(i\) and \(Y\) increments \(j\), with zero at their respective last indices. Define \(R g_{d-1,j}=g_{0,j+1}\) for \(j<D-1\) and set the other entries to zero. For \(\varepsilon>0\) with \(\varepsilon\|R\|_*\le\tau\), let \(S=X+\varepsilon R\). It follows the entire basis in a single weighted chain and satisfies
+
+\[
+ S^{dD}=0,\qquad S^d=\varepsilon Y,\qquad \|S-X\|_*\le\tau.
+\]
+
+In particular \(S\) is a contraction in every \(\ell^p\) norm, including the endpoint matrix norms used to define \(\|\cdot\|_*\).
+
+\subsection{Finite separation and independent endpoint actions}\label{sec:halfline-finite}
+
+Fix \(1\le p<\infty\) and let \(q\) be the conjugate exponent, with \(q=\infty\) when \(p=1\). Use linear functionals \(f\) in the dual. In normalized \(\ell^p\) coordinates define \(V^\pm v=2^{1/p}v_\pm\), where \(v_\pm\) is an endpoint component. Dually set \(W^\pm f=2^{1/q}f_\pm\). Write \(\mathcal I_1(t)\) for the operators \(t^2a(t)\) of norm at most one, with coefficients in \(\mathbb F\) and the operator norm for the chosen \(p\).
+
+\textbf{Separation.} There is \(\mu>0\), independent of \(p\) and \(\mathbb F\), such that whenever \(\|v\|_p,\|f\|_q\le8\) and \(\|V^-v\|_p,\|W^+f\|_q\ge1/2\), some \(A\in\mathcal I_1(S)\) satisfies \(\operatorname{Re}f(Av)\ge\mu\).
+
+Let \(N=dD\), \(B=d^2\), and \(Q_i=S^i[e]_0\). Output in the first slot vanishes on \(\operatorname{ran}S^B\), since the first row of \(Y\) is \((-t,0,\ldots,0)\) and \(S^B=\varepsilon^dY^d\). Similarly the last slot is contained in \(\ker S^B=\operatorname{ran}S^{N-B}\). Write \(v=\sum_i a_iQ_i\) and \(b_j=f(Q_{N-1-j})\). Choose a common \(C\ge1\) bounding all column \(\ell^1\) norms of \(Q\) and the induced \(\ell^\infty\) norm of its inverse. Then all coefficients are bounded by \(M=8C\). The first slot of \(v\) has norm at least \(1/4\) and only the first \(B\) columns of \(Q\) contribute, so \(\max_{i<B}|a_i|\ge 1/(4BC)\). The same lower bound holds for \(\max_{j<B}|b_j|\), by evaluating \(f\) on a unit vector supported in the last slot which norms \(f_+\), and expanding that vector in the last \(B\) columns.
+
+For completeness, start with \(r_0=1/(4BC)\) and let \(r_{h+1}=r_h^2/(4NM)\). The first indices at which \(|a_i|,|b_j|\) reach these thresholds start at most \(B-1\) and move only down. One of the first \(2B-1\) transitions keeps both indices fixed. At their sum \(k\), the resulting leading product in \((a*b)_k\) has modulus at least \(r_h^2\), and the other summands total at most \(NMr_{h+1}\) in absolute value. Thus
+
+\[
+ |f(S^{N-1-k}v)|=|(a*b)_k|\ge \tfrac34 r_h^2.
+\]
+
+Here \(k\le2B-2\), so \(N-1-k\ge2\). Multiply that power of \(S\) by a sign or phase and take \(\mu=r_{2B-2}^2/2\).
+
+\textbf{Splitting.} There is \(L(t)\ge1\), independent of \(p,\mathbb F\), such that for \(A_\pm\in\mathcal I_1(t)\) some \(G\in\mathcal I_1(S)\) is within \(32L(t)\tau\) of \(A_-\oplus0\oplus\cdots\oplus0\oplus A_+\). To see this, take the canonical representative \(A=t^2p_A(t)\) with \(\deg p_A<d-2\) when \(d>2\), and \(p_A=0\) otherwise. The map from \(A\) to its coefficients is linear on the ideal, so the weighted coefficient norm \(\sum_j(j+1)|[z^j]p_A|\) is bounded by a fixed constant times the largest absolute entry of \(A\). For \(A\) of norm at most one in any \(\ell^p\) geometry, its entries have modulus at most one. This gives \(L(t)\) uniform in \(p\) and the field.
+
+Set \(W_\pm=(Y^2\pm SY)/2\) for this paragraph. These are in \(S^2\mathbb F[S]\) by \(S^d=\varepsilon Y\). Since \(X^2E_\pm=(Z^2\pm XZ)/2\), \(\|Y-Z\|\le3\tau\), \(\|Y\|\le2\), and \(\|S-X\|\le\tau\), we have
+
+\[
+\|W_\pm-X^2E_\pm\|\le (9\tau+4\tau)/2.
+\]
+
+The polynomial perturbation bound shows that evaluating each canonical \(p_{A_\pm}\) at \(S\) in place of \(X\) costs at most \(L(t)\tau\) (see \cite[power and polynomial defect bounds]{paperii}). Hence \(G_0=\sum_\pm p_{A_\pm}(S)W_\pm\) is within \(15L(t)\tau\) of the target block diagonal, whose norm is at most one. Divide by \(1+16L(t)\tau\) to get the required \(G\).
+
+\subsection{A single tower on a common function space}\label{sec:halfline-tower}
+
+Start with \(t_0=0\) of dimension one, \(\tau_0=1/2\), and \(\mu_0=1\). Write \(d_n\) for the size of \(t_n\) and \(L_n=L(t_n)\). Before choosing the next matrix take \(\tau_{n+1}>0\) with
+
+\[
+\tau_{n+1}\le\tfrac12\tau_n,\qquad
+\gamma_{n+1}:=32L_n\tau_{n+1}\le 2^{-n-3}\min_{j\le n}\mu_j,\qquad
+2d_n\tau_{n+1}\le2^{-nd_n}.
+\]
+
+The finite construction gives \(t_{n+1}=S\) and \(\mu_{n+1}\). The bound \(\|t_n\|_*\le\sum_{j\le n,\ j\ge1}\tau_j\le1/2\) supplies the contraction hypotheses at each step. All choices are common to the entire family of exponents and both fields.
+
+Represent stage \(n\) by step functions supported on \([0,2^{-n}d_n)\) and constant on intervals of length \(2^{-n}\). To go up one level, bisect the existing cells and assign their left and right halves to the first and last slots. Append \((D_{n+1}-2)d_n\) new cells to the right for the interior slots, in any fixed order. The coordinate order for the bisected cells is inherited from stage \(n\). The union \(\mathcal D\) of these stage spaces is dense in every \(L^p(0,\infty)\) with finite \(p\). Indeed \(D_{n+1}\ge3\) makes \(2^{-n}d_n\) tend to infinity, and the mesh tends to zero, so compactly supported continuous functions are approximated in each \(L^p\) norm. Taking means on the stage cells and setting the value elsewhere to zero gives a contractive projection \(P_n\) onto the stage space. Its norm convergence \(P_nx\to x\) follows by density and contractivity.
+
+In coordinates normalized by the \(L^p\) norm of each cell indicator, the inclusion is \(i(b)=2^{-1/p}([b]_-+[b]_+)\), where \([b]_\pm\) inserts a vector in the specified slot. A stage matrix \(A\) acts on all later stages by iterating equal block diagonal repetitions. The repetitions agree on nested stages and have the same norm as \(A\), and this extension \(\widehat A\) respects products. The actual action on step functions is independent of \(p\): changing from cell values to normalized coordinates at any fixed stage multiplies all coordinates by a common scalar. The norm estimates for the limit are
+
+\[
+\|\widehat t_{n+1}-\widehat t_n\|\le\tau_{n+1},\qquad
+T_p=\lim_n\widehat t_n,\qquad
+\|T_p-\widehat t_n\|\le2\tau_{n+1}.
+\]
+
+These estimates bound the summable tails in each \(L^p\) operator norm (see also \cite[Theorem~KS71]{space}). Convergence in norm implies convergence in measure for the images of every step function, so the limits for different exponents agree there. For an input in two spaces, \(P_nx\) approximates it in both norms, which proves agreement on the intersection. Complex limits restrict to the real ones.
+
+As \(\widehat t_n^{d_n}=0\), the norm estimate for the difference of two operator powers gives \(\|T_p^{d_n}\|\le 2d_n\tau_{n+1}\le2^{-nd_n}\), and submultiplicativity gives quasinilpotence. Badea \cite[Theorem~8.3]{badea} and Nayak \cite[Corollary~5.6]{nayak} also give this argument for complex Hilbert space.
+
+\subsection{Separation on the limit, including the \texorpdfstring{\(L^1\)}{L1} endpoint}\label{sec:halfline-limit}
+
+Fix \(p<\infty\) and its conjugate exponent \(q\), and a unit vector \(x\) and unit linear functional \(\varphi\) on \(L^p\). Use the norms of the normalized finite coordinates in this proof. For a step down a level, \(V^\pm\) and \(W^\pm\) are the scaled primal and dual coordinate maps from Section~\ref{sec:halfline-finite}. Iterated paths from level \(m\) to level \(n\) have all endpoint choices equally likely and maps \(V_s,W_s\), respectively. At each level,
+
+\[
+\mathbb E_\pm\|V^\pm v\|_p^p\le\|v\|_p^p,\qquad
+\mathbb E_\pm\|W^\pm f\|_q^q\le\|f\|_q^q\quad(q<\infty),
+\]
+
+and for \(q=\infty\) each dual map is contractive. These follow by summing just the two endpoint coordinates in the relevant direct sum norm. Each primal map fixes previously embedded vectors, interpreted in the earlier stage. Also
+
+\[
+\tfrac12\big((W^-f)(b)+(W^+f)(b)\big)=f(i(b)),
+\]
+
+since \(2^{1/q}/2=2^{-1/p}\). For a prescribed terminal choice such as \(+\), expectations of nonnegative quantities over the other choices are at most twice their expectations over all paths.
+
+Choose \(n\ge1\) so that \(a=P_{n-1}x\) is within \(1/64\) of \(x\) and a unit vector \(b\) in stage \(n-1\) satisfies \(\operatorname{Re}\varphi(b)\ge1-\eta\). Both requests follow from density. For finite \(q\), set \(c_q=2^{-q}-1+q/2>0\) and choose \(0<\eta\le c_q/(16q)\). For \(q=\infty\), choose \(0<\eta\le1/32\).
+
+For \(m\ge n\), let \(v=P_mx\) and \(f=\varphi|_{K_m}\), with \(K_m\) the stage space. Their norms are at most one, and \(\|v-a\|\le1/64\). For paths \(s\) from \(m\) to \(n\), the following four conditions hold together on at least half the paths:
+
+\begin{enumerate}
+\item \(\|V_sv\|_p\le8\). By the moment bound the failure probability is at most \(8^{-p}\le1/8\).
+\item \(\|W_sf\|_q\le8\). For finite \(q\) the failure probability is at most \(8^{-q}\le1/8\), and for \(q=\infty\) the inequality holds on every path.
+\item \(\|V_n^-V_sv\|_p\ge1/2\). The mean of \(\|V_n^-V_s(v-a)\|_p^p\) is at most \(2/64^p\). The error exceeds \(1/4\) on at most \(2/16^p\le1/8\) of the paths. On the other paths the scaled first component has norm at least \(\|a\|-1/4>1/2\).
+\item \(\|W_n^+W_sf\|_q\ge1/2\). Including both possible terminal choices, put \(z=\operatorname{Re}((W_n^\pm W_sf)(b))\). The mean of \(z\) equals \(\operatorname{Re}\varphi(b)\). For finite \(q\), \(\mathbb E|z|^q\le1\), and the nonnegative function \(F_q(z)=|z|^q-1-q(z-1)\) has expectation at most \(q\eta\) and is at least \(c_q\) wherever \(z\le1/2\). After conditioning on the \(+\) terminal choice, \(z<1/2\) therefore has probability at most \(2q\eta/c_q\le1/8\). For \(q=\infty\), \(|z|\le1\) and \(\mathbb E(1-z)\le\eta\), so conditioning on \(+\) gives failure probability at most \(4\eta\le1/8\). This proves the condition without an approximation of \(\varphi\) in dual norm.
+
+\end{enumerate}
+On each good path, the separation result produces \(A_s\in\mathcal I_1(t_n)\) with \(\operatorname{Re}((W_sf)(A_sV_sv))\ge\mu_n\). Use zero for the other paths. Write \(U^\pm b=2^{1/q}[b]_\pm\), so \(W^\pm f=f\circ U^\pm\). Let \(U_s\) denote the composition up the path and put \(C_m=\mathbb E_s U_s A_s V_s\). Thus \(\operatorname{Re} f(C_mv)\ge\mu_n/2\). At every level, \(\tfrac12 U^\pm B V^\pm\) acts as \(B\) in the indicated slot and zero elsewhere, because \(2^{1/p+1/q}=2\). Consequently \(C_m\) is assembled by repeatedly taking block diagonals at the endpoints. Its norm is at most one.
+
+Apply finite splitting inductively starting from the \(A_s\). There is \(A_m\in\mathcal I_1(t_m)\) with \(\|A_m-C_m\|\le\sum_{n<j\le m}\gamma_j\). Indeed the two child errors combine by their maximum, after which the parent splitting adds at most \(\gamma_j\). Write \(h_m=z^2p_{A_m}\) for the defining polynomial, whose degree-weighted coefficient sum is at most \(2L_m\). Then
+
+\[
+\|h_m(T_p)-\widehat A_m\|\le4L_m\tau_{m+1}\le\gamma_{m+1}.
+\]
+
+Only the input needs a norm approximation. We have \(\varphi(\widehat A_mv)=f(A_mv)\) exactly since \(v\) and \(A_mv\) are in stage \(m\), and \(\|\widehat A_m\|\le1\). It follows that
+
+\[
+\operatorname{Re}\varphi(h_m(T_p)x)
+\ge \mu_n/2-\sum_{j>n}\gamma_j-\|x-P_mx\|
+\ge \mu_n/4-\|x-P_mx\|>0
+\]
+
+for large \(m\). Every nonzero linear functional therefore detects some point in the polynomial orbit of each nonzero vector. By Hahn-Banach the polynomial orbit is dense. The proof uses real polynomials in the real case.
+
+\subsection{Transport to the unit interval}\label{sec:halfline-transport}
+The individual statement on \(L^p(0,1)\) follows by the isometric
+change of variables
+\[
+ (U_pf)(s)=(1+s)^{-2/p}f\bigl(s/(1+s)\bigr)
+\]
+from \((0,1)\) to \((0,\infty)\). The simultaneous statement in
+Theorem~\ref{thm:halfline} refers to the common half-line model.
+The assertion for real Hilbert spaces follows from the \(p=2\) case and
+a real linear isometry.
+
+\section{Operators on atomic sequence spaces}\label{sec:sequence}
+We now use counting measure. The stage indices and auxiliary norms in
+this section are independent of the interval and half-line schedules.
+The operators are chosen separately for each exponent and scalar field.
+
+\begin{theorem}[Sequence spaces]\label{thm:atomic}
+For each fixed \(1\le p<\infty\) and each field
+\(\mathbb F=\mathbb R,\mathbb C\), there is a quasinilpotent contraction
+on the sequence space \(\ell^p(\mathbb N;\mathbb F)\), with counting measure, for which
+the polynomial orbit of every nonzero vector is dense in norm. The same
+construction with supremum norms gives the result on
+\(c_0(\mathbb N;\mathbb F)\). Taking the Banach adjoint of the \(p=1\)
+construction gives a quasinilpotent weak star continuous contraction on
+\(\ell^\infty\) with every nonzero polynomial orbit weak star dense.
+\end{theorem}
+
+The proof uses the signed finite grid of
+Sections~\ref{sec:halfline-grid} through~\ref{sec:halfline-finite} and the
+weighted method of CoolRmal with recurrent targets~\cite{lin}. Its finite
+interpolation input is the theorem
+\path{TransitiveOperators.exists_interpolation} at the pinned revision
+specified in the bibliography. We give the full atomic recurrence
+with a zero reference middle and explicit power and polynomial budgets.
+The weak star endpoint is proved in Section~\ref{sec:dual}.
+
+\subsection{The finite input}\label{sec:atomic-finite}
+
+Write \(I_2(A)=A^2\mathbb F[A]\) and \(F_j(S)=\operatorname{ran}S^j\).
+If \(A\) is cyclic nilpotent on \(d\) coordinates, the unrotated signed
+grid gives a cyclic nilpotent \(S\) on \(D\) slots of size \(d\). With
+any prescribed strictly positive tolerances it can satisfy all three
+conditions below.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(S\) is close to \(A\oplus0\oplus A\), where the entire middle has
+  zero reference action.
+\item
+  There is a linear lift \(\Lambda:I_2(A)^2\to I_2(S)\) with error at
+  most \(\eta(\|B_-\|+\|B_+\|)\) from \(B_-\oplus0\oplus B_+\).
+\item
+  Projection onto the first slot annihilates \(F_{d^2}(S)\), and the
+  last slot is contained in \(F_{2d^2}(S)\).
+\end{enumerate}
+
+Here the tolerances can be prescribed in any fixed finite number of
+norms obtained from the slot geometry with equivalence constants
+independent of the middle dimension. To verify the assertion, first use
+the signed grid against \(X=A^{\oplus D}\), with endpoint multipliers
+\(-1,1\) and the remaining multipliers bounded by \(\tau\). The real
+construction pairs conjugate multipliers in two-slot blocks, with upper
+entry \(-b^2 A^2/\tau\) for multiplier \(a+ib\). Thus the first
+subdiagonal is still \(\tau I\), the auxiliary operator \(Y\) commutes
+with \(X\), and \(Y\) differs from \(Z=X(P_+-P_-)\) by \(O_A(\tau)\) in
+the slot norm, independently of \(D\). Here \(P_-,P_+\) are the
+projections onto the first and last slots, respectively. With the grid basis and tiny
+coupling \(\xi>0\), the successor \(S_0\) satisfies \(S_0^d=\xi Y\) and
+\(\|S_0-X\|\le\tau\). Because \(Y\) has first row \((-A,0,\ldots,0)\)
+and acts as \(A\) on the last slot, \(S_0^{d^2}\) has zero first output
+and kills the last slot. For a cyclic nilpotent of order \(dD\),
+\(\ker S_0^{d^2}=F_{dD-d^2}(S_0)\). Pad by zero multipliers to ensure
+\(D\ge3d\).
+
+The polynomials \((Y^2\pm S_0Y)/2\), with \(Y=S_0^d/\xi\), approximate
+\(X^2P_\pm\) to order \(O_A(\tau)\). Multiply by the canonical
+representatives \(r_\pm(S_0)\) of \(B_\pm=A^2r_\pm(A)\), then add. This
+is linear in \(B_-,B_+\), has order at least two, and has error bounded
+by \(O_A(\tau)(\|B_-\|+\|B_+\|)\), by finite-dimensional coefficient
+bounds and norm continuity of polynomial evaluation on bounded
+operators. The ideal is zero if \(d\le2\). Finally choose a small
+\(s>0\) and a Jordan basis rescaling \(L_s A L_s^{-1}=sA\). Conjugate by
+the identity at both ends and by \(L_s\) in each middle slot. Its
+condition number is independent of \(D\). This changes the middle
+reference to repetitions of \(sA\), keeps the split targets and the
+range flags, and increases the finite errors by at most that condition
+number. Choose \(s\) first to control the movement from the zero middle,
+then choose \(\tau\) to meet both error budgets.
+The signed grid and endpoint actions were established in Sections~\ref{sec:halfline-grid} through~\ref{sec:halfline-finite}.
+
+\textbf{Interpolation in the order-two ideal.} Suppose a compactly
+supported Lipschitz field \(H\) takes values in \(F_{2h+2}(S)\) and its
+closed support avoids \(F_{h+1}(S)\). Choose a linear right inverse of
+\(S:F_{2h+1}(S)\to F_{2h+2}(S)\). Compose it with \(H\), apply
+CoolRmal's finite interpolation theorem at \(h\), and multiply the
+resulting polynomial actions by \(S\). This gives a compactly supported
+Lipschitz field \(P(z)\in I_2(S)\) for which \(P(z)z-H(z)\) can have
+arbitrarily small supremum norm and Lipschitz constant. If the data are
+real, first extend \(H\) to the complexification by
+\(H_{\mathbb C}(z)=H(\operatorname{Re}z)\psi(\|\operatorname{Im}z\|)\),
+with a compactly supported scalar Lipschitz cutoff \(\psi\) equal to one
+at zero. Since \(S\) is real, membership in the complex range forces the
+real part into the corresponding real range. The support condition is
+preserved. Restrict the resulting field to real inputs and take real
+parts of its polynomial actions. Norm equivalence allows each error to
+be prescribed in the required finite-dimensional norms. The finite grid
+supplies this lemma with \(h=d^2-1\).
+See \cite[\texttt{SeqSpace/Interpolation.lean}]{lin}.
+
+\subsection{Atomic coordinates and construction of the
+fields}\label{sec:atomic-fields}
+
+Fix \(p\) and the scalar field. The notation \(p=\infty\) in the
+construction denotes the \textbf{\(c_0\)} case. Begin with
+\(E_0=\mathbb F\) and \(A_0=0\). At stage \(m\), write the auxiliary
+norm as \(|y|_m=\|G_m y\|_p\) with \(G_m\) invertible and \(G_0=I\).
+Choose positive weights \(\alpha_m<1,\omega_m\), specified below. Use
+slot coordinates \((u,c,v)\) on \(E_{m+1}\), where \(u,v\in E_m\) and
+\(c\) runs over the middle coordinates. The actual atomic coordinates
+and the auxiliary norm are
+
+\[
+(v,\ \omega_mG_m(u-v),\ c),\qquad
+|(u,c,v)|_{m+1}^p=\alpha_m|u|_m^p+(1-\alpha_m)|v|_m^p+\|c\|_p^p .
+\]
+
+At \(p=\infty\) interpret the auxiliary norm as
+\(\max(|u|_m,|v|_m,\|c\|_\infty)\). The ordinary norm is the \(\ell^p\)
+norm of the actual coordinates. Both norms are of the required form at
+the next step. The embedding \(J_m y=(y,0,y)\) is an isometry for both
+norms and adds zeros in the actual coordinates. The union of the
+\(E_m\)'s is therefore dense in the desired atomic space, since
+dimensions tend to infinity. The ordinary and auxiliary norms are
+equivalent to the unweighted slot norm with constants determined by
+\(G_m,\alpha_m,\omega_m,p\), independently of the size of \(c\). This
+follows by the triangle inequality, using \(u=v+\omega_m^{-1}G_m^{-1}w\)
+for the ordinary chart. A reference action
+\(\operatorname{diag}(B,0,B)\) has actual blocks \(B,G_m B G_m^{-1},0\),
+and its auxiliary operator norm is \(\|B\|_{Y_m}\), the norm in
+\(|\cdot|_m\).
+
+Write \(\pi_{N,m}:E_m\to E_N\) for repeated projection onto the last slot. Choose
+targets \(b_N\in E_N\) so every vector with finite support and rational
+coordinates (rational real and imaginary parts for \(\mathbb C\)) occurs
+infinitely often in actual coordinates. This can be scheduled during
+construction by visiting each entry in a fixed enumeration infinitely
+often and setting the target to zero if its coordinates are not yet
+available. Put
+
+\[
+\nu_{N,m}=\prod_{j=N}^{m-1}(1-\alpha_j),\quad
+\mu_{N,m}=\nu_{N,m}\alpha_m,\quad
+\kappa_N=1-\nu_{N,2N+1},\quad
+\lambda_{N,m}=\mu_{N,m}/\kappa_N\quad(N\le m\le2N).
+\]
+
+Set \(\lambda_{N,m}=0\) for \(m>2N\). Its sum over the group is one. Fix
+a scalar Lipschitz function \(\chi:[0,\infty)\to[0,1]\) that vanishes on
+\([0,1/2]\) and is one on \([1,\infty)\). Write \(b_{N,m}\) for \(b_N\)
+embedded in \(E_m\). For \(m\ge N\), define
+
+\[
+H_{N,m}(u,c,v)=\lambda_{N,m}\chi(|\pi_{N,m}u|_N)(0,0,b_{N,m}).
+\]
+
+Fix summable errors \(e_m>0\). We construct cyclic nilpotents \(A_m\),
+and for each \(N\le m\) a compactly supported Lipschitz field
+\(P_{N,m}(z)\in I_2(A_m)\). Put \(f_{N,m}(z)=P_{N,m}(z)z\) and start
+each group with \(P_{N,N}=0\). For a map \(f:E_m\to E_m\), define
+\(\mathcal D_m f(u,c,v)=(f(u),0,f(v))\). At each stage require the
+following three inequalities, using the test ball of ordinary radius
+\(m+2\).
+
+Write \(\Delta F=F(z)-F(z')\). The first inequality holds for
+\(\|z\|\le m+2\), and the second holds for all \(z,z'\):
+\[
+\begin{gathered}
+\|f_{N,m+1}(z)-\mathcal D_m f_{N,m}(z)-H_{N,m}(z)\|\le e_m,\\[3pt]
+\begin{aligned}
+|\Delta f_{N,m+1}|_{m+1}&\le |\Delta(\mathcal D_m f_{N,m})|_{m+1}\\
+ &\quad+|\Delta H_{N,m}|_{m+1}+e_m|z-z'|_{m+1},
+\end{aligned}\\[3pt]
+\sup_z\|P_{N,m+1}(z)\|_{Y_{m+1}}\le \sup_y\|P_{N,m}(y)\|_{Y_m}+e_m+M_{N,m},
+\end{gathered}
+\]
+
+where \(M_{N,m}\) is finite and is zero whenever \(\lambda_{N,m}=0\). In
+addition the movement of \(A_{m+1}\) from
+\(\operatorname{diag}(A_m,0,A_m)\) is at most an arbitrarily prescribed
+\(\delta_m>0\) in both operator norms.
+
+To meet these conditions, use the finite lift for the \textbf{old
+field}. For brevity write \(P=P_{N,m}\) and \(f=f_{N,m}\). Set
+
+\[
+Q(z)=\psi(z)\Lambda(P(u),P(v))
+\]
+
+where \(0\le\psi\le1\) is a compactly supported cutoff in the auxiliary
+norm, equal to one on the test ball. The map \(\mathcal D_m f\) is
+globally bounded in the auxiliary norm because \(f\) is bounded. Choose
+the cutoff sufficiently slowly varying that
+\(|\psi(z)-\psi(z')|\,|\mathcal D_m f(z')|_{m+1}\le (e_m/4)|z-z'|_{m+1}\).
+The difference between \(Q(z)z\) and \(\psi(z)\mathcal D_m f(z)\) is the
+cutoff times the splitting error evaluated at \(z\). Its supremum and
+auxiliary Lipschitz bounds are \(O(\eta)\). Indeed the splitting error
+is a linear map of operator pairs of norm \(O(\eta)\), \(P(u),P(v)\)
+have bounded norm and Lipschitz constants, and multiplication by \(z\)
+on the fixed cutoff support has a bounded Lipschitz constant. The
+product extends by zero outside that support with the same order of
+bound, by estimating along the line segment to the boundary. The
+constants used here depend only on the old field and the two chart
+norms, uniformly in the middle dimension. Thus choose \(\eta\) to make
+the error on the ordinary test ball at most \(e_m/2\) and the auxiliary
+Lipschitz error at most \(e_m/4\). The operator norm of \(Q\) in the
+auxiliary norm is bounded by the old field's supremum plus \(e_m\),
+using the auxiliary norm for the block diagonal of the exact lift and making
+\(\eta\) smaller if necessary.
+
+For the \textbf{new field}, multiply \(H_{N,m}\) by another cutoff of
+the same kind. The uncut field is bounded. On the support of the product
+one has \(|\pi_{N,m}u|_N\ge1/2\) when the field is nonzero, so the
+support is disjoint from \(F_{d^2}(A_{m+1})\), where \(d=\dim E_m\).
+The values lie in the
+last slot. Apply the order-two interpolation lemma to the cutoff field.
+The error of its evaluation can be made at most \(e_m/2\) on the test
+ball and \(e_m/4\)-Lipschitz in the auxiliary norm. The cutoff product
+contributes at most \(e_m/4\) in the difference inequality in addition
+to the difference of the uncut field. The resulting polynomial field has
+finite auxiliary norm bound \(M_{N,m}\) by compact support. For an
+inactive step take this field to be zero. Add it to \(Q\). The order-two
+condition is preserved because both actions are in \(I_2(A_{m+1})\).
+There are only finitely many groups at a given stage, so all splitting
+tolerances can be chosen before constructing \(A_{m+1}\). Interpolation
+for the new fields is applied after this successor has been chosen. In
+particular for every fixed group \(N\),
+\(\sup_{m\ge N,z}\|P_{N,m}(z)\|_{Y_m}\le B_N<\infty\), because new terms
+occur only on \([N,2N]\) and \(\sum e_m<\infty\).
+
+\subsection{One limiting operator and access to its polynomial
+orbits}\label{sec:atomic-limit}
+
+Let \(d_n=\dim E_n\). In the canonical order-two polynomial
+representation \(B=q(A_n)\), \(\deg q<d_n\), choose a finite constant
+\(C_n\ge1\) such that \(\sum_j j|q_j|\le C_n\|B\|_{Y_n}\). This exists
+by cyclicity and finite dimensionality, with the zero ideal treated by
+\(q=0\). Choose the movement budget stage by stage so
+\(\sum_m\delta_m<1\) and, for every \(n\),
+
+\[
+\sum_{m\ge n}\delta_m\le
+\min\{2^{-n-2}/C_n,\,2^{-(n+1)d_n}/d_n\}.
+\]
+
+At stage \(m\), all budgets on the right side through \(n=m\) are known.
+Take \(\delta_m\) at most \(2^{-m-2}\) times the minimum of one and
+those budgets. Both operator norms of \(A_m\) are at most one by
+induction from the reference norm formula. In the full atomic space
+define \(R_n\) by \(A_n\) on the first \(E_n\) coordinates and, on each
+subsequent newly added difference and middle block at stage \(m\ge n\),
+by \(G_m A_m G_m^{-1}\) and zero respectively. These are contractions
+because the new groups of coordinates are disjoint. The sole block that
+changes from \(R_n\) to \(R_{n+1}\) is \(E_{n+1}\), and its norm change
+is at most \(\delta_n\). Hence \(R_n\to T\) in norm.
+
+For any \(f\) with zero constant term, evaluating it on the finite
+reference in slots gives \(\operatorname{diag}(f(A_m),0,f(A_m))\). In
+the auxiliary operator norm this has norm \(\|f(A_m)\|_{Y_m}\). In
+particular telescoping powers at \(k=d_n\) gives
+\(\|A_j^k\|_{Y_j},\|A_j^k\|\le k\sum_{m=n}^{j-1}\delta_m\) for all
+\(j\ge n\). The same upper bound with \(j=\infty\) applies to every head
+or future difference block of \(R_j^k\) for \(j\ge n\). Passing to \(T\)
+proves \(\|T^{d_n}\|\le 2^{-(n+1)d_n}\), so \(T\) is quasinilpotent.
+Over \(\mathbb R\) the norm-root condition also gives radius zero for
+the complexification by the equivalence of complexification norms, with
+a constant independent of the power.
+
+For fixed group \(N\), fixed \(x\), and \(j\ge N\), let \(x_j\) be the
+truncation in the actual coordinates and choose the canonical \(q_j\)
+representing \(P_{N,j}(x_j)\). Its coefficient bound is \(C_j B_N\).
+Norm continuity of polynomial evaluation along the contraction chain
+gives
+
+\[
+\|q_j(T)-q_j(R_j)\|\le B_N 2^{-j-2},\qquad
+\|q_j(A_m)\|_{Y_m}\le B_N(1+2^{-j-2})\quad(m\ge j).
+\]
+
+For the second estimate, start at stage \(j\), use the exact reference
+norm formula for the same polynomial at every subsequent step, and sum
+its coefficient bound times \(\delta_m\). The first estimate follows
+from \(\|T-R_j\|\le\sum_{m\ge j}\delta_m\). The operator \(q_j(R_j)\)
+acts as \(q_j(A_j)\) on the head, with tail norm at most
+\(B_N(1+2^{-j-2})\), by the second bound and \(q_j(0)=0\). Thus
+\(\|q_j(T)x-f_{N,j}(x_j)\|\to0\) as \(j\to\infty\) for each fixed group
+\(N\). In this comparison \(f_{N,j}(x_j)\) is embedded by the actual
+coordinates. This is the comparison of polynomial orbits required by the
+recurrence.
+
+\subsection{The group estimate}\label{sec:atomic-group}
+
+Put \(L=\operatorname{Lip}(\chi)\). For input \(h\) at stage \(m\),
+define \(r_{j,m}(h)\) for \(N\le j<m\) as follows. At its introduction,
+\(r_{j,j+1}(u,c,v)=|\pi_{N,j}u|_N\). At later stages propagate the
+reading by the auxiliary \(p\)-mean of the readings at \(u,v\) with
+weights \(\alpha_m,1-\alpha_m\). For \(c_0\) use the maximum. For finite
+\(p\), induction gives the disjointness estimate
+
+\[
+\sum_{j=N}^{m-1}\mu_{N,j}r_{j,m}(h)^p+\nu_{N,m}|\pi_{N,m}h|_N^p\le |h|_m^p.
+\]
+
+At the induction step apply the previous estimate to \(u,v\) and combine
+with weights \(\alpha_m,1-\alpha_m\). The remaining last-slot terms
+become the new reading with coefficient \(\nu_{N,m}\alpha_m\) and the
+new last-slot term with coefficient \(\nu_{N,m}(1-\alpha_m)\). The
+middle contributes a nonnegative summand. Hölder now gives
+\(\sum_{j=N}^{m-1}\lambda_{N,j}r_{j,m}(h)\le\kappa_N^{-1/p}|h|_m\),
+including \(p=1\). In the supremum case use \(r_{j,m}\le|h|_m\) and
+\(\sum_j\lambda_{N,j}=1\), with the convention \(\kappa_N^{-1/p}=1\).
+
+At introduction the new term has auxiliary difference bounded by
+\(L\|b_N\|_{Y_N}\lambda_{N,j}r_{j,j+1}(z-z')\). Apply the stage
+difference inequality inductively, using Minkowski to propagate each
+bound through the two slots. The accumulated errors contribute at most
+\((\sum_{j\ge N} e_j)|z-z'|_m\) by the auxiliary block norm. Therefore
+all maps \(f_{N,m}\) of a group have auxiliary Lipschitz constant at
+most
+
+\[
+C_N'=L\|b_N\|_{Y_N}\kappa_N^{-1/p}+\sum_{j\ge N} e_j .
+\]
+
+For any fixed input \(x\), write its truncation at level \(m+1\) in slot
+coordinates as \((u_m,c_m,x_m)\) and put \(a_m=|x_m|_m\),
+\(d_m(x)=|u_m-x_m|_m\). The sequence \((\omega_m d_m(x))_m\) is in
+\(\ell^p\), or tends to zero for \(c_0\), since these are norms of the
+disjoint actual difference blocks of \(x\). Assume for now \(a_N\ge1\)
+and \(N\) is large enough for all truncations from \(N\) onward to lie
+in the test balls. The last-slot norm implies
+\(|\pi_{N,m}(u_m-x_m)|_N\le \nu_{N,m}^{-1/p}d_m(x)\) (factor one for
+\(c_0\)). Hence \(\chi(|\pi_{N,m}u_m|_N)\) differs from one by at most
+\(L\nu_{N,m}^{-1/p}d_m(x)\).
+
+Telescope the ordinary recurrence from \(N\) through \(j-1\), for
+\(j\ge2N+1\). The old map's head contribution is its evaluation at
+\(x_m\), which telescopes. Its difference coordinate contributes
+\(\omega_mG_m(f_{N,m}(u_m)-f_{N,m}(x_m))\) at step \(m\), so these
+differences add in disjoint blocks. The new term has head coordinate
+\(\lambda_{N,m}\chi(|\pi_{N,m}u_m|_N)b_{N,m}\) and difference coordinate
+\(-\omega_m\lambda_{N,m}\chi(|\pi_{N,m}u_m|_N)G_m b_{N,m}\). Sum the
+head coefficients, use disjointness of the new difference coordinates,
+and add the errors to get
+
+\[
+\begin{aligned}
+\|f_{N,j}(x_j)-b_N\| \le{}&\sum_{m\ge N}e_m+C_N'\|(\omega_m d_m(x))_{m\ge N}\|_p\\
+&+L\|b_N\|\sum_{m=N}^{2N}\lambda_{N,m}\nu_{N,m}^{-1/p}d_m(x)\\
+&+\|b_N\|_{Y_N}\|(\omega_m\lambda_{N,m})_{N\le m\le2N}\|_p .
+\end{aligned}
+\]
+
+For \(c_0\) these sequence norms mean suprema. The bound is independent
+of \(j\). Letting \(j\to\infty\) gives the same upper bound on the
+distance from \(b_N\) to the closed polynomial orbit of \(x\), by the
+orbit comparison above.
+
+\subsection{The weights and conclusion}\label{sec:atomic-weights}
+
+\textbf{For \(1<p<\infty\)} take \(\alpha_m=(m+2)^{-1}\) and
+\(\omega_m=1\). Then \(\nu_{N,m}=(N+1)/(m+1)\), \(\kappa_N=1/2\), and
+\(\max_m\lambda_{N,m}\le2/(N+2)\). In particular
+\(\|\lambda_{N,\cdot}\|_p\le(2/(N+2))^{1-1/p}\). The reading sum in the
+distance estimate is at most \(2^{1/p}\sup_{m\ge N}d_m(x)\), which tends
+to zero. To obtain eventual detection, the auxiliary norm gives
+\(a_{m+1}^p\ge(1-\alpha_m)a_m^p\) and \(a_m-a_{m+1}\le\alpha_m d_m(x)\)
+by the inequality for the weighted arithmetic mean. For nonzero \(x\), some
+\(a_j>0\), so \(a_n\ge c(n+1)^{-1/p}\) for \(n\ge j\). If \(a_m\) tended
+to zero on a subsequence, telescoping the other inequality to that
+subsequence and using Hölder with conjugate exponent \(q\) would give
+
+\[
+a_n\le\sum_{m\ge n}(m+2)^{-1}d_m(x)
+\le C_p (n+1)^{-1/p}\|(d_m(x))_{m\ge n}\|_p=o((n+1)^{-1/p}).
+\]
+
+This contradicts the lower bound. In particular this closes the
+construction at \(p=3\) using the standard norm for counting measure.
+
+\textbf{For \(p=1\)} take \(1-\alpha_m=\sqrt{(m+1)/(m+2)}\) and
+\(\omega_m=(m+2)^{-1/2}\). Then \(\nu_{N,m}=\sqrt{(N+1)/(m+1)}\),
+\(\kappa_N=1-1/\sqrt2\), and
+\(\alpha_m/\omega_m=(\sqrt{m+2}+\sqrt{m+1})^{-1}\). The same recurrence
+gives \(a_n\ge c(n+1)^{-1/2}\) eventually. A subsequence tending to zero
+would give
+\(a_n\le\sum_{m\ge n}\alpha_m d_m(x)\le(n+1)^{-1/2}\sum_{m\ge n}\omega_m d_m(x)=o((n+1)^{-1/2})\).
+Also \(\|\omega\lambda_{N,\cdot}\|_1\le(N+2)^{-1/2}\) and the reading
+sum is bounded by
+\(\kappa_N^{-1}\sup_{m\ge N}(\alpha_m/\omega_m)\sum_{m\ge N}\omega_m d_m(x)\),
+which tends to zero.
+
+\textbf{For \(c_0\)} take the same weights as for \(1<p<\infty\). The
+auxiliary norm is a maximum, so \(a_m\) is nondecreasing. The last two
+errors in the group estimate tend to zero since
+\(\|\lambda_{N,\cdot}\|_\infty\le2/(N+2)\) and
+\(\sup_{m\ge N}d_m(x)\to0\). These are the same weight choices as in
+CoolRmal's recurrence.
+See \cite[\texttt{SeqSpace/Weights.lean}]{lin}.
+
+In each case rescale the nonzero input once so \(a_N\ge1\) eventually.
+This leaves its polynomial orbit subspace unchanged. For each fixed
+rational target of finite support \(b\), choose its arbitrarily late
+occurrences \(b_N=b\). The actual and auxiliary norms of the target are
+constant along those occurrences because the inclusions are isometries
+for both. The constants \(C_N'\) stay bounded, the distance estimate
+tends to zero, and the closed polynomial orbit contains \(b\). Such
+targets are dense, so every nonzero input is cyclic. This completes the
+weighted route for each fixed exponent and field. It uses the unrotated
+split with independent endpoint actions, followed by the
+difference-coordinate embeddings.
+
+The constructions at finite exponents choose their operators separately
+for each sequence space norm and each scalar field. The remaining
+\(\ell^\infty\) assertion of Theorem~\ref{thm:atomic} follows from
+the transpose argument in Section~\ref{sec:dual}.
+
+\section{Realification and weak star transfer}\label{sec:transfer}
+The direct atomic recurrence has just supplied the finite-exponent
+and \(c_0\) conclusions. We record the alternative inputs used by
+their formal real and \(c_0\) existence proofs, and then prove the
+weak star endpoint by transposition. The symbols in these reductions
+are local to this section.
+
+\subsection{Realification and the alternative \texorpdfstring{\(c_0\)}{c0} input}\label{sec:realification}
+CoolRmal constructs a complex operator \(U\) with spectrum \(\{1\}\)
+such that \(\{U^n z:n\ge0\}\) is dense for every nonzero input
+\cite{lin}. We use this result for complex \(\ell^p\) and complex
+\(c_0\), the space of sequences that tend to zero with the
+supremum norm. Number the coordinates from zero. The map
+\[
+   (Jz)_{2j}=\operatorname{Re}z_j,\qquad
+   (Jz)_{2j+1}=\operatorname{Im}z_j
+\]
+is a bounded real linear isomorphism onto the real sequence space.
+Each of the real and imaginary parts has norm at most the norm
+of the original sequence. In the other direction, the triangle
+inequality bounds the norm of the reconstructed complex sequence
+by the sum of the norms of the even and odd coordinates.
+These estimates give \(\norm{J},\norm{J^{-1}}\le2\).
+Set \(V=J(U-I)J^{-1}\),
+\(c=(1+\norm{V})^{-1}\), and \(T=cV\), so \(\norm{T}\le1\).
+For each \(n\),
+\[
+ (I+c^{-1}T)^n=JU^nJ^{-1},\qquad
+ \norm{V^n}\le \norm{J}\norm{J^{-1}}\norm{(U-I)^n}.
+\]
+The first identity places the dense power orbit in the real polynomial
+orbit. Since \(U-I\) has spectrum \(\{0\}\), the roots of order
+\(n\) of its power norms tend to zero. The second inequality
+transfers this limit to \(V\) and then to \(T\).
+The map \(J\) preserves convergence to zero in both directions.
+CoolRmal also gives a quasinilpotent operator on complex \(c_0\) with a
+dense polynomial orbit for every nonzero vector. We multiply it by
+a positive constant to make it a contraction. Such a rescaling
+leaves the polynomial orbit of each vector unchanged.
+
+\subsection{The dual of \texorpdfstring{\(\ell^1\)}{l1} and the weak star endpoint}\label{sec:dual}
+Every bounded sequence \(x\) gives a continuous functional on
+\(\ell^1\) by the formula \(\pair{x}{y}=\sum_{j\ge0}x_jy_j\).
+Its norm is \(\norm{x}_\infty\), as follows from the absolute sum
+bound and testing at the coordinate unit vectors. Conversely, the
+values of a functional at those vectors give a bounded sequence.
+The formula then follows first on vectors of finite support and
+then on all of \(\ell^1\) by continuity. We use this identification
+to give \(\ell^\infty\) the topology \(\sigma(\ell^\infty,\ell^1)\).
+
+Let \(T\) be the contraction on \(\ell^1\) for either scalar field.
+Its adjoint is continuous for the weak star topology and is
+quasinilpotent by \(\norm{(T^*)^n}=\norm{T^n}\). For every polynomial
+\(P\),
+\[
+ \pair{P(T^*)x}{y}=\pair{x}{P(T)y}.
+\]
+If \(y\ne0\) annihilates the polynomial orbit of \(x\) under the
+adjoint, then \(x\) vanishes on the polynomial orbit of \(y\)
+under \(T\). This orbit is dense in the \(\ell^1\) norm, so
+continuity implies \(x=0\). The separation test therefore gives
+weak star density for each nonzero \(x\).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small,every node/.style={text=diagramink}]
+  \node[diagram box] (a) at (0,1.52) {\(X^*\) with weak star topology};
+  \node[diagram box] (b) at (7.1,1.52) {\(X^*\) with weak star topology};
+  \node[diagram box,minimum width=1cm] (c) at (0,0) {\(\F\)};
+  \node[diagram box,minimum width=1cm] (d) at (7.1,0) {\(\F\)};
+  \draw[diagram arrow] (a) -- node[above] {\(R^*\)} (b);
+  \draw[diagram arrow] (a) -- node[left] {\(\mathrm{ev}_{Ry}\)} (c);
+  \draw[diagram arrow] (b) -- node[right] {\(\mathrm{ev}_y\)} (d);
+  \draw[diagram arrow] (c) -- node[below] {identity} (d);
+  \node[font=\footnotesize] at (3.55,.68)
+    {\(\mathrm{ev}_y(x)=\pair{x}{y}\)};
+\end{tikzpicture}
+\caption{For a bounded operator \(R\) on \(X\), evaluating \(R^*x\)
+ at \(y\in X\) is the same as evaluating \(x\) at \(Ry\).
+ As the latter evaluation is continuous in the weak star topology,
+ this proves continuity of \(R^*\) in that topology.}
+\label{fig:weak}
+\end{figure}
+
+In Figure~\ref{fig:weak}, take \(X=\ell^1\) and \(R=T\) for the
+sequence space argument. For the interval, take \(X=L^1(0,1)\) and
+let \(R\) be the limit of the weighted preadjoints. This gives
+continuity of \(T_\infty\), and Section~\ref{sec:pair} gives density.
+
+
+\subsection{The topology at the bounded endpoints}\label{sec:endpoint-topology}
+On any nonseparable Banach space, the norm-closed linear span of the
+forward iterates of a nonzero vector is separable and is a proper
+nonzero norm-closed invariant subspace. Consequently, norm cyclicity
+is impossible on \(L^\infty(0,1)\) and \(\ell^\infty\).
+The endpoint conclusions in Theorems~\ref{thm:main} and~\ref{thm:atomic}
+use the weak star topologies of the stated predual pairings.
+
+\section{Proof dependencies and verification}\label{sec:verification}
+\subsection{Written proofs and formal statements}
+Theorem~\ref{thm:main} is proved in
+Sections~\ref{sec:positive-finite} through~\ref{sec:pair}.
+Theorem~\ref{thm:halfline} is proved in Section~\ref{sec:halfline}.
+The atomic construction of Theorem~\ref{thm:atomic} is proved in
+Section~\ref{sec:sequence}, with its weak star endpoint in
+Section~\ref{sec:dual}. The positive interval and signed half-line
+families are simultaneous in their respective exponent ranges.
+The atomic operators are chosen separately for each exponent and field.
+
+The positive finite companion follows Tradacete~\cite{tradacete}.
+The signed blocks and splitting build on the polynomial method of
+Claude and Anthropic~\cite{anthropic}. The atomic recurrence uses
+CoolRmal's finite interpolation and weighted development for sequence spaces~\cite{lin}. The two-slot real formulation and the dual
+estimate in Section~\ref{sec:halfline} supply the real construction
+and the \(L^1\) endpoint. Badea's discussion of the obstruction for
+scalar multipliers that are all real is in \cite[Section~9c]{badea}.
+
+The source release contains two separate Lean environments. The
+Lebesgue development uses Lean 4.34.1 with Mathlib revision
+\path{d13f23b723b8a846827a245b89c10fc7d3f11612}. The atomic development
+uses Lean 4.37.0-rc2 with Mathlib revision
+\path{0c200c9b54fe785fbaeea52be8f47c60245788bc} and the exact upstream
+revision in \cite{lin}. Shared sources for the finite grid are recompiled in
+the atomic environment.
+
+The declaration for the positive interval theorem is
+\path{KomorebiLp.PositiveTheorem.positive_simultaneous_lp}.
+The half-line conclusions are expressed by
+\path{KomorebiLp.CommonLimits.operator_spec},
+\path{KomorebiLp.CommonLimits.agrees}, and
+\path{KomorebiLp.CommonLimits.restricts_real}.
+The theorem map in the source release identifies the full statement
+structures, scalar fields, topologies, and source files.
+
+\subsection{The formal half-line argument}\label{sec:formal-halfline}
+
+The Lean theorem \texttt{KomorebiLp.all\_finite\_lp} proves that for each \(1\le p<\infty\), over either \(\mathbb R\) or \(\mathbb C\), Lebesgue \(L^p(0,1)\) admits a contraction with spectral radius zero and no proper nonzero closed invariant subspace. The proof uses Lean 4.34.1 and the Mathlib revision pinned in the project manifest.
+
+The formal construction builds the finite successors and their cyclic bases in normalized dyadic coordinates. Repetition intertwines exact inclusion, so the prescribed norm bounds control the coupled successors in the ambient operator algebra. The tolerance schedule gives both summable movements and fast estimates for powers at the nilpotence orders. The stage pairing proof uses a finite primal reweighting argument in place of the calculation with conjugate exponents in Section~\ref{sec:halfline-limit}.
+
+In that argument, let \(z_s\) denote the real dual pairing on a path, and let \(m\) be the mass of paths on which \(z_s\le1/2\). If the starting vector almost norms the functional, then \(\mathbb E z\ge1-\eta\). Reweight the primal vector by \(1-t\) on those paths and by \(1\) elsewhere. The exact primal norm identity gives \(1-\eta\le (1-mu)^{1/p}+tm/2\), where \(u=1-(1-t)^p\). Concavity bounds the first term by \(1-mu/p\). One can choose \(t>0\) with \(u/p\ge3t/4\) and then set \(\eta=t/64\). This gives \(m\le1/16\) and, after conditioning on the last slot, a bad mass of at most \(1/8\). The same argument applies at \(p=1\).
+
+Lean then lifts the positive pairings on at least half the paths to a uniform positive pairing at each sufficiently late stage, transfers it to the limit and applies Hahn-Banach. The change of variables to the unit interval is verified by the one-dimensional Jacobian formula and an explicit inverse for the induced \(L^p\) isometry.
+
+The simultaneous result starts from the real matrix sequence in \texttt{CommonSchedule.states}. Once the dimension \(D\) of a successor is fixed, the construction can choose its seam perturbation with real \(\ell^1\) operator norm error at most \(\tau/D^2\). Each matrix entry is bounded by that norm, and the sum of their absolute values bounds the induced operator norm in every \(\ell^p\) geometry over either field. Thus the seam has error at most \(\tau\) in all the spaces. Lean also verifies a common coefficient budget and a common positive separation margin before choosing each subsequent tolerance.
+
+The theorem \texttt{CommonLimits.operator\_spec} gives the claimed limit properties from that single schedule, and \texttt{CommonLimits.op\_render} verifies its real matrix action on dyadic cell values. Joint density in two finite \(L^p\) norms and uniqueness of limits in measure prove agreement almost everywhere on their intersection. This is \texttt{CommonLimits.agrees}. The theorem \texttt{CommonLimits.restricts\_real} proves that the complex limit restricts to the real limit.
+
+\subsection{Atomic formalization and alternative inputs}
+The complex signed recurrence at finite exponents is represented by
+\path{KomorebiAtomicSignedCertificate.lean}. Its final declarations
+\path{KomorebiAtomic.exists_signed_seqLp} and
+\path{KomorebiAtomic.exists_signed_seqLp_dense_polynomial_orbits}
+construct the weighted stage certificate internally. The general
+certificate interfaces alone are conditional abstractions.
+
+The finite interpolation input is
+\path{TransitiveOperators.exists_interpolation} at the pinned revision
+of \cite{lin}. The adapter for the order-two ideal is included as
+\path{lean-atomic/KomorebiOrderTwoInterpolation.lean}.
+The formal existence proofs for real spaces at finite exponents and for real \(c_0\) use
+the upstream dense-power theorem and the realification of
+Section~\ref{sec:realification}. The complex \(c_0\) formal proof
+uses the upstream null-sequence theorem and normalization. Thus the
+direct real and \(c_0\) signed arguments in Section~\ref{sec:sequence}
+and their formal existence proofs have different dependency paths.
+The weak star formal proofs use the corresponding \(\ell^1\) operators
+and their Banach transposes, as in Section~\ref{sec:dual}.
+
+\subsection{Verification records and finite computation}
+The accompanying December 7, 2026 source release contains successful
+fresh replay records for both environments. The Lebesgue replay
+checks 103 local modules and prints 157 axiom records. The atomic
+replay checks 55 local modules and prints 63 axiom records.
+Their 32 shared sources are checked under both compilers, so the two
+replays cover all 126 packaged Lean files. The printed axiom sets
+contain only \path{propext}, \path{Classical.choice}, and
+\path{Quot.sound}. The atomic replay also checks the dependencies on the signed grid in the final complex theorem at finite exponents.
+
+The unified edition changes exposition and organization. Its Lean
+and finite Python execution sources are unchanged from those recorded
+runs. The source package supplies exact commands, pinned manifests,
+source hashes, raw logs, and separate records for the present
+manuscript build and proofreading.
+
+The Python companion uses exact rational arithmetic and certified
+rational enclosures for expressions involving square roots. Its eight finite
+suites check weighted matrix endpoints, atomic coordinate charts,
+group weights, disjoint readings, polynomial perturbation budgets,
+earlier obstruction examples, signed successors at old dimensions
+\(1,2,3,4\), and positive companions at old dimensions \(1,2,3\).
+The signed cases include the first nonzero order-two ideal at \(d=3\).
+Eight arithmetic benchmarks are also included. Every suite and
+benchmark passed in the recorded run, and a separate internal review
+lane reran the stable implementation successfully.
+
+Each computation states its finite domain. The checks do not
+construct the limiting infinite operators, compute the abstract
+compactness margin, or prove dense orbits by sampling. The written
+arguments and the formal proof terms carry the infinite-dimensional
+conclusions. The manuscript uses no computational premise in its
+written proofs.
+
+\paragraph{Authorship and review.}
+The manuscript and additions specific to this project are presented under
+the name Komorebi P. AI assistance was used in preparation and review.
+The accompanying records describe the checks performed. They do not
+represent external peer review or a determination of priority.
+
+\begingroup
+\small
+\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}
+\bibitem{anthropic} Claude, Anthropic.
+\emph{A counterexample to the invariant subspace problem on \(\ell^2\)}.
+\href{https://hexagonmath.org/2612.00240v1}{Preprint}, 2026.
+\bibitem{tradacete} Pedro Tradacete.
+\emph{A positive operator on \(L^2[0,1]\) without nontrivial closed
+invariant subspaces}.
+\href{https://hexagonmath.org/2612.00658v1}{Preprint}, 2026.
+\href{https://github.com/pedrotradacete/InvariantSubspacePositiveOperators/tree/b11b1dedded21cfb798c612180bd9423eb8c4a70}{Accompanying Lean source}, revision
+\path{b11b1dedded21cfb798c612180bd9423eb8c4a70}.
+\bibitem{lin} CoolRmal.
+\emph{Transitive operators on classical Banach spaces: prescribed
+spectra, inversion, dense orbits and norm closure}.
+\href{https://github.com/CoolRmal/transitive-operators/tree/370686330be62860af62527c9f4aa1683fb56afe}{Lean formalization}, 2026, revision
+\path{370686330be62860af62527c9f4aa1683fb56afe}.
+Finite interpolation: \path{TransitiveOperators/SeqSpace/Interpolation.lean}.
+Weighted recurrence: \path{TransitiveOperators/SeqSpace/RecordCyclic.lean}.
+Dense-power inputs: \path{TransitiveOperators/SeqSpace/HypTargets.lean}.
+\bibitem{paperii} Komorebi P.
+\emph{Projector-Resolved Seed Calculus II: Refinement Towers, Weighted
+Transfer, and Integral Separation of Operator Packets}.
+Traditional final edition, October 5, 2026.
+\href{https://github.com/KomorebiP/The-Komorebi-Program/blob/05399dfff2f86cd319351edd090df2ff3913fe3f/papers/paper-ii/editable/traditional/Paper_II_Traditional_Final.tex\#L2212-L2280}{Power and polynomial defect bounds}, revision
+\path{05399dfff2f86cd319351edd090df2ff3913fe3f}.
+\bibitem{space} Komorebi P.
+\emph{Komorebi Space}, iteration chapter, Theorem KS71.
+\href{https://github.com/KomorebiP/The-Komorebi-Program/blob/68eac89310fa81448ae11439a6b1fc6dc592e716/monographs/komorebi-space/source/chapters/05c_iteration.tex\#L13-L39}{Pinned source}, 2026, revision
+\path{68eac89310fa81448ae11439a6b1fc6dc592e716}.
+\bibitem{badea} Catalin Badea.
+\emph{A Hilbert space operator without non-trivial closed invariant
+subspaces: The coupled-block construction explained}.
+\href{https://hexagonmath.org/pdf/2612.00458v1}{Preliminary version}, 2026.
+\bibitem{nayak} Soumyashant Nayak.
+\emph{From cyclic nilpotents to a transitive operator on Hilbert space}.
+\href{https://hexagonmath.org/pdf/2612.00541v1}{Preprint}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

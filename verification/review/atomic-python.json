@@ -1,0 +1,525 @@
+{
+  "pass_id": "atomic-python",
+  "issues": [],
+  "primary_verdict": "computationally verified only in a stated range",
+  "written_proof_verdict": "conditional on a named input",
+  "named_input": "Lin's finite Lipschitz interpolation theorem in the exact form used by the order-two adapter; external statement/source and Lean replay are assigned to other review lanes.",
+  "summary": "No internal mathematical defect was identified in the reviewed atomic recurrence. All eight finite computational suites and eight hand-computable arithmetic benchmarks passed. These computations establish only their stated finite assertions, not the infinite theorem or the imported interpolation result.",
+  "claim_card": {
+    "objects": "Cyclic nilpotent finite stages; their signed two-endpoint successors; ordinary and auxiliary atomic coordinate norms; finite groups of polynomial fields; fixed exponent and scalar field.",
+    "conclusions_under_review": "The signed finite identities and the written weighted recurrence used to obtain a quasinilpotent contraction with every nonzero polynomial orbit dense on each fixed finite-exponent counting-measure space, with corresponding c0 and weak-star endpoint arguments.",
+    "hypotheses": "Positive stage weights; finite-dimensional cyclic nilpotence; two independent order-two ideal lifts; compactly supported Lipschitz interpolation with closed support avoiding the specified range flag; summable recurrence errors; scheduled coefficient and nilpotence budgets.",
+    "exceptions": "The order-two ideal is zero for old dimensions d <= 2; p=infinity denotes c0 in the recurrence, while ell-infinity uses a weak-star transpose argument.",
+    "quantifier_boundary": "The Python code checks explicitly listed rational finite specimens and integer norm powers. It is not a substitute for universal dimension, exponent, tolerance, field, or infinite-limit quantifiers."
+  },
+  "reviewed_sources": [
+    {
+      "path": "original/output/research/Komorebi_Atomic_Weighted_Recurrence.md",
+      "sha256": "666d53472a215c83ea1a1cebe6da429893b82ff7fcdb31742983aadc96487f04"
+    },
+    {
+      "path": "original/output/research/Komorebi_ell3_Signed_Successor.md",
+      "sha256": "2b080d8f70199bbd281ba3997e4092ca101b57fa9f03d8540c2601e211242f35"
+    },
+    {
+      "path": "original/output/research/Komorebi_Lp_Invariant_Subspaces_Lean_Simultaneous.tex",
+      "sha256": "34faa77dcbd7d6b87a4ff24e0d70eb9a1e460e5a922cd215a9141bde9e639f77"
+    },
+    {
+      "path": "original/output/research/Komorebi_Positive_Simultaneous_Lp.tex",
+      "sha256": "f1e38cc1394888bc5ca2fba2b1ee92e5a41b25c2e58a08cf2ddfece3fb5364b2"
+    }
+  ],
+  "source_locators": [
+    {
+      "location": "Komorebi_Atomic_Weighted_Recurrence.md:27-30, actual and auxiliary coordinates",
+      "quote": "\\[\n(v,\\ \\omega_mG_m(u-v),\\ c),\\qquad\n|(u,c,v)|_{m+1}^p=\\alpha_m|u|_m^p+(1-\\alpha_m)|v|_m^p+\\|c\\|_p^p .\n\\]",
+      "unit_id": null
+    },
+    {
+      "location": "Komorebi_Atomic_Weighted_Recurrence.md:78-81, future movement budget",
+      "quote": "\\[\n\\sum_{m\\ge n}\\delta_m\\le\n\\min\\{2^{-n-2}/C_n,\\,2^{-(n+1)d_n}/d_n\\}.\n\\]",
+      "unit_id": null
+    },
+    {
+      "location": "Komorebi_Atomic_Weighted_Recurrence.md:100-102, disjoint reading inequality",
+      "quote": "\\[\n\\sum_{j=N}^{m-1}\\mu_{N,j}r_{j,m}(h)^p+\\nu_{N,m}|\\pi_{N,m}h|_N^p\\le |h|_m^p.\n\\]",
+      "unit_id": null
+    },
+    {
+      "location": "Komorebi_Positive_Simultaneous_Lp.tex:292-295, companion identities",
+      "quote": "\\(t\\) in each of the last \\(m\\) copies.\n\\[\n B_\\eta^m=Z(B_\\eta^{m-1}+\\eta^m I),\\qquad B_\\eta^{md}=0 .\n\\]",
+      "unit_id": null
+    }
+  ],
+  "dependency_graph": [
+    {
+      "implication": "Coefficient cancellation -> nilpotent auxiliary Y -> triangular grid basis -> cyclic successor S and S^d=epsilon Y",
+      "leaves": "Internal finite algebra; corroborated for four actual-coordinate rational grids."
+    },
+    {
+      "implication": "Signed endpoint identities + canonical old-ideal representatives + slotwise Jordan rescaling -> independent order-two lifts with a zero reference middle",
+      "leaves": "Internal finite-dimensional norm arguments; finite exact identities and error bounds checked."
+    },
+    {
+      "implication": "Range flags + a right inverse of S on the required range + Lin finite interpolation -> order-two Lipschitz field interpolation",
+      "leaves": "Right-inverse and real-complexification reductions reviewed; exact imported interpolation theorem not verified by this lane."
+    },
+    {
+      "implication": "Uniform chart bounds + compact cutoffs + finitely many groups -> the three stage field inequalities",
+      "leaves": "Internal estimates and tolerance order reviewed; no finite algorithm for interpolation is claimed."
+    },
+    {
+      "implication": "Summable movements + nilpotence/coefficient budgets -> quasinilpotent limit and comparison with fixed-group polynomial orbits",
+      "leaves": "Internal direct-sum and telescoping argument reviewed; finite noncommutative perturbation checks corroborate the algebra."
+    },
+    {
+      "implication": "Disjoint readings + group weights + eventual detection + recurrent fixed targets -> dense polynomial orbits",
+      "leaves": "Internal induction, Holder estimate, and order of limits reviewed; only finite reading and weight instances computed."
+    },
+    {
+      "implication": "ell1 cyclicity + transpose duality -> weak-star ell-infinity cyclicity",
+      "leaves": "Bilinear pairing and weak-star Hahn-Banach argument reviewed; no numerical endpoint-density claim."
+    }
+  ],
+  "obligations": [
+    {
+      "name": "Smallest stages and old zero ideals",
+      "status": "passed",
+      "evidence": "d=1 and d=2 signed grids explicitly constructed; old A^2=0 checked. Positive companion d=1 also checked."
+    },
+    {
+      "name": "Signed real conjugate-pair realization",
+      "status": "passed",
+      "evidence": "Recomputed determinant factors, upper-pair sign, commutation, exact grid inverse, S^d=epsilon Y, S^N=0 and S^(N-1)!=0 for d=1,2,3,4."
+    },
+    {
+      "name": "Signed endpoint polynomial signs and range flags",
+      "status": "passed",
+      "evidence": "Verified (Z^2-XZ)/2 and (Z^2+XZ)/2 select the first and last endpoints; range membership checked in actual last-slot columns via the verified grid inverse."
+    },
+    {
+      "name": "Zero-reference middle and dimension-independent condition number",
+      "status": "passed",
+      "evidence": "Checked L_s A L_s^-1=sA, unchanged endpoint targets, and blockwise condition number 4^(d-1), independent of slot count, at all signed fixtures."
+    },
+    {
+      "name": "Positive companion and guard geometry",
+      "status": "passed",
+      "evidence": "Constructed interleaved companions with nonuniform weights at d=1,2,3; checked polynomial identities, geometric inverse, strict positivity of the first subdiagonal, cyclic rank, guard reach, and two d=3 independent endpoint examples."
+    },
+    {
+      "name": "Imported finite interpolation theorem",
+      "status": "conditional",
+      "evidence": "The written right-inverse adapter, support preservation, and real-complexification restriction are consistent. Exact external theorem hypotheses and formal replay must be verified by the source/replay lane."
+    },
+    {
+      "name": "Cutoff fields and choice of tolerances",
+      "status": "passed",
+      "evidence": "Reviewed bounded old evaluations, cutoff product Lipschitz estimates, closed support avoidance, and selection of lift tolerances before the grid dimension; only finitely many old groups occur at each stage."
+    },
+    {
+      "name": "Atomic coordinate normalization",
+      "status": "passed",
+      "evidence": "Reconstructed (u,c,v)->(v,omega G(u-v),c); exact reference conjugation and both embedding isometries checked. The ordinary reference norm is the maximum of ordinary and auxiliary old norms, so both norms must be tracked together."
+    },
+    {
+      "name": "Limit reference and polynomial comparison",
+      "status": "passed",
+      "evidence": "Verified that R_n and R_(n+1) differ only on E_(n+1), future difference blocks use auxiliary norms, and the two norms propagate jointly. The fixed-group bound B_N is held fixed while j tends to infinity."
+    },
+    {
+      "name": "Group estimate and eventual reading",
+      "status": "passed",
+      "evidence": "Reconstructed the weighted binary-reading induction, actual difference-block telescoping, rational and square-root weight formulas, and the contradiction between the polynomial lower decay bound and the Holder tail upper bound."
+    },
+    {
+      "name": "Recurrent target limit",
+      "status": "passed",
+      "evidence": "The target is fixed before passing through its arbitrarily late occurrences. Both target norms stay constant under the isometric embeddings, while the recurrence errors and input tails vanish."
+    },
+    {
+      "name": "Earlier obstruction examples",
+      "status": "passed",
+      "evidence": "Finite examples verify admissible cone pairs, annihilation of the last slot by the next three-copy ideal, and tail mass four times the selected margin. No assertion of actual polynomial cancellation is made."
+    },
+    {
+      "name": "Lean compilation and axiom dependencies",
+      "status": "out of scope",
+      "evidence": "No Lean compilation or axiom audit was executed by this lane."
+    }
+  ],
+  "checks": [
+    {
+      "kind": "derivation",
+      "inputs": [
+        "Atomic weighted recurrence, full source",
+        "Signed checkpoint, finite and obstruction sections",
+        "Signed manuscript, finite grid",
+        "Positive main manuscript, lemma lem:step"
+      ],
+      "actual_work": "Reconstructed the definitions, indexing, endpoint signs, direct-sum reference actions, reading recurrence, p=1 rationalization, finite power telescoping, and the fixed-group versus fixed-target limit order. Did not accept archived success statements as proof."
+    },
+    {
+      "kind": "command",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "release/python",
+        "-p",
+        "test_exact.py",
+        "-v"
+      ],
+      "result": "8 tests, 0 failures, 0 errors."
+    },
+    {
+      "kind": "bounded-execution",
+      "argv": [
+        "python3",
+        "python/verify.py",
+        "--unit-tests",
+        "--output",
+        "python/results/finite-002/results.json"
+      ],
+      "working_directory": "release",
+      "result": {
+        "status": "passed",
+        "check_groups": 8,
+        "unit_tests": {
+          "count": 8,
+          "failures": 0,
+          "errors": 0,
+          "passed": true
+        },
+        "runtime_seconds": 3.703454
+      },
+      "manifest": "release/python/results/finite-002/manifest.json",
+      "manifest_status": "completed",
+      "limits": {
+        "memory_bytes": 1073741824,
+        "cpu_seconds": 210,
+        "max_cores": 1,
+        "max_threads": 1
+      }
+    },
+    {
+      "kind": "provenance-validation",
+      "argv": [
+        "python3",
+        "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+        "release/python/results/finite-002/manifest.json",
+        "--root",
+        "release"
+      ],
+      "result": "valid evidence record (run status: completed); mathematical interpretation requires review"
+    },
+    {
+      "kind": "portable-provenance-check",
+      "argv": [
+        "python3",
+        "release/python/check_provenance.py"
+      ],
+      "result": "All four execution inputs and all three recorded outputs match their SHA-256 hashes."
+    }
+  ],
+  "finite_coverage": [
+    {
+      "name": "weighted_matrix_endpoints",
+      "status": "passed",
+      "cases": 30375,
+      "assertion_tested": "sum w_i |(Ax)_i|^p <= R^(p-1) C sum w_i |x_i|^p",
+      "matrices": 81,
+      "weight_vectors": 3,
+      "input_vectors": 25,
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "population": "exhaustive only in the finite Cartesian products listed",
+      "sharp_endpoint_formulas_checked": true
+    },
+    {
+      "name": "atomic_coordinate_charts",
+      "status": "passed",
+      "cases": 108,
+      "assertion_tested": "The actual chart, two embedding isometries, diagonal reference, and zero-constant polynomial identity hold",
+      "old_dimension": 2,
+      "middle_dimensions": [
+        1,
+        3,
+        7
+      ],
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "finite_group_weights",
+      "status": "passed",
+      "cases": 82,
+      "assertion_tested": "Finite products, normalizations, maximal weights and stated endpoint bounds hold",
+      "rational_group_N": [
+        0,
+        64
+      ],
+      "p1_group_N": [
+        0,
+        16
+      ],
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "p1_arithmetic": "exact radical sums; inequalities certified by rational enclosing intervals from integer square roots"
+    },
+    {
+      "name": "finite_disjoint_readings",
+      "status": "passed",
+      "cases": 120,
+      "assertion_tested": "The recursively propagated readings satisfy the weighted disjointness inequality",
+      "group_start_N": 0,
+      "depths": [
+        1,
+        6
+      ],
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "leaf_patterns": 5,
+      "middle_mass": "nonzero deterministic values included"
+    },
+    {
+      "name": "polynomial_perturbation_budgets",
+      "status": "passed",
+      "cases": 78,
+      "assertion_tested": "Exact noncommutative telescoping and coefficient bounds hold; finite budgets admit the stated geometric envelope",
+      "matrix_pairs": 3,
+      "powers": [
+        0,
+        12
+      ],
+      "polynomial_degrees": [
+        0,
+        8
+      ],
+      "schedule_stages": 12,
+      "schedule_dimensions": "d_n=n+1 is a budget fixture, not a constructed atomic tower"
+    },
+    {
+      "name": "obstruction_regressions",
+      "status": "passed",
+      "cases": 356,
+      "assertion_tested": "Admissible finite cone, three-copy ideal, and tail-mass examples exhibit the stated obstructions",
+      "cone_pairs": 25,
+      "sampled_commutant_operators": 289,
+      "three_copy": {
+        "d": 3,
+        "k": 2,
+        "next_degree": 5,
+        "dimension": 9
+      },
+      "tail_stages": [
+        0,
+        40
+      ],
+      "non_claim": "No actual cancellation for all polynomials is asserted; the revised weighted recurrence is not refuted"
+    },
+    {
+      "name": "signed_successor",
+      "status": "passed",
+      "cases": 4,
+      "assertion_tested": "Real conjugate-pair grids satisfy the listed exact nilpotence, chain, endpoint, and range identities",
+      "specimens": [
+        {
+          "old_dimension": 1,
+          "slots": 3,
+          "dimension": 3,
+          "conjugate_pairs": 0,
+          "tau": "1/3",
+          "epsilon": "1/1000",
+          "Y_minus_Z_norm_star": "1/3",
+          "S_minus_X_norm_star": "1/3000",
+          "endpoint_selector_error_bound": "1001/18000",
+          "similarity_condition_number": "1"
+        },
+        {
+          "old_dimension": 2,
+          "slots": 6,
+          "dimension": 12,
+          "conjugate_pairs": 0,
+          "tau": "1/3",
+          "epsilon": "1/10000",
+          "Y_minus_Z_norm_star": "1/3",
+          "S_minus_X_norm_star": "1/4000",
+          "endpoint_selector_error_bound": "8803/28800",
+          "similarity_condition_number": "4"
+        },
+        {
+          "old_dimension": 3,
+          "slots": 20,
+          "dimension": 60,
+          "conjugate_pairs": 9,
+          "tau": "1/3",
+          "epsilon": "1/152000",
+          "Y_minus_Z_norm_star": "5/12",
+          "S_minus_X_norm_star": "1/16000",
+          "endpoint_selector_error_bound": "44003/115200",
+          "similarity_condition_number": "16"
+        },
+        {
+          "old_dimension": 4,
+          "slots": 20,
+          "dimension": 80,
+          "conjugate_pairs": 9,
+          "tau": "1/3",
+          "epsilon": "1/2128000",
+          "Y_minus_Z_norm_star": "5/12",
+          "S_minus_X_norm_star": "1/64000",
+          "endpoint_selector_error_bound": "176003/460800",
+          "similarity_condition_number": "64"
+        }
+      ],
+      "limitation": "Only d=1,2,3,4 at tau=1/3; no arbitrary-tolerance or arbitrary-dimension conclusion is computed"
+    },
+    {
+      "name": "positive_companion",
+      "status": "passed",
+      "cases": 3,
+      "assertion_tested": "The positive companion identities, weighted contraction, cyclicity, guard ordering, order-two reach and endpoint budgets hold",
+      "specimens": [
+        {
+          "old_dimension": 1,
+          "m": 2,
+          "dimension": 4,
+          "minus_indices_zero_based": [
+            0
+          ],
+          "guard_index_zero_based": 1,
+          "plus_indices_zero_based": [
+            2
+          ],
+          "old_weights": [
+            "1"
+          ],
+          "new_weights": [
+            "1/2",
+            "7/5",
+            "1/2",
+            "4/11"
+          ],
+          "eta": "1/38000",
+          "kappa": "1/1331150823014566400000000",
+          "h_eta_degree": 3,
+          "selector_error_upper_bound": "1/38000",
+          "independent_endpoint_examples": 0
+        },
+        {
+          "old_dimension": 2,
+          "m": 2,
+          "dimension": 7,
+          "minus_indices_zero_based": [
+            0,
+            1
+          ],
+          "guard_index_zero_based": 2,
+          "plus_indices_zero_based": [
+            3,
+            5
+          ],
+          "old_weights": [
+            "1",
+            "3/2"
+          ],
+          "new_weights": [
+            "1/2",
+            "3/4",
+            "7/5",
+            "1/2",
+            "4/11",
+            "3/4",
+            "6/11"
+          ],
+          "eta": "1/30625",
+          "kappa": "4/1954964273932340627364507450860880615234375",
+          "h_eta_degree": 5,
+          "selector_error_upper_bound": "1/30625",
+          "independent_endpoint_examples": 0
+        },
+        {
+          "old_dimension": 3,
+          "m": 3,
+          "dimension": 13,
+          "minus_indices_zero_based": [
+            0,
+            1,
+            2
+          ],
+          "guard_index_zero_based": 3,
+          "plus_indices_zero_based": [
+            4,
+            7,
+            10
+          ],
+          "old_weights": [
+            "1",
+            "3/2",
+            "2"
+          ],
+          "new_weights": [
+            "1/2",
+            "3/4",
+            "1",
+            "7/5",
+            "1/2",
+            "4/11",
+            "6/11",
+            "3/4",
+            "6/11",
+            "9/11",
+            "1",
+            "8/11",
+            "12/11"
+          ],
+          "eta": "1/30000",
+          "kappa": "1/14205417930000430467210000012400290000000328050000000007290000000000000000",
+          "h_eta_degree": 19,
+          "selector_error_upper_bound": "1/30000",
+          "independent_endpoint_examples": 2
+        }
+      ],
+      "limitation": "Three rational finite specimens only; this does not compute the compact minimum margin or prove an infinite tower"
+    }
+  ],
+  "remaining_scope": [
+    "No proof of an infinite-dimensional existence, cyclicity, interpolation, or limiting theorem is supplied by these computations.",
+    "Only the finite domains and exponents explicitly listed in each result were checked.",
+    "The code neither constructs the full atomic tower nor evaluates its limiting operator.",
+    "No Lean build, Lean axiom audit, external theorem verification, or upstream historical replay is performed here.",
+    "All matrices and sampled vectors are real. Complex scalar cases are not exhaustively computed.",
+    "No independent computer-algebra implementation is claimed by this authoring lane. A separate reviewer was given the stable source for a read-only audit.",
+    "The general finite-stage separation margin is obtained by compactness in the written proof; the companion does not compute that minimum."
+  ],
+  "strongest_safe_statement": "The delivered arithmetic implementation and eight specified finite assertions passed exact reproducible checks, with unchanged execution-input hashes. The internal atomic recurrence arguments reviewed here contain no identified defect, conditional on the explicitly imported finite interpolation theorem and subject to the separate formal replay/source audit.",
+  "review_provenance": {
+    "mode": "Focused source reconstruction and self-review of newly authored computation code",
+    "independence": "No independent external algebra system or separate model-family check is claimed. Manuscript statements were not inferred from status files.",
+    "git_revision": "Unavailable for the extracted release; source SHA-256 hashes recorded above and in the run manifest.",
+    "preparation_units": "No preparation unit IDs provided; manual locators used.",
+    "issues_policy": "No concrete defects filed because none were established; external dependencies remain explicitly conditional rather than being treated as manuscript errors."
+  }
+}

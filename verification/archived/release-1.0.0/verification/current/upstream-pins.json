@@ -1,0 +1,17 @@
+{
+  "lin": {
+    "commit": "370686330be62860af62527c9f4aa1683fb56afe",
+    "object_type": "commit",
+    "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+    "lean_toolchain": "leanprover/lean4:v4.37.0-rc2",
+    "retained_license_matches": true
+  },
+  "positive": {
+    "commit": "b11b1dedded21cfb798c612180bd9423eb8c4a70",
+    "object_type": "commit"
+  },
+  "anthropic": {
+    "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+    "object_type": "commit"
+  }
+}

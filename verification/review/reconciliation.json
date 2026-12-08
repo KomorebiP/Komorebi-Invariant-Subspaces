@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-07",
+  "prepared_at_utc": "2026-12-07T23:28:45.797966+00:00",
+  "author": "Komorebi P.",
+  "version": "1.0.0",
+  "decision": "ready_for_research_preprint_and_source_release",
+  "open_mathematical_blockers": [],
+  "open_build_blockers": [],
+  "passes": [
+    {
+      "path": "verification/review/math-main.json",
+      "sha256": "028d563db824e7e40eafdb1f251716c5e475c5002e3c20d08fdc4655224e6261",
+      "pass_id": "math-main",
+      "active_issue_count": 0,
+      "check_count": 16
+    },
+    {
+      "path": "verification/review/atomic-python.json",
+      "sha256": "25082735c049415eab16ec5016b51a2d0f973bb28c57590424533cd85490ae62",
+      "pass_id": "atomic-python",
+      "active_issue_count": 0,
+      "check_count": 5
+    },
+    {
+      "path": "verification/review/lean-static.json",
+      "sha256": "268eaf4769f9cf4e00a7d0edc5ac0eb17a2adfdc604376775176af47809d54f6",
+      "pass_id": "lean-static",
+      "active_issue_count": 0,
+      "check_count": 12
+    },
+    {
+      "path": "verification/review/release-tooling.json",
+      "sha256": "bb5c9abc217c1cbe474009cbe95258f74d4f6c90e18a3d3ed9cf56383430622f",
+      "pass_id": "release-tooling",
+      "active_issue_count": 0,
+      "check_count": 14
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "P001",
+      "kind": "citation",
+      "status": "corrected",
+      "location": "Half-line companion, finite splitting paragraph",
+      "finding": "Paper II anchor L2052-L2117 referred to unrelated Smith congruence material.",
+      "resolution": "Authenticated same exact commit and Git blob; changed to L2212-L2280 and attached to polynomial perturbation bound.",
+      "evidence": [
+        "verification/review/halfline-source-check.md",
+        "verification/current/manuscript-edits.patch"
+      ]
+    },
+    {
+      "id": "P002",
+      "kind": "attribution-and-distribution",
+      "status": "corrected",
+      "location": "PositiveCompanion/LICENSE and new public attribution",
+      "finding": "Handover README referred to a missing third-party license; source identity Lin was not the credited name in pinned metadata.",
+      "resolution": "Restored exact Tradacete license and required notices; new prose uses CoolRmal, preserving historical Lean source bytes.",
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md",
+        "docs/SOURCE_VERIFICATION.md",
+        "LICENSES/Apache-2.0-Tradacete.txt"
+      ]
+    },
+    {
+      "id": "P003",
+      "kind": "presentation-and-scope",
+      "status": "corrected",
+      "location": "Manuscript publication copies",
+      "finding": "Atomic proof lacked a standalone typeset companion; half-line author was empty; formal proof routes needed explicit separation.",
+      "resolution": "Prepared complete atomic paper, added author metadata, theorem map and dependency section; no mathematical claim strengthened.",
+      "evidence": [
+        "docs/PROVENANCE.md",
+        "docs/THEOREM_MAP.md",
+        "verification/current/manuscript-edits.patch"
+      ]
+    },
+    {
+      "id": "P004",
+      "kind": "layout",
+      "status": "corrected",
+      "location": "Atomic companion, field estimates and source appendix",
+      "finding": "First document build failed the overflow gate.",
+      "resolution": "Reflowed identical expressions and identifiers; all three final PDFs rebuilt and visually inspected.",
+      "evidence": [
+        "verification/current/pdf-build.json",
+        "verification/current/pdf-visual-review.json"
+      ]
+    },
+    {
+      "id": "F001",
+      "kind": "tooling",
+      "status": "corrected",
+      "location": ".github/workflows/verify.yml",
+      "finding": "Python runner requires a file output, not a directory; parent directory missing.",
+      "resolution": "Creates build and uses build/python-ci.json.",
+      "evidence": [
+        "verification/review/release-tooling.json"
+      ]
+    },
+    {
+      "id": "F002",
+      "kind": "tooling",
+      "status": "corrected",
+      "location": "scripts/check_release.py",
+      "finding": "Preservation count alone could accept duplicate paths and miss sources.",
+      "resolution": "Requires unique paths and exact equality to actual inventory; positive and negative fixtures exercised.",
+      "evidence": [
+        "verification/review/release-tooling.json"
+      ]
+    },
+    {
+      "id": "F003",
+      "kind": "tooling",
+      "status": "corrected",
+      "location": "scripts/replay_lean.py",
+      "finding": "LP required declaration set omitted the explicitly advertised half-line endpoints.",
+      "resolution": "Requires positive_simultaneous_lp and CommonLimits.operator_spec/agrees/restricts_real; complete saved audit accepted, interval-only transcript rejected.",
+      "evidence": [
+        "verification/current/lean-lp/required-declarations.json",
+        "verification/review/release-tooling.json"
+      ]
+    },
+    {
+      "id": "F004",
+      "kind": "metadata",
+      "status": "corrected",
+      "location": "CITATION.cff",
+      "finding": "preferred-citation.day is not allowed by CFF1.2.0 schema.",
+      "resolution": "Removed unsupported field; actual final file validated against complete official schema.",
+      "evidence": [
+        "verification/review/release-tooling.json"
+      ]
+    },
+    {
+      "id": "E001",
+      "kind": "environment",
+      "status": "resolved-by-clean-retry",
+      "location": "First atomic dependency preparation",
+      "finding": "Concurrent preparation held a Git index lock; first attempt stopped before local proof checking.",
+      "resolution": "Waited for preparation to complete and replayed in fresh output/log directories; all55 modules and63 axiom records passed.",
+      "evidence": [
+        "verification/current/lean-atomic-preparation-failed/status.json",
+        "verification/current/lean-atomic/status.json"
+      ]
+    },
+    {
+      "id": "F005",
+      "kind": "tooling",
+      "status": "corrected",
+      "location": "scripts/check_release.py live link check",
+      "finding": "The first assembled-package gate required its own linked output report to exist before writing it.",
+      "resolution": "Recognizes only the known generated output path as created by the current invocation; ordinary local links still require an existing contained target. Initial failed receipt preserved; final gate rerun before package creation.",
+      "evidence": [
+        "verification/current/package-check-initial-failed.json",
+        "verification/current/package-check.json"
+      ]
+    }
+  ],
+  "conditional_leaves": [
+    {
+      "origin": "math-main external interpolation leaf; atomic-python named input",
+      "status": "discharged",
+      "resolution": "Exact pinned interpolation statement and local right-inverse order-two adapter inspected; full signed construction replayed with its dependency checks.",
+      "evidence": [
+        "docs/SOURCE_VERIFICATION.md",
+        "lean-atomic/KomorebiOrderTwoInterpolation.lean",
+        "verification/current/lean-atomic/status.json"
+      ]
+    },
+    {
+      "origin": "math-main dense-power and null-sequence leaves",
+      "status": "discharged",
+      "resolution": "Inspected exact HypTargets and HasHypercyclicExponential definition, plus local realification and c0 import/use sites. Actual final real and complex c0 theorems replayed.",
+      "evidence": [
+        "docs/SOURCE_VERIFICATION.md",
+        "lean-atomic/KomorebiAtomicC0.lean",
+        "verification/current/lean-atomic/status.json"
+      ]
+    },
+    {
+      "origin": "math-main full atomic proof leaf",
+      "status": "discharged",
+      "resolution": "Separate full written recurrence review and bounded exact computation pass, with no internal defect found.",
+      "evidence": [
+        "verification/review/atomic-python.json"
+      ]
+    },
+    {
+      "origin": "math-main formal claim correspondence leaf",
+      "status": "discharged-for-listed-public-statements",
+      "resolution": "Both environments freshly replayed; theorem map states actual routes and topologies.",
+      "evidence": [
+        "docs/THEOREM_MAP.md",
+        "verification/current/lean-lp/status.json",
+        "verification/current/lean-atomic/status.json",
+        "verification/review/lean-static.json"
+      ]
+    },
+    {
+      "origin": "math-main attribution and source positioning leaf",
+      "status": "checked-with-source-access-limit-recorded",
+      "resolution": "Authenticated required primary source statements and corrected Paper II anchor. Tradacete PDF itself unavailable; exact primary Lean sources identify numbered results and positive theorem. No novelty/priority determination attempted.",
+      "evidence": [
+        "docs/SOURCE_VERIFICATION.md",
+        "verification/review/halfline-source-check.md"
+      ]
+    },
+    {
+      "origin": "release-tooling pending package-wide assembly",
+      "status": "completed-by-final-package-gate",
+      "resolution": "Final assembled package is checked by scripts/check_release.py immediately before ZIP creation. Collection correspondence additionally checks current input PDF hashes and output hash.",
+      "evidence": [
+        "verification/current/package-check.json"
+      ]
+    }
+  ],
+  "accepted_nonblocking_notes": [
+    {
+      "location": "KomorebiAtomicSignedCertificate.nextOut comment",
+      "note": "A historical comment names a generic constructor. Actual code uses signed constructor and dependency assertion checks it. Preserved source byte identity; documented in PROVENANCE.md."
+    },
+    {
+      "location": "Atomic replay log",
+      "note": "18 nonfatal deprecated-name, unused-argument and style warnings retained; no failed proof or additional axiom."
+    }
+  ],
+  "final_public_summary_crosscheck": {
+    "reviewer": "atomic_and_python, separate bounded final consistency pass",
+    "files": [
+      "README.md",
+      "RELEASE_STATUS.md",
+      "docs/FINAL_REVIEW.md",
+      "docs/SOURCE_VERIFICATION.md",
+      "docs/PROVENANCE.md"
+    ],
+    "result": "No concrete inaccurate public claim or missing mathematical qualification found. No rerun or code edit in this pass."
+  },
+  "post_tooling_review_integration": {
+    "changes": [
+      "Added optional bookmarked PDF collection and pinned document dependency.",
+      "CI now regenerates the collected PDF from rebuilt individual manuscripts.",
+      "Package gate verifies collection input/output hash correspondence."
+    ],
+    "verification": "Collector executed successfully; final25 pages match ordered source page text and3 bookmarks; package gate checks all required files and current receipts.",
+    "scope": "Integration changes do not alter Lean sources or the four finite mathematical execution inputs."
+  },
+  "remaining_publication_items": [
+    {
+      "item": "Choose a project-wide reuse license for original material if desired.",
+      "mathematical_blocker": false
+    },
+    {
+      "item": "Upload to the intended repository and obtain the first public CI run at that commit.",
+      "mathematical_blocker": false
+    }
+  ],
+  "limitations": [
+    "AI-assisted internal review, not external peer review.",
+    "No novelty, priority or journal acceptance determination.",
+    "Finite Python tests cover only their recorded domains.",
+    "Formal direct signed real/c0 construction is not asserted; actual formal routes are mapped.",
+    "GitHub Actions was reviewed but not executed on GitHub during preparation."
+  ]
+}

@@ -1,0 +1,10 @@
+note: Running TeX ...
+note: downloading xurl.sty
+warning: Komorebi_Invariant_Subspaces_Complete.tex:1245: Underfull \hbox (badness 1142) in paragraph at lines 1236--1245
+note: Rerunning TeX because "Komorebi_Invariant_Subspaces_Complete.aux" changed ...
+warning: Komorebi_Invariant_Subspaces_Complete.tex:1245: Underfull \hbox (badness 1142) in paragraph at lines 1236--1245
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `/workspace/scratch/c4a1e63eeab3/combined_release/build/pdf/Komorebi_Invariant_Subspaces_Complete.pdf` (201.919921875 KiB)
+note: Writing `/workspace/scratch/c4a1e63eeab3/combined_release/build/pdf/Komorebi_Invariant_Subspaces_Complete.log` (27.3271484375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)

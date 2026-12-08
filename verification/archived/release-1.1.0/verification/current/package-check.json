@@ -1,0 +1,92 @@
+{
+  "checked_at_utc": "2026-12-08T00:10:15.952830+00:00",
+  "status": "passed",
+  "scope": "Package inventory, live local links, and recorded source correspondence. No Lean compilation, mathematical rerun, or external website authentication.",
+  "checker_sha256": "dfbfef253f6c4bedd6a118c41b2098eb466cec801109dfdaca2dc4e759fa3023",
+  "checks": [
+    {
+      "name": "required_files",
+      "status": "passed",
+      "errors": [],
+      "count": 42
+    },
+    {
+      "name": "local_markdown_links",
+      "status": "passed",
+      "errors": [],
+      "links_checked": 110
+    },
+    {
+      "name": "manuscript_authorship",
+      "status": "passed",
+      "errors": [],
+      "author": "Komorebi P."
+    },
+    {
+      "name": "unified_manuscript_structure",
+      "status": "passed",
+      "errors": [],
+      "labels": 30,
+      "references": 52,
+      "bibliography_entries": 7
+    },
+    {
+      "name": "lean_inventory",
+      "status": "passed",
+      "errors": [],
+      "count": 126
+    },
+    {
+      "name": "recorded_lean_lp",
+      "status": "passed",
+      "errors": [],
+      "sources": 103,
+      "axiom_records": 157
+    },
+    {
+      "name": "recorded_lean_atomic",
+      "status": "passed",
+      "errors": [],
+      "sources": 55,
+      "axiom_records": 63
+    },
+    {
+      "name": "packaged_lean_source_preservation",
+      "status": "passed",
+      "errors": [],
+      "files": 126
+    },
+    {
+      "name": "recorded_finite_checks",
+      "status": "passed",
+      "errors": [],
+      "suites": 8,
+      "arithmetic_benchmarks": 8
+    },
+    {
+      "name": "recorded_pdf_builds",
+      "status": "passed",
+      "errors": [],
+      "manuscripts": 1
+    },
+    {
+      "name": "manuscript_assembly_correspondence",
+      "status": "passed",
+      "errors": [],
+      "source_manuscripts": 3,
+      "protected_blocks": 6
+    },
+    {
+      "name": "recorded_pdf_visual_review",
+      "status": "passed",
+      "errors": [],
+      "pages": 23
+    },
+    {
+      "name": "combined_review_correspondence",
+      "status": "passed",
+      "errors": [],
+      "reviews": 2
+    }
+  ]
+}

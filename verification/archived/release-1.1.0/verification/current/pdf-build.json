@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-08T00:01:54.830316+00:00",
+  "engine": "tectonic",
+  "status": "passed",
+  "files": [
+    {
+      "source": "manuscript/Komorebi_Invariant_Subspaces_Complete.tex",
+      "source_sha256": "bd38f0a5a08d3a2bc989465e00fd45cf2793388d83895fa2960d30c66456efa2",
+      "returncode": 0,
+      "layout_or_reference_warnings": [],
+      "status": "passed",
+      "pdf": "manuscript/Komorebi_Invariant_Subspaces_Complete.pdf",
+      "pdf_sha256": "83a99917ee49f59156f7824d849196919ae258db2924d1c7041fef3e31736705",
+      "pdf_size_bytes": 206766
+    }
+  ],
+  "scope": "Compilation and log checks; visual inspection is recorded separately."
+}

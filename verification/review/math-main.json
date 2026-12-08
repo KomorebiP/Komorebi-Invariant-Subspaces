@@ -1,0 +1,207 @@
+{
+  "pass_id": "math-main",
+  "issues": [],
+  "verdict": {
+    "main_interval_manuscript": "No confirmed mathematical defect found after reconstructing the full written proof from the source. The finite successor, endpoint norm control, schedule, common limit, weak-star preadjoint, and separation argument are internally consistent under their stated hypotheses.",
+    "half_line_companion": "No confirmed mathematical defect found after reconstructing the full 196-line companion proof, including its uniform finite separation and the L1 endpoint dual argument.",
+    "sequence_space_section": "The coordinate, telescoping-weight, realification, rescaling, and adjoint reductions check. The detailed atomic recurrence and the exact external interpolation/dense-power/null-sequence inputs remain separate obligations; this pass does not certify them by relying on the section summary.",
+    "release_section_6": "The added proof-dependency and verification section correctly separates full written proofs, finite computational checks, archived compilation evidence, and new release checks. Two local wording suggestions were sent to the coordinator; no mathematical change was requested.",
+    "qualification": "This is a manuscript correctness/adversarial review, not a fresh compilation of the complete Lean developments, a proof that a finite Python test covers the infinite construction, an external peer review, or a novelty determination."
+  },
+  "checks": [
+    {
+      "id": "math-main-C001",
+      "scope": "Protocol and exact source coverage",
+      "inputs": [
+        {
+          "path": "/workspace/scratch/c4a1e63eeab3/original/output/research/Komorebi_Positive_Simultaneous_Lp.tex",
+          "sha256": "f1e38cc1394888bc5ca2fba2b1ee92e5a41b25c2e58a08cf2ddfece3fb5364b2",
+          "coverage": "Full source, lines 1-891, with focused rereads of lines 180-711."
+        },
+        {
+          "path": "/workspace/scratch/c4a1e63eeab3/original/output/research/Komorebi_Lp_Invariant_Subspaces_Lean_Simultaneous.tex",
+          "sha256": "34faa77dcbd7d6b87a4ff24e0d70eb9a1e460e5a922cd215a9141bde9e639f77",
+          "coverage": "Full source, lines 1-196."
+        },
+        {
+          "path": "/workspace/scratch/c4a1e63eeab3/release/manuscript/Komorebi_Invariant_Subspaces.tex",
+          "sha256_at_supplemental_read": "f3c77fb26c9a157487b5fac035b75951a3810fe85c212ec797f18dff2faacaf2",
+          "coverage": "New Section 5 full-proof pointer, Section 6 and bibliography, lines 714-727 and 874-946; release manuscript-edits.patch read."
+        }
+      ],
+      "method": "Read the shared review protocol and the correctness/adversarial lane instructions under references/reviewers. Read raw sources using nl -ba and sed; reconstruct calculations rather than accepting handoff assertions or historical logs. Original main source required several overlapping chunks to avoid output truncation.",
+      "independence": "No prior findings or saved review conclusions were used. The coordinator later supplied reports of successful external-source retrieval; those reports are not treated as verification of the external theorem leaves in this pass.",
+      "result": "All sections of both assigned TeX manuscripts were covered. Targeted Lean source excerpts were consulted for context only; no Lean proof certificate is claimed here."
+    },
+    {
+      "id": "math-main-C002",
+      "scope": "Main manuscript, weighted endpoint norm, lines 182-213",
+      "method": "Derived the finite operator-norm formulas and interpolation inequality directly.",
+      "derivation": "For each row, |sum_j A_ij v_j|^p <= (sum_j |A_ij|)^(p-1) sum_j |A_ij||v_j|^p. Multiplying by w_i and summing gives R(A)^(p-1) C_w(A)||v||_(p,w)^p. At p=1 the weighted column sum is exact by a coordinate test; at infinity the row sum is exact by phases/signs. The maximum is submultiplicative. Embedding two blocks with weights w_i/2 leaves both endpoint norms unchanged, hence the maximum-block formula used later.",
+      "result": "Checked over both scalar fields, arbitrary strictly positive unequal weights, and both endpoints. No assumption of equal cell lengths is needed."
+    },
+    {
+      "id": "math-main-C003",
+      "scope": "Main manuscript, finite successor and polynomial splitting, lines 215-359",
+      "method": "Reconstructed the companion characteristic identity, the separator polynomial, perturbation order and coefficient bounds.",
+      "derivation": "The companion block has characteristic polynomial z^m - t z^(m-1) - eta^m t over F[t]. Thus B^m=Z(B^(m-1)+eta^m I), and commutation with Z plus Z^d=0 gives B^(md)=0. The finite inverse series gives h_eta(B)=Z. Since m>=d, h_eta(t)=0. The interlaced order makes all nonzero entries strictly lower triangular; adding kappa F makes the full first subdiagonal positive. Eta is fixed before kappa, so the large coefficients of h_eta create no uniform-continuity error. W_plus=S h_eta(S) and W_minus=S^2-W_plus lie in S^2 F[S], and their errors are at most (1+C||Y||)eta and (2C+1+C||Y||)eta. The old minimal polynomial is z^d, so reduced polynomial coefficients form a bounded linear map on the finite-dimensional old ideal. Both scalar fields admit one maximum coefficient bound. The final norm rescaling costs at most the pre-rescaling approximation error.",
+      "adversarial_cases": "d=1 and d=2 have a zero old order-two ideal; the polynomial representatives are zero and the splitting assertion is still valid. m=max(2,d) makes h_eta(t)=0 and gives minimum degree at least two even at d=1. No bound on the arbitrary auxiliary weights is required beyond strict positivity, because all constants are fixed after those weights.",
+      "result": "The claimed single real successor and uniform splitting over both fields follow from the written proof."
+    },
+    {
+      "id": "math-main-C004",
+      "scope": "Main manuscript, finite pairing margin, lines 361-377",
+      "method": "Reconstructed triangular reach and compactness, including the order-two restriction.",
+      "derivation": "If r is the first nonzero coordinate of v, then S^k v has first nonzero coordinate r+k and value v_r times the k first-subdiagonal entries. For k=2,...,d-prime-r these vectors are a triangular basis of the entire coordinate tail starting at r+2. Minus mass implies r<=d. The guard places every plus coordinate at index at least d+2, hence inside that tail. A polynomial action with no constant or linear term can therefore produce conjugate(g) on the plus copy and zero elsewhere. Its real bilinear pairing is the strictly positive weighted sum of |g_i|^2. After normalization, the maximum over the compact matrix unit ball is a positive continuous function of the admissible pair. The admissible set is compact and nonempty because all weights are positive, yielding one positive minimum; taking the smaller real/complex minimum is legitimate.",
+      "result": "The guard genuinely resolves the possible off-by-one failure for S^2 reach. The compactness step is used only at a fixed finite stage, never uniformly over all stages."
+    },
+    {
+      "id": "math-main-C005",
+      "scope": "Main manuscript, interval geometry and affine realization, lines 392-484",
+      "method": "Checked the geometry, null-set invariance, weighted norm estimate, projection identities, and refinement identity.",
+      "derivation": "After refinement the old halves retain total mass and every fresh cell is positive; the stage support and mesh formulas follow by induction. Contractive cell averaging converges in finite Lp by uniform continuity on a dense continuous class plus the vanishing omitted interval. The affine change of variables gives the stated weighted matrix norm integral. Composition is matrix multiplication on the stage support, and affine maps preserve null sets, so the action is well-defined on equivalence classes. Averaging commutes with the action. The identity matrix realizes the support projection, so the condition q(0)=0 is required and is consistently present when polynomial actions are transferred. Equal copies on corresponding halves use exactly the parent affine input points and vanish on the fresh interval.",
+      "result": "No mismatch between matrix coordinates and spatial ordering, and no unjustified approximation in L-infinity norm, was found."
+    },
+    {
+      "id": "math-main-C006",
+      "scope": "Main manuscript, tolerance schedule, common limits and weak-star continuity, lines 486-556",
+      "method": "Traced the order of every choice, recomputed tail and power bounds, and reconstructed the weighted preadjoint.",
+      "derivation": "At stage n, t_n, its coefficient bound L_n and reach margins through mu_n are already fixed before gamma_(n+1) and delta_(n+1). There is therefore no circular dependence. Geometric decay gives sum_(j>n) delta_j<=2 delta_(n+1), and sum_(j>=1)delta_j<=1/2. The affine actions converge in each endpoint and intermediate operator norm. The contraction polynomial telescoping bound is valid without commutativity of the two operators. Applying it to the nilpotence power gives ||T_p^(d_n)||<=2^(-(n+1)d_n), hence spectral radius zero. Convergence in Lp implies L1 convergence on the unit interval, giving agreement across all p including infinity and agreement under complexification. For the bilinear duality, A-dagger_(j,i)=(w_i/w_j) A_(i,j) is exactly the preadjoint matrix. Its L1 action has adjoint equal to the original Linfinity action. Equality of operator and adjoint norms transfers the summable stage differences to the preadjoints, whose limit is a preadjoint of T_infinity.",
+      "result": "Contraction, positivity, simultaneous compatibility, quasinilpotence, and weak-star continuity all follow from the stated estimates."
+    },
+    {
+      "id": "math-main-C007",
+      "scope": "Main manuscript, descendant selection and tree splitting, lines 558-667",
+      "method": "Recomputed weighted path averages and good-path mass, and checked the recursive block construction.",
+      "derivation": "The descendants of the stage-n support have weights 2^(-(N-n)) times their ancestor weights. Their average L1 errors equal the restricted stage-N error and are at most 1/64. Markov and the union bound give at least 3/4 good words. Their total weighted masses are at most 9/8, below the lemma cutoff 2. The required marked masses are at least (63/64)/2-1/8=47/128>1/4. The actions may be chosen independently on all good words; zero is allowed on the rest. Their weighted direct sum has real pairing at least (3/4)mu_n, safely weakened to mu_n/2. To implement the direct sum, group leaves by the appropriate terminal half at each recursive embedding; block errors combine by their maximum, not their sum over all words. The induction gives the advertised sum of gamma_j along the stage levels.",
+      "adversarial_cases": "N=n is valid: there is one empty word and no splitting error. Coordinates newly introduced after stage n are assigned zero in the target direct sum. The binary-word indexing may be read in reverse nesting order; the set of independent leaf prescriptions is unchanged, so no quantitative or existence claim depends on that convention.",
+      "result": "No loss exponential in the number of leaves occurs; the weighted averaging and maximum-block norm are the needed mechanisms."
+    },
+    {
+      "id": "math-main-C008",
+      "scope": "Main manuscript, final separation and both conjugate endpoints, lines 669-711 and 161-180",
+      "method": "Checked the scalar normalization, all three error terms, and the topology-specific separation step.",
+      "derivation": "The pair is normalized in L1 and n is fixed using both L1 approximation and M 2^(-n-3)<=1/8, where M=||f||p||g||q. This fixes mu_n before N increases. For j>n, gamma_j<=2^(-j-3)mu_n and sum_(j>n)2^(-j-3)=2^(-n-3). Thus the polynomial-limit and splitting errors together cost at most mu_n/8. The commutation and self-adjointness of P_N give the exact projection pairing identity. For finite p its remaining error is at most ||f-P_N f||p||g||q; for p=infinity it is at most ||f||infinity||g-P_N g||1. Both relevant quantities tend to zero, so the last error can be at most mu_n/8. The stated lower bound mu_n/2 leaves mu_n/4. Norm duality applies for all finite p, including p=1 with q=infinity; weak-star duality applies at p=infinity. Polynomial orbits are linear invariant subspaces, so the separation criterion gives the exact stated density notions.",
+      "result": "No illicit density of step functions in Linfinity norm, no dual-norm approximation at q=infinity, and no moving-margin limit were found."
+    },
+    {
+      "id": "math-main-C009",
+      "scope": "Main manuscript, sequence reductions, lines 713-868",
+      "method": "Checked the displayed coordinate maps, recurrence-weight identity, order-two interpolation adapter, realification, rescaling and adjoint argument; identified precise imported leaves.",
+      "derivation": "The embedding (y,0,y) becomes (y,0,0) in actual coordinates and preserves both displayed norms. For the supplied positive alpha_m<1, nu_(N,m)alpha_m=nu_(N,m)-nu_(N,m+1); the denominator 1-nu_(N,2N+1) is positive and the lambda weights sum to one. If the finite interpolation theorem has range S^(2h+1) and support away from range S^(h+1), taking h=d^2-1 and first lifting the last-slot target through S makes the stated adapter correct, and subsequent multiplication by S yields order two. Realification by alternating real and imaginary coordinates is onto, bounded in both directions with the stated conservative bound 2, and preserves c0. The real polynomial (I+c^(-1)T)^n equals J U^n J^(-1); quasinilpotence transfers by the power norm inequality. Positive nonzero rescaling leaves polynomial orbits unchanged. The bilinear adjoint identity gives weak-star transitivity on ell-infinity whenever the ell1 polynomial orbit property holds.",
+      "result": "These reductions are valid conditional on their exact finite interpolation and sequence-space existence inputs. The short sequence-space section alone is not treated as a full recurrence proof."
+    },
+    {
+      "id": "math-main-C010",
+      "scope": "Half-line manuscript, real finite blocks, lines 37-74",
+      "method": "Reconstructed coefficient cancellation, real companion blocks, cyclicity and the seam relation.",
+      "derivation": "Multiplication by (1-(a_k/m)z^k)^m cancels the current kth coefficient and leaves all smaller degrees unchanged. Its roots have modulus <=tau and pair under conjugation. The 2x2 block has characteristic factor (lambda-ax)^2+b^2x^2, so after cancellation the full characteristic polynomial over R[x]/(x^d) is lambda^D. Cayley-Hamilton and substitution x=t prove Y^D=0. The interior diagonal, lower shift and disjoint upper-pair shift have total endpoint matrix norm at most tau||t||_*+tau+tau||t^2||_*<=3tau. The vectors X^iY^j[e]_0 form a block-triangular basis with leading slot tau^j t^i e. On this basis the seam R closes each i-chain into the next j-chain, yielding one cyclic chain and S^d=epsilon Y, S^(dD)=0. Choosing epsilon after the finite basis is fixed controls its norm in all p through the common star norm.",
+      "adversarial_cases": "d=1 and d=2 need no nontrivial coefficient cancellation for the old order-two ideal; padding by zero multipliers provides D>=2d+1. The arbitrary large dimension introduced by small tau does not alter the shift-norm bounds.",
+      "result": "The signed successor is a single real cyclic nilpotent satisfying the uniform endpoint bounds."
+    },
+    {
+      "id": "math-main-C011",
+      "scope": "Half-line manuscript, finite separation and splitting, lines 76-100",
+      "method": "Reconstructed the uniform coordinate estimates, threshold convolution lemma and the numerical splitting budget.",
+      "derivation": "With B=d^2 and N=dD, the first-slot projection annihilates ran S^B and the last slot lies in ker S^B=ran S^(N-B). Column l1 bounds for the cyclic basis and the inverse infinity norm give coefficient upper bound M=8C for all p and both fields. Endpoint masses yield max_(i<B)|a_i| and max_(j<B)|b_j| at least r0=1/(4BC). As thresholds r_(h+1)=r_h^2/(4NM) decrease, the two first indices can strictly decrease at most 2B-2 times; one of the first 2B-1 transitions fixes both. At their sum k the leading convolution term is at least r_h^2, and all others total at most NM r_(h+1)=r_h^2/4. Since N>=2B+d, the power N-1-k is at least d+1>=2. It is already norm at most one, and a phase/sign yields the claimed common positive margin. For splitting, coefficient bounds are uniform because each entry of an l-p contraction has modulus at most one. Y^2-Z^2 costs at most 9tau; writing SY-XZ=S(Y-Z)+(S-X)Z costs at most 4tau. The two polynomial terms cost 15Ltau in total. Dividing by 1+16Ltau is contractive and gives error at most 31Ltau/(1+16Ltau)<=32Ltau.",
+      "result": "The uniform-in-p and uniform-in-field assertions are supported by explicit finite constants; the displayed 9+4 and 32 constants check."
+    },
+    {
+      "id": "math-main-C012",
+      "scope": "Half-line manuscript, common tower and limit, lines 102-126",
+      "method": "Checked common choice order, normalized-coordinate embedding, block repetition and compatibility on intersections.",
+      "derivation": "The stage data and common coefficient/margin bounds precede the choice of tau_(n+1); tau_1<=1/4 ensures the finite construction also meets tau<=1/3. Repetition of A in all slots preserves its norm and intertwines the inclusion 2^(-1/p)([b]_-+[b]_+). The step supports expand since D>=3 while the mesh halves; their union is dense in finite Lp. Repeated matrix actions agree on nested stages, so they extend by continuity and preserve products. The summable tail bound and nilpotence power yield quasinilpotence. Cell-value actions are independent of p, and convergence in measure gives unique limits on common step inputs; applying the common averaging P_n to a function in two spaces extends agreement to their intersection. Complex actions restrict to real actions.",
+      "result": "The simultaneous assertion is established on the common half-line model; the individual unit-interval transfers are correctly kept separate."
+    },
+    {
+      "id": "math-main-C013",
+      "scope": "Half-line manuscript, dual endpoint separation, lines 128-172 and alternative primal reweighting lines 178-180",
+      "method": "Recomputed the four good-path probabilities, the convexity estimate and final polynomial-limit error.",
+      "derivation": "The first two moment bounds cost at most 1/8 each. Conditioning the primal approximation on the minus terminal choice gives error moment <=2/64^p and failure probability at threshold 1/4 at most 2/16^p<=1/8. Finite p forces either q>1 or q=infinity, so c_q=2^(-q)-1+q/2 is strictly positive whenever used. For finite q, F_q(z)=|z|^q-1-q(z-1) is nonnegative and at least c_q on z<=1/2; its expectation is at most q eta. Conditioning on plus doubles the failure bound to <=1/8. At q=infinity, |z|<=1 and the expectation of 1-z gives the stated 4eta bound. At least half the paths therefore satisfy finite separation. U/V scaling makes the expected operators exact endpoint block diagonals, and tree errors add by level. The coefficient budget for z^2p is at most 2L, so the evaluation error is at most 4L tau_(m+1)<=gamma_(m+1). For j>n, gamma_j<=2^(-j-2)mu_n, whose sum is 2^(-n-2)mu_n<=mu_n/8 for n>=1, stronger than the displayed final slack. Only the input requires approximation in Lp. The alternative primal reweighting inequality gives eta>=m(u/p-t/2)>=mt/4; eta=t/64 yields bad mass <=1/16 before conditioning.",
+      "result": "The written dual calculation includes p=1 without any approximation of the functional in dual norm and establishes the claimed separation."
+    },
+    {
+      "id": "math-main-C014",
+      "scope": "Half-line manuscript, transfer and endpoint scope, lines 174-195",
+      "method": "Checked the change-of-variables and nonseparable-space obstruction; treated named Lean declarations and historical checks as reportable proof obligations rather than executed checks.",
+      "derivation": "For t=s/(1+s), dt=(1+s)^(-2)ds, so U_p f(s)=(1+s)^(-2/p)f(t) preserves the pth norm integral. Its inverse is obtained with s=t/(1-t), giving an onto real/complex isometry. It depends on p, so the manuscript correctly claims compatibility only on the half-line. On a nonseparable normed space, the closed span of the countably many iterates of a nonzero vector is nonzero, separable and invariant, hence proper; this does not conflict with weak-star density claims in the main manuscript.",
+      "result": "The individual interval/Hilbert reductions and norm-topology endpoint limitation are consistent. Formal theorem and toolchain statements need the separate formal verification lane."
+    },
+    {
+      "id": "math-main-C015",
+      "scope": "Independent finite arithmetic corroboration of the main successor, not an infinite proof",
+      "method": "Ran an inline SymPy exact-rational calculation; no test files or manuscript files were created or changed.",
+      "inputs": "d=1,2,3; m=max(2,d); t_(i,j)=(i+j+1)/100 for 0<=j<i<d and zero otherwise, using zero-based indices; eta=1/7; kappa=1/1000. Constructed B and Z in the interlaced ordering, U=diag(t,0,B), and S=U+kappa F. For each leading index r<d, used v_r=1, v_j=(-1)^j/(j+1) for j>r, and zero earlier coordinates.",
+      "actual_results": [
+        {
+          "d": 1,
+          "successor_dimension": 4,
+          "companion_identity": true,
+          "nilpotency": true,
+          "polynomial_recovery": true,
+          "order_two_triangular_pivots": true
+        },
+        {
+          "d": 2,
+          "successor_dimension": 7,
+          "companion_identity": true,
+          "nilpotency": true,
+          "polynomial_recovery": true,
+          "order_two_triangular_pivots": true
+        },
+        {
+          "d": 3,
+          "successor_dimension": 13,
+          "companion_identity": true,
+          "nilpotency": true,
+          "polynomial_recovery": true,
+          "order_two_triangular_pivots": true
+        }
+      ],
+      "additional_exact_arithmetic": {
+        "marked_mass_lower_bound": "47/128",
+        "good_word_fraction": "3/4",
+        "final_main_pairing_margin_factor": "1/4"
+      },
+      "limitation": "A first, broader optional script included d=4 and full complex symbolic rank computations. It produced no completed output before being manually interrupted with exit code 130; no results from that attempt are counted. The replacement checked exact triangular pivots for d<=3 and completed successfully in under one second. These finite checks corroborate the derivations and do not establish arbitrary dimensions."
+    },
+    {
+      "id": "math-main-C016",
+      "scope": "Release additions and review boundary",
+      "inputs": "/workspace/scratch/c4a1e63eeab3/release/verification/current/manuscript-edits.patch and release main Section 6",
+      "method": "Read the exact diff and the added source text. Read the atomic supplement introduction and finite-input paragraphs only to verify the source-attribution distinction, not to audit its full recurrence.",
+      "result": "The new pointer makes clear that the sequence-space section is a summary and refers to the full companion. Section 6 distinguishes the signed written recurrence from the formal realification/c0 imports, and separates finite computational evidence from infinite-dimensional proofs. Sent two wording suggestions to the coordinator: capitalize the sentence beginning at then-line 757, and make explicit that the signed finite successor is from the companion work while the interpolation theorem is from the pinned upstream development. The original half-line author field was empty; the coordinator was notified and reported correcting it to Komorebi P. No mathematical defect was inferred from these presentation points.",
+      "limitation": "The final release may change after this source snapshot. The final coordinator should compare the concluding source hashes and confirm these local editorial suggestions. This pass did not independently execute the release Python companion or compile either entire Lean environment."
+    }
+  ],
+  "residual_obligations": [
+    {
+      "kind": "external-source",
+      "location": "Original main manuscript lines 744-758; release main lines 747-761; atomic companion order-two interpolation paragraph",
+      "quote": "Lin's interpolation theorem \\cite{lin} approximates this lifted\nfunction by polynomial actions with zero constant term.",
+      "required_check": "At pinned commit 370686330be62860af62527c9f4aa1683fb56afe, inspect the exact exists_interpolation statement and hypotheses in TransitiveOperators/SeqSpace/Interpolation.lean. Verify the range exponent 2h+1, avoidance of ran S^(h+1), nilpotent/cyclic hypotheses, compact support and Lipschitz conclusions, and the ability to prescribe both sup and Lipschitz residuals. With h=d^2-1 the manuscript right-inverse adapter requires no further exponent change.",
+      "status_in_this_pass": "Conditional. The coordinator reported obtaining the exact source; this reviewer did not fetch or inspect that exact external theorem body."
+    },
+    {
+      "kind": "external-source",
+      "location": "Original main manuscript lines 788-819; release main lines 791-822",
+      "quote": "Lin constructs a complex operator \\(U\\) with spectrum \\(\\{1\\}\\)\nsuch that \\(\\{U^n z:n\\ge0\\}\\) is dense for every nonzero input",
+      "required_check": "At the pinned upstream commit, verify the exact dense-power theorem on every claimed finite complex ell-p space and complex c0, not merely dense polynomial orbits. The realification proof specifically uses a power-dense U with spectrum {1}; a complex polynomial-transitivity theorem alone would not establish the same real result. Separately verify the complex c0 quasinilpotent polynomial-transitivity import and its norm topology.",
+      "status_in_this_pass": "Conditional external leaf; the realification and norm transfer after that leaf have been reconstructed."
+    },
+    {
+      "kind": "companion-proof-and-formal-verification",
+      "location": "Original main manuscript lines 713-786 and Table 1; release main Section 6",
+      "quote": "The existence statements\nin the table have formal proofs in Lean.",
+      "required_check": "Audit the full atomic recurrence companion, including uniform field bounds, target scheduling, cutoff acceptance after one input rescaling, operator extension from stages, and the order of the group and stage limits. Match each claimed space/field/topology to an unconditional Lean declaration and inspect its transitive axioms; distinguish archived compilation from current successful compilation.",
+      "status_in_this_pass": "This pass checked the main summary reductions only. It did not read the whole atomic recurrence, replay the full Lean dependencies, or treat historical logs as proof."
+    },
+    {
+      "kind": "attribution-and-positioning",
+      "location": "Original main lines 66-79, 100-102, 246 and bibliography; original half-line lines 35, 100, 124, 126 and 193",
+      "required_check": "Check the exact primary sources for Anthropic Theorem 1.1; Tradacete Lemma 2.1, Proposition 2.2 and the positive L2 existence statement; the linked earlier Komorebi splitting and summable-movement passages; and the optional Badea Sections 8-9 / Nayak Corollary 5.6 attribution claims. The finite, norm, tail and pairing calculations in the two reviewed manuscripts were reconstructed without using those attributions as proof.",
+      "status_in_this_pass": "No source claim is declared false. Attribution/novelty questions remain with the coordinator external-source pass."
+    }
+  ],
+  "write_scope": "Only this assigned pass file was written. No original manuscript, formal proof, release artifact, dependency or installation was changed by this reviewer."
+}

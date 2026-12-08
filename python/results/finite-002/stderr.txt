@@ -1,0 +1,13 @@
+test_checks_are_not_python_assert_statements (test_exact.ExactArithmeticTests.test_checks_are_not_python_assert_statements) ... ok
+test_exact_radicals_and_certified_enclosures (test_exact.ExactArithmeticTests.test_exact_radicals_and_certified_enclosures) ... ok
+test_known_inverse_requires_pivot_swap (test_exact.ExactArithmeticTests.test_known_inverse_requires_pivot_swap) ... ok
+test_noncommuting_multiplication (test_exact.ExactArithmeticTests.test_noncommuting_multiplication) ... ok
+test_power_and_polynomial_hand_case (test_exact.ExactArithmeticTests.test_power_and_polynomial_hand_case) ... ok
+test_singular_inverse_and_exact_rank (test_exact.ExactArithmeticTests.test_singular_inverse_and_exact_rank) ... ok
+test_truncated_cancellation (test_exact.ExactArithmeticTests.test_truncated_cancellation) ... ok
+test_weighted_endpoint_orientation (test_exact.ExactArithmeticTests.test_weighted_endpoint_orientation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

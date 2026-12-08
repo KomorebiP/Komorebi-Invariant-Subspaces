@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "claim_id": "KOMOREBI_FINITE_COMPANION_V1",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "python/verify.py",
+    "--unit-tests",
+    "--output",
+    "python/results/finite-002/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "The eight named finite suites satisfy their exact endpoint, signed grid, positive companion, chart, weight, reading, perturbation, and obstruction identities on the explicitly enumerated inputs.",
+    "coefficient_domain": "Exact rational matrices and vectors; exact square-root sums with certified rational enclosures for p=1 weights.",
+    "conventions": "Matrices act on column vectors. Slot ordering and actual coordinate ordering are explicitly distinguished. Powers have exponent zero equal to identity.",
+    "inputs": [
+      "81 two-by-two matrices over {-1,0,1}, 3 positive rational weights, 25 vectors",
+      "Signed grids at d=1,2,3,4, tau=1/3, including exact real conjugate-pair blocks",
+      "Three ordinary-coordinate charts with old dimension 2 and middle dimensions 1,3,7",
+      "Rational weight groups N=0..64; p=1 radical weight groups N=0..16",
+      "Finite binary reading trees of depths 1..6 with 5 deterministic leaf patterns",
+      "Three contraction pairs, powers 0..12 and polynomial degrees 0..8",
+      "One 2x2 cone example, one d=3 three-copy example, and 41 tail-mass stages",
+      "Positive companions at d=1,2,3, m=max(2,d), nonuniform weights, guard ordering and exact rational eta and kappa; independent endpoint examples at d=3"
+    ],
+    "bounds": {
+      "integer_exponents": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "signed_old_dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "largest_signed_dimension": 80,
+      "random_cases": 0,
+      "positive_old_dimensions": [
+        1,
+        2,
+        3
+      ],
+      "largest_positive_dimension": 13
+    },
+    "non_claims": [
+      "No infinite-dimensional existence or cyclicity theorem is computationally proved.",
+      "No universal coverage of p, dimension, scalar field, or arbitrary positive tolerance is claimed.",
+      "No interpolation theorem or Lean proof is verified by this companion.",
+      "The obstruction examples do not refute the weighted recurrence or assert actual cancellation for every polynomial."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-07T23:01:02.777773+00:00",
+    "runtime_seconds": 3.874795,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 240.0,
+    "max_output_bytes": 1048576,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 210,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "python/exact.py",
+    "python/checks.py",
+    "python/test_exact.py",
+    "python/verify.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "python/exact.py",
+      "sha256": "13cad1959d4f73dfc7593bddcd51f8dceefd811288f55eb0a25143c972d64e61",
+      "sha256_after": "13cad1959d4f73dfc7593bddcd51f8dceefd811288f55eb0a25143c972d64e61"
+    },
+    {
+      "path": "python/checks.py",
+      "sha256": "1c76a63e04e8113d4926dc2061f396084c73711413584b8b1cbf7d7a4b332298",
+      "sha256_after": "1c76a63e04e8113d4926dc2061f396084c73711413584b8b1cbf7d7a4b332298"
+    },
+    {
+      "path": "python/test_exact.py",
+      "sha256": "5236f7b72aa03e5e54df5f36dcdd4263ecd5b05760d29b6688bb1596eef11010",
+      "sha256_after": "5236f7b72aa03e5e54df5f36dcdd4263ecd5b05760d29b6688bb1596eef11010"
+    },
+    {
+      "path": "python/verify.py",
+      "sha256": "17152c2c00b50cd5484b602718f3381aef586eacbad097806e7cbbe7980822ef",
+      "sha256_after": "17152c2c00b50cd5484b602718f3381aef586eacbad097806e7cbbe7980822ef"
+    }
+  ],
+  "output_directory": "python/results/finite-002",
+  "declared_results": [
+    "python/results/finite-002/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "python/results/finite-002/stdout.txt",
+      "sha256": "97dd3d4921e65a433b4e77b8e4f54f0bed3a863428aac164e30075f795ef9227",
+      "kind": "log"
+    },
+    {
+      "path": "python/results/finite-002/stderr.txt",
+      "sha256": "9133266a0223f333de0e31fb61d9103afe39ccbdc9ad50407033a687adbd9e02",
+      "kind": "log"
+    },
+    {
+      "path": "python/results/finite-002/results.json",
+      "sha256": "53c703ac9aa159f194641ba49929dc9fea940879607293d6ac681f176ad63e08",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}
