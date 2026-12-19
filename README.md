@@ -16,6 +16,12 @@ performed. The [final proofreading report](docs/FINAL_REVIEW.md) distinguishes
 the combined manuscript review from the earlier mathematical and execution
 reviews, whose evidence remains included.
 
+## Follow-up paper
+
+[**Positive operators and cyclicity on fully symmetric spaces**](fully-symmetric/Positive-symmetric-verified.pdf) · December 19, 2026
+
+We extend the positive interval construction to fully symmetric spaces, characterize norm density of orbit tails and study integral rank-one perturbations. The expanded paper includes eight figures and nine worked examples. Its [proof guide and Lean package](fully-symmetric/README.md) accompany the paper. The original [v1.1.1 release](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/releases/tag/v1.1.1) remains available.
+
 ## Reading guide
 
 | Sections | Contents |
