@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-08T00:35:58.108623+00:00",
+  "checked_at_utc": "2026-12-19T23:12:42.195026+00:00",
   "status": "passed",
   "scope": "Package inventory, live local links, and recorded source correspondence. No Lean compilation, mathematical rerun, or external website authentication.",
   "checker_sha256": "9b72ec6d0eb3580b63647eca6425586ebf00d6e5e17096dffcd0d3b82f098f7e",
@@ -14,7 +14,7 @@
       "name": "local_markdown_links",
       "status": "passed",
       "errors": [],
-      "links_checked": 97
+      "links_checked": 114
     },
     {
       "name": "manuscript_authorship",
