@@ -52,5 +52,5 @@ The checks concern the formal statements and proofs. The source guide explains e
 
 | File | SHA-256 |
 | --- | --- |
-| PDF | `10429450e563920ed5b648811e03026da0d4fdaecad257c2e7403d21ed8e0f27` |
-| ZIP | `aeee4a8ce9a1452628e092ef67dc27b6941a824f72b10de33aab254569d44148` |
+| PDF | `8930ab9b6c785795ea72f4cb745e27e8150be04e5f1776390a8c592864561cf2` |
+| ZIP | `06ede2a553a64c8d0420d497c3c9439697857d38af843f8111ead7bba3e93ba2` |

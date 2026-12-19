@@ -71,33 +71,33 @@ We show that one positive quasinilpotent contraction and its integral transpose 
 \maketitle
 
 \section{Introduction}
-Tradacete \cite[Theorem 1.1]{Trad} constructed a positive quasinilpotent contraction on $L^2[0,1]$ whose only closed invariant subspaces are trivial. His positive companion construction develops the polynomial method of \cite{Claude}. In \cite[Sections 2--4]{K} we used weighted column sums and row sums to obtain a single positive example on the entire Lebesgue scale. Here we show that the same construction works on a wider class and identify the precise condition for norm density.
+Tradacete \cite[Theorem 1.1]{Trad} constructed a positive quasinilpotent contraction on $L^2[0,1]$ whose only closed invariant subspaces are trivial. His positive companion construction develops the polynomial method of \cite{Claude}. In \cite[Sections 2--4]{K}, we used weighted column sums and row sums to obtain a single positive example on the entire Lebesgue scale. Here we show that the same construction works on a wider class and identify the precise condition for norm density.
 
 An earlier anonymous manuscript \cite{UT} gives a simultaneous theorem for complex fully symmetric spaces, with regular norm estimates and dense tails. We use its rearrangement test in Section~2. A regular norm bound alone does not imply positivity. Here the separating polynomials come from a single positive operator over both fields. We also give a norm criterion for exact interpolation spaces and study rank-one perturbations in every integral direction.
 
 All functions are on $(0,1)$ with Lebesgue measure and scalars in $\F=\R$ or $\C$. We use $\p f g=\int_0^1 fg$, also over $\C$. Write $h^*$ for the decreasing rearrangement of $|h|$ and $H_h(t)=\int_0^t h^*(s)\,ds$. A Banach function space $\Lip\hookrightarrow X\hookrightarrow L^1$ is fully symmetric if $H_h\le H_f$ and $f\in X$ imply $h\in X$ and $\N h_X\le\N f_X$. The associate space $X'$ consists of the functions $g$ for which $\N g_{X'}=\sup_{\N f_X\le1}\int |fg|$ is finite. The norm is order continuous if $0\le f_n\downarrow0$ a.e.\ in $X$ implies $\N{f_n}_X\to0$.
 
 \begin{theorem}\label{thm:main}
-Let $T$ be the positive interval operator constructed in \cite[Sections 2--4]{K}. There is a positive integral transpose $S$ on $L^1$. Both operators act as quasinilpotent contractions on every fully symmetric $X$, continuously for $\sigma(X,X')$. For $A\in\{T,S\}$, $0\ne f\in X$ and $m\ge0$,
+Let $T$ be the positive interval operator constructed in \cite[Sections 2--4]{K}. There is a positive integral transpose $S$ on $L^1$. Both operators act as quasinilpotent contractions on every fully symmetric $X$, continuously for $\sigma(X,X')$. For $A\in\{T,S\}$, $0\ne f\in X$, and $m\ge0$,
 \begin{equation}\label{eq:tails}
  \overline{\spn\{A^k f:k\ge m\}}^{\,\sigma(X,X')}=X.
 \end{equation}
-For either operator the following are equivalent.
+For either operator, the following are equivalent.
 \begin{enumerate}
 \item[(i)] The norm of $X$ is order continuous.
-\item[(ii)] For every $f\ne0$ and $m\ge0$ the span in \eqref{eq:tails} is norm dense.
+\item[(ii)] For every $f\ne0$ and $m\ge0$, the span in \eqref{eq:tails} is norm dense.
 \item[(iii)] The only norm-closed invariant subspaces are $\{0\}$ and $X$.
 \end{enumerate}
 \end{theorem}
 
-The transpose identity means $\p{Tf}g=\p f{Sg}$ whenever $f\in X$, $g\in X'$. In particular the topology at $\Lip$ is weak-star for its $L^1$ predual. 
+The transpose identity means $\p{Tf}g=\p f{Sg}$ whenever $f\in X$, $g\in X'$. In particular, the topology at $\Lip$ is weak-star for its $L^1$ predual. 
 
 \worked{tail}{Approximating a target after five iterates}
-Take $A=T$, $D=(0,1/2)$ and $E=(1/2,1)$. Start with $f=\one_D$ and aim to approximate $h=\one_E$. We discard $f,Af,\ldots,A^4f$. The vectors still available to us are finite sums
+Take $A=T$, $D=(0,1/2)$, and $E=(1/2,1)$. Start with $f=\one_D$ and aim to approximate $h=\one_E$. We discard $f,Af,\ldots,A^4f$. The vectors still available to us are finite sums
 \[
  v=c_5A^5f+c_6A^6f+\cdots+c_nA^nf.
 \]
-In $L^2$, for every $\eta>0$ we can choose the coefficients so that $\N{v-h}_2<\eta$. In $\Lip$, take the two tests $\one_D,\one_E\in L^1$. Equation~\eqref{eq:tails} lets us choose a single $v$ satisfying
+In $L^2$, for every $\eta>0$, we can choose the coefficients so that $\N{v-h}_2<\eta$. In $\Lip$, take the two tests $\one_D,\one_E\in L^1$. Equation~\eqref{eq:tails} lets us choose a single $v$ satisfying
 \[
  \left|\int_D v\right|<\eta,\qquad
  \left|\int_E v-\tfrac12\right|<\eta.
@@ -105,7 +105,7 @@ In $L^2$, for every $\eta>0$ we can choose the coefficients so that $\N{v-h}_2<\
 We can impose any finite list of integral tests at once. The choice of $v$ can depend on the list. The individual iterates tend to zero in norm by quasinilpotence, so the freedom to combine them is essential.
 
 \stephead{Shrinking intervals}
-Consider $h_j=\one_{(0,2^{-j})}$ for $j\ge0$. Direct integration gives $\N{h_j}_p=2^{-j/p}$ for $1\le p<\infty$, whereas $\N{h_j}_\infty=1$. For example, at $j=4$ the three values in Figure~\ref{fig:shrink} are $1/16$, $1/4$ and $1$. Yet $\int h_jg\to0$ for every $g\in L^1$, by absolute continuity of the integral.
+Consider $h_j=\one_{(0,2^{-j})}$ for $j\ge0$. Direct integration gives $\N{h_j}_p=2^{-j/p}$ for $1\le p<\infty$, whereas $\N{h_j}_\infty=1$. For example, at $j=4$, the three values in Figure~\ref{fig:shrink} are $1/16$, $1/4$, and $1$. Yet $\int h_jg\to0$ for every $g\in L^1$, by absolute continuity of the integral.
 
 \begin{figure}[!htb]
 \centering
@@ -143,7 +143,7 @@ Consider $h_j=\one_{(0,2^{-j})}$ for $j\ge0$. Direct integration gives $\N{h_j}_
 \label{fig:shrink}
 \end{figure}
 
-For finite $p$, dominated convergence applied to $|f_j|^p\le |f_1|^p$ gives order continuity whenever $0\le f_j\downarrow0$. In $\Lip$ no countable orbit can have norm-dense span. Its closed span is separable, whereas any two distinct indicators $\one_{(0,t)}$ have distance one in the supremum norm.
+For finite $p$, dominated convergence applied to $|f_j|^p\le |f_1|^p$ gives order continuity whenever $0\le f_j\downarrow0$. In $\Lip$, no countable orbit can have norm-dense span. Its closed span is separable, whereas any two distinct indicators $\one_{(0,t)}$ have distance one in the supremum norm.
 
 \stephead{How we prove density}
 If a tail fails to be dense in the integral duality, some nonzero $g\in X'$ annihilates all its terms. We therefore look for just one linear combination with nonzero pairing, however late the tail begins. Section~2 controls the cost of approximation, and Section~3 constructs the combination.
@@ -154,11 +154,11 @@ Let $\E$ consist of operators on $L^1$ with bounded restriction to $\Lip$, with 
  J(f,g)=\int_0^1 f^*(t)g^*(t)\,dt\qquad(f,g\in L^1).
 \]
 \begin{lemma}\label{lem:estimate}
-For $B\in\E$ one has $H_{Bf}\le\N B_\E H_f$. Moreover
+For $B\in\E$, one has $H_{Bf}\le\N B_\E H_f$. Moreover,
 \begin{equation}\label{eq:sharp}
  \sup_{\N B_\E\le1}\int |(Bf)g|=J(f,g).
 \end{equation}
-Finite-rank maps into $\Lip$ suffice for the supremum. For $f\in X$ and $g\in X'$ the right side is at most $\N f_X\N g_{X'}$.
+Finite-rank maps into $\Lip$ suffice for the supremum. For $f\in X$ and $g\in X'$, the right side is at most $\N f_X\N g_{X'}$.
 \end{lemma}
 \begin{proof}
 Selecting a top level set and splitting a tie if necessary gives
@@ -166,13 +166,13 @@ Selecting a top level set and splitting a tie if necessary gives
  H_f(t)=\sup_{|D|=t}\int_D |f|
  =\inf_{f=u+v}(\N u_1+t\N v_\infty).
 \]
-For the second identity at $0<t<1$, truncate at height $f^*(t)$, taking the excess as $u$. At $t=0$ use bounded truncations, and at $t=1$ take $u=f$. Applying $B$ to a decomposition proves the first assertion. Integrating over the level sets of $|g|$ gives
+For the second identity at $0<t<1$, truncate at height $f^*(t)$, taking the excess as $u$. At $t=0$, use bounded truncations, and at $t=1$, take $u=f$. Applying $B$ to a decomposition proves the first assertion. Integrating over the level sets of $|g|$ gives
 \[
  \int|(Bf)g|\le\N B_\E\int_0^\infty H_f(|\{|g|>s\}|)\,ds=\N B_\E J(f,g).
 \]
 Thus $J(h,g)\le J(f,g)$ if $H_h\le H_f$, and likewise in the second variable.
 
-For the reverse inequality put $D_i=\{|g|>i\delta\}$, $t_i=|D_i|$ for $0\le i\le n$, and $D_{n+1}=\varnothing$, $t_{n+1}=0$. Let $w_t$ select the largest $t$ units of $|f|$, taking a constant fraction of any tie at $f^*(t)$, with $w_0=0$ and $w_1=1$. Thus $w_t$ increases with $t$, $\int w_t=t$ and $\int w_t|f|=H_f(t)$. Figure~\ref{fig:tie} compares this selection with truncation.
+For the reverse inequality, put $D_i=\{|g|>i\delta\}$, $t_i=|D_i|$ for $0\le i\le n$, and $D_{n+1}=\varnothing$, $t_{n+1}=0$. Let $w_t$ select the largest $t$ units of $|f|$, taking a constant fraction of any tie at $f^*(t)$, with $w_0=0$ and $w_1=1$. Thus $w_t$ increases with $t$, $\int w_t=t$, and $\int w_t|f|=H_f(t)$. Figure~\ref{fig:tie} compares this selection with truncation.
 
 % The first example is exact. We take f=f* on (0,1).
 \begin{figure}[!htb]
@@ -219,16 +219,16 @@ Choose $|\theta|=1$ with $\theta f=|f|$. Put
 \[
  Bh=\sum_{i=0}^n\frac{\one_{D_i\setminus D_{i+1}}}{t_i-t_{i+1}}\int(w_{t_i}-w_{t_{i+1}})\theta h,
 \]
-omitting zero denominators. The weights telescope, so $B$ contracts both endpoints and $\int_{D_i}|Bf|=H_f(t_i)$. For $0<s<n\delta$ this gives $\int_{\{|g|>s\}}|Bf|\ge H_f(|\{|g|>s+\delta\}|)$. Integrate in $s$, then let $n\delta\to\infty$ and $\delta\downarrow0$. Each such $B$ contracts $X$ by the first assertion, giving the last estimate. In fact $\N g_{X'}=\sup_{\N f_X\le1}J(f,g)$, by this bound and $\int|fg|\le J(f,g)$. Monotonicity of $J$ therefore gives full symmetry of $X'$.
+omitting zero denominators. The weights telescope, so $B$ contracts both endpoints, and $\int_{D_i}|Bf|=H_f(t_i)$. For $0<s<n\delta$, this gives $\int_{\{|g|>s\}}|Bf|\ge H_f(|\{|g|>s+\delta\}|)$. Integrate in $s$, then let $n\delta\to\infty$ and $\delta\downarrow0$. Each such $B$ contracts $X$ by the first assertion, giving the last estimate. In fact, $\N g_{X'}=\sup_{\N f_X\le1}J(f,g)$ by this bound and $\int|fg|\le J(f,g)$. Monotonicity of $J$ therefore gives full symmetry of $X'$.
 \end{proof}
 
 \worked{grid}{A map attaining the supremum}
-Keep the step function in Figure~\ref{fig:tie}, with successive values $3,2,2,1$ on four equal quarters. Take $g=1$ on the left half and $g=2$ on the right. The larger values of $f$ and $g$ lie at opposite ends. In fact
+Keep the step function in Figure~\ref{fig:tie}, with successive values $3,2,2,1$ on four equal quarters. Take $g=1$ on the left half and $g=2$ on the right. The larger values of $f$ and $g$ lie at opposite ends. In fact,
 \[
  \int fg=\frac{3+2+4+2}{4}=\frac{11}{4},\qquad
  J(f,g)=\frac{6+4+2+1}{4}=\frac{13}{4}.
 \]
-To attain the second value, set $\delta=1$ and $n=1$ in the proof. Then $D_0=(0,1)$ and $D_1$ is the right half, up to null sets. The row for that half uses $w_{1/2}$, and the other row uses $1-w_{1/2}$. If $a,b,c,d$ are the quarter averages of the input $h$, the two output values are
+To attain the second value, set $\delta=1$ and $n=1$ in the proof. Then $D_0=(0,1)$, and $D_1$ is the right half, up to null sets. The row for that half uses $w_{1/2}$, and the other row uses $1-w_{1/2}$. If $a,b,c,d$ are the quarter averages of the input $h$, the two output values are
 \[
  \begin{pmatrix}(Bh)_{\rm left}\\[2pt](Bh)_{\rm right}\end{pmatrix}
  =
@@ -270,10 +270,10 @@ Each row sums to one. Each column sums to $1/2$, so multiplication by the output
 \label{fig:transport}
 \end{figure}
 
-Consequently $\int (Bf)g=\tfrac12(3/2+2\cdot5/2)=13/4$. Thus the map attains the sharp value with an output constant on each half.
+Consequently, $\int (Bf)g=\tfrac12(3/2+2\cdot5/2)=13/4$. Thus the map attains the sharp value with an output constant on each half.
 
 \begin{lemma}\label{lem:tight}
-Suppose $J(f,g)<\infty$. For each $\e>0$ there is a $\delta>0$ such that
+Suppose $J(f,g)<\infty$. For each $\e>0$, there is a $\delta>0$ such that
 \[
  \N B_\E\le2,\quad\N{Bf}_1<\delta\quad\Longrightarrow\quad
  |\p{Bf}g|<\e.
@@ -289,20 +289,20 @@ Put $g_b=g\one_{\{|g|\le b\}}$. For $\N B_\E\le2$,
  |\p{Bf}g|\le b\N{Bf}_1+2J(f,g-g_b)
  \le b\N{Bf}_1+2\int_0^{|\{|g|>b\}|} f^*g^* .
 \]
-Choose $b$ first and then $\delta$. For \eqref{eq:proj} apply the result to $B(I-P_N)$, since $\N{B(I-P_N)f}_1\le\N{f-P_N f}_1$. The accompanying note gives a second proof of smallness by cutting the input and output into disjoint sets.
+Choose $b$ first and then $\delta$. For \eqref{eq:proj}, apply the result to $B(I-P_N)$, since $\N{B(I-P_N)f}_1\le\N{f-P_N f}_1$. The accompanying note gives a second proof of smallness by cutting the input and output into disjoint sets.
 \end{proof}
 
 \begin{example}\label{ex:outside}
-Put $L(t)=\log(e^2/t)$, $f(t)=(tL(t))^{-1/2}$ and $g(t)=t^{-1/2}/L(t)$. Both functions are nonincreasing, and $J(f,g)=\int_2^\infty u^{-3/2}\,du=\sqrt2$. No conjugate exponents work, since $f\notin L^2$ and $g\notin L^q$ for $q>2$. The Lorentz space with norm $\N h_\Lambda=\int h^*g$ contains $f$ and has $g\in\Lambda'$. Indeed the level-set argument gives full symmetry and the triangle inequality. We have $\N h_\Lambda\ge\frac12\N h_1$ since $g\ge 1/2$. The norm is lower semicontinuous in $L^1$ by Fatou's lemma and Lemma~\ref{lem:estimate}, giving completeness. If $0\le h_n\downarrow0$ then $h_n^*\downarrow0$ a.e., so dominated convergence gives order continuity. Also $tg(t)\le\int_0^t g\le 2tg(t)$ by monotonicity of $g$ and $1/L$, respectively. Its fundamental function is therefore comparable to $\sqrt t/L(t)$. It cannot be comparable to any $t^{1/p}$.
+Put $L(t)=\log(e^2/t)$, $f(t)=(tL(t))^{-1/2}$, and $g(t)=t^{-1/2}/L(t)$. Both functions are nonincreasing, and $J(f,g)=\int_2^\infty u^{-3/2}\,du=\sqrt2$. No conjugate exponents work, since $f\notin L^2$ and $g\notin L^q$ for $q>2$. The Lorentz space with norm $\N h_\Lambda=\int h^*g$ contains $f$ and has $g\in\Lambda'$. Indeed, the level-set argument gives full symmetry and the triangle inequality. We have $\N h_\Lambda\ge\frac12\N h_1$ since $g\ge 1/2$. The norm is lower semicontinuous in $L^1$ by Fatou's lemma and Lemma~\ref{lem:estimate}, giving completeness. If $0\le h_n\downarrow0$, then $h_n^*\downarrow0$ a.e., so dominated convergence gives order continuity. Also $tg(t)\le\int_0^t g\le 2tg(t)$ by monotonicity of $g$ and $1/L$, respectively. Its fundamental function is therefore comparable to $\sqrt t/L(t)$. It cannot be comparable to any $t^{1/p}$.
 \end{example}
 
 \worked{log}{How much of the integral lies near zero}
-In Example~\ref{ex:outside} the substitution $u=L(t)$ gives $dt/t=-du$. For $0<\eta\le1$ we get
+In Example~\ref{ex:outside}, the substitution $u=L(t)$ gives $dt/t=-du$. For $0<\eta\le1$, we get
 \[
  \int_0^\eta f(t)g(t)\,dt
  =\int_{L(\eta)}^\infty u^{-3/2}\,du=\frac{2}{\sqrt{L(\eta)}}.
 \]
-At $\eta=1$ this gives $\sqrt2$. To reduce the contribution near zero from $1/2$ to $1/4$, we must move the cutoff from $e^{-14}$ to $e^{-62}$. Thus even a very short interval may carry a substantial part of the pairing. In Lemma~\ref{lem:tight} we first choose $b=g(\eta)$ to control the discarded part. Only then do we make $\N{Bf}_1$ small enough to absorb the factor $b$.
+At $\eta=1$, this gives $\sqrt2$. To reduce the contribution near zero from $1/2$ to $1/4$, we must move the cutoff from $e^{-14}$ to $e^{-62}$. Thus even a very short interval may carry a substantial part of the pairing. In Lemma~\ref{lem:tight}, we first choose $b=g(\eta)$ to control the discarded part. Only then do we make $\N{Bf}_1$ small enough to absorb the factor $b$.
 
 The same substitution gives the following divergent improper integrals.
 \[
@@ -310,10 +310,10 @@ The same substitution gives the following divergent improper integrals.
  \int_0^1 g^q=\int_2^\infty
      \frac{e^{(q/2-1)(u-2)}}{u^q}\,du=\infty\quad(2<q<\infty).
 \]
-The exponential eventually dominates $u^q$. If $p\ge2$, then $f\notin L^p$. For $1<p<2$, the conjugate exponent exceeds two. At $p=1$ we would need $g$ to be bounded. This accounts for all exponents while the pairing itself remains finite.
+The exponential eventually dominates $u^q$. If $p\ge2$, then $f\notin L^p$. For $1<p<2$, the conjugate exponent exceeds two. At $p=1$, we would need $g$ to be bounded. This accounts for all exponents while the pairing itself remains finite.
 
 \section{Simultaneous separation}
-Here are the precise inputs from \cite{K}. At stage $n$ the disjoint cells have lengths $w_i$. Each old cell splits into two equal halves and the new cells cover a further subinterval. The mesh and the measure of the omitted interval tend to zero. Let $P_n$ take cell averages and vanish off the cells. These are endpoint contractions converging strongly to the identity on $L^1$, by approximation by continuous functions. A matrix $C$ acts on cell values at each common relative position by $\widehat C$, with zero output elsewhere. The larger of the two endpoint norms is
+Here are the precise inputs from \cite{K}. At stage $n$, the disjoint cells have lengths $w_i$. Each old cell splits into two equal halves, and the new cells cover a further subinterval. The mesh and the measure of the omitted interval tend to zero. Let $P_n$ take cell averages and vanish off the cells. These are endpoint contractions converging strongly to the identity on $L^1$, by approximation by continuous functions. A matrix $C$ acts on cell values at each common relative position by $\widehat C$, with zero output elsewhere. The larger of the two endpoint norms is
 \[
  \N C_{*,w}=\max\left\{\max_i\sum_j |C_{ij}|,
                \max_j w_j^{-1}\sum_i w_i|C_{ij}|\right\}.
@@ -326,7 +326,7 @@ The positive matrices $t_n$ of sizes $d_n$ satisfy $t_n^{d_n}=0$. The estimates 
  \N T_\E\le1,\quad \N{T-\widehat t_n}_\E\le2\delta_{n+1},\quad
  \N{T^{d_n}}_\E\le2d_n\delta_{n+1}\le 2^{-(n+1)d_n}.
 \end{equation}
-Thus $T$ is positive, contractive and quasinilpotent on each $X$ by Lemma~\ref{lem:estimate} and the spectral radius formula. The weighted transpose $C^\dagger_{ji}=w_i C_{ij}/w_j$ represents the integral transpose of $\widehat C$. Passing to a common refinement preserves both realizations. Transposition interchanges the two endpoint norms, so the transposed stages converge in $\E$ to a positive $S$ with the same power bounds. The identity $\p{Tf}g=\p f{Sg}$ passes first to bounded functions. When $J(f,g)<\infty$ one can truncate both arguments by \eqref{eq:sharp}, since the rearrangement of each discarded tail is dominated by the original rearrangement and has shrinking support. For $g\in X'$,
+Thus $T$ is positive, contractive, and quasinilpotent on each $X$ by Lemma~\ref{lem:estimate} and the spectral radius formula. The weighted transpose $C^\dagger_{ji}=w_i C_{ij}/w_j$ represents the integral transpose of $\widehat C$. Passing to a common refinement preserves both realizations. Transposition interchanges the two endpoint norms, so the transposed stages converge in $\E$ to a positive $S$ with the same power bounds. The identity $\p{Tf}g=\p f{Sg}$ passes first to bounded functions. When $J(f,g)<\infty$, one can truncate both arguments by \eqref{eq:sharp}, since the rearrangement of each discarded tail is dominated by the original rearrangement and has shrinking support. For $g\in X'$,
 $\int |f||Sg|\le\int (T|f|)|g|\le\N f_X\N g_{X'}$,
 and similarly with $T,S$ exchanged. This proves continuity for the integral duality.
 
@@ -366,11 +366,11 @@ For instance, take $v=(0,3)$ and $w=(6,0)$. Figure~\ref{fig:weights} shows where
   \draw[dir] (88,64)--(22,38) node[midway,right=14pt,yshift=-2pt,text=figteal] {$\times 1$};
   \draw[rev] (206,64)--(272,38) node[midway,left=14pt,yshift=-2pt,text=figamber] {$\times \tfrac12$};
 \end{tikzpicture}
-\caption{Widths give the cell measures. On the left the pairing is $(1/3)\cdot3\cdot6$. On the right it is $(2/3)\cdot3\cdot3$.}
+\caption{Widths give the cell measures. On the left, the pairing is $(1/3)\cdot3\cdot6$. On the right, it is $(2/3)\cdot3\cdot3$.}
 \label{fig:weights}
 \end{figure}
 
-The largest row sum of $C$ is one and its largest weighted column sum is $1/2$. The values exchange places for $C^\dagger$. We return to this matrix in Section~4.
+The largest row sum of $C$ is one, and its largest weighted column sum is $1/2$. The values exchange places for $C^\dagger$. We return to this matrix in Section~4.
 
 \begin{lemma}\label{lem:transfer}
 If $f,g\ne0$ in $L^1$ and $J(f,g)<\infty$, there is a polynomial $Q\in z^2\F[z]$ such that $\re\p{Q(T)f}g>0$.
@@ -381,13 +381,13 @@ Normalize both $L^1$ norms to one. Choose $n\ge1$ with
  \max(\N{f-P_{n-1}f}_1,\N{g-P_{n-1}g}_1)\le1/64,
  \qquad 2^{-n-3}J(f,g)\le1/8.
 \]
-Keep the positive finite separation margin $\mu_n$ of \cite[Section 2]{K} fixed. For each $N\ge n$ the descendant argument of \cite[Section 4]{K} supplies a matrix $C_N$ and a polynomial $Q_N\in z^2\F[z]$ with
+Keep the positive finite separation margin $\mu_n$ of \cite[Section 2]{K} fixed. For each $N\ge n$, the descendant argument of \cite[Section 4]{K} supplies a matrix $C_N$ and a polynomial $Q_N\in z^2\F[z]$ with
 \begin{align}
  \N{\widehat C_N}_\E&\le1,\qquad
  \re\p{\widehat C_N P_N f}{P_Ng}\ge\mu_n/2, \label{eq:reach}\\
  \N{Q_N(T)-\widehat C_N}_\E&\le 2^{-n-3}\mu_n. \label{eq:common}
 \end{align}
-For each binary word of length $N-n$, take the descendant it specifies in each stage $n$ cell (Figure~\ref{fig:word}). Averaged over words, each weighted $L^1$ error from the corresponding coarse approximation is at most $1/64$. For at least three quarters of the words both errors are at most $1/8$. Each marked mass there is at least $(63/64)/2-1/8>1/4$ and each total mass at most $9/8$. Use the finite separator on those words and zero elsewhere. The resulting block action is $C_N$. Each descendant weight is its parent weight times $2^{n-N}$, so the pairing is the average of the block pairings. This proves~\eqref{eq:reach}.
+For each binary word of length $N-n$, take the descendant it specifies in each stage $n$ cell (Figure~\ref{fig:word}). Averaged over words, each weighted $L^1$ error from the corresponding coarse approximation is at most $1/64$. For at least three quarters of the words, both errors are at most $1/8$. Each marked mass there is at least $(63/64)/2-1/8>1/4$, and each total mass at most $9/8$. Use the finite separator on those words and zero elsewhere. The resulting block action is $C_N$. Each descendant weight is its parent weight times $2^{n-N}$, so the pairing is the average of the block pairings. This proves~\eqref{eq:reach}.
 
 % Two representative parent cells, drawn at different widths.
 \begin{figure}[!htb]
@@ -427,11 +427,11 @@ For each binary word of length $N-n$, take the descendant it specifies in each s
 
 Splitting at each parent gives a matrix $G_N$ in the unit ball of $t_N^2\F[t_N]$ at weighted distance at most $\sum_{j=n+1}^N\gamma_j$ from $C_N$. Choose its reduced polynomial $Q_N$ once. The coefficient bound $L_N$ of \cite[Section 3]{K} gives the error $2L_N\delta_{N+1}\le\gamma_{N+1}$ at both endpoints by telescoping. Since $\gamma_j\le2^{-j-3}\mu_n$ for $j>n$, this gives \eqref{eq:common}.
 
-The output $\widehat C_N P_N f$ is constant on the cells and vanishes elsewhere. Hence $P_Ng$ in \eqref{eq:reach} can be replaced by $g$. The cost of \eqref{eq:common} is at most $\mu_n/8$ by \eqref{eq:sharp}. By \eqref{eq:proj} the cost of removing $P_N$ from $f$ is at most $\mu_n/8$ for all sufficiently large $N$. Thus $\re\p{Q_N(T)f}g\ge\mu_n/4$.
+The output $\widehat C_N P_N f$ is constant on the cells and vanishes elsewhere. Hence $P_Ng$ in \eqref{eq:reach} can be replaced by $g$. The cost of \eqref{eq:common} is at most $\mu_n/8$ by \eqref{eq:sharp}. By \eqref{eq:proj}, the cost of removing $P_N$ from $f$ is at most $\mu_n/8$ for all sufficiently large $N$. Thus $\re\p{Q_N(T)f}g\ge\mu_n/4$.
 \end{proof}
 
 \worked{margin}{From sixteen words to a positive pairing}
-Set $N=n+4$. The four binary choices give sixteen words. For either input the sum of the sixteen errors is at most $16/64=1/4$. If $a$ words have error above $1/8$, then $a/8\le1/4$. The bound $a\le2$ suffices. Even if the two exceptional sets are disjoint, at least $16-2-2=12$ words remain. This is the three-quarters estimate in the proof.
+Set $N=n+4$. The four binary choices give sixteen words. For either input, the sum of the sixteen errors is at most $16/64=1/4$. If $a$ words have error above $1/8$, then $a/8\le1/4$. The bound $a\le2$ suffices. Even if the two exceptional sets are disjoint, at least $16-2-2=12$ words remain. This is the three-quarters estimate in the proof.
 
 For the final step, allow $N$ to grow while $n$ stays fixed. In units of $\mu_n$, the initial lower bound is $1/2$. Replacing the matrix by its polynomial costs at most $1/8$, and removing the input projection costs at most another $1/8$ once $N$ is large. To see what remains, put the estimates side by side.
 \[
@@ -450,12 +450,12 @@ Let $\Lip\hookrightarrow E\hookrightarrow L^1$ be continuous inclusions of Banac
 \begin{proof}
 Both operators preserve $\Lip$, so (iii) implies density, and (ii) implies (iii). Suppose $\Lip$ is dense. Let $0\ne\ell\in E^*$. The measure $D\mapsto\ell(\one_D)$ is countably additive by bounded convergence, absolutely continuous, and of variation at most $\N\ell\N i$ by testing finite partitions with suitable phases, where $i:\Lip\to E$ is inclusion. Its Radon--Nikodym density $g\in L^1$ represents $\ell$ on bounded functions, by uniform approximation, and is nonzero by density.
 
-For $0\ne f\in E$ normalize $\N f_1=\N g_1=1$ by scaling $f$ and $\ell$. The averages $P_Nf$ converge to $f$ in $E$ by bounded convergence on $\Lip$, density and contractivity. In the proof of Lemma~\ref{lem:transfer} choose $n$ using $\N f_E\N\ell$ in place of $J(f,g)$. The estimates \eqref{eq:reach} and \eqref{eq:common} still hold, since their construction requires only $L^1$ data. The first tests $\ell$ on a step function, and
+For $0\ne f\in E$, normalize $\N f_1=\N g_1=1$ by scaling $f$ and $\ell$. The averages $P_Nf$ converge to $f$ in $E$ by bounded convergence on $\Lip$, density, and contractivity. In the proof of Lemma~\ref{lem:transfer}, choose $n$ using $\N f_E\N\ell$ in place of $J(f,g)$. The estimates \eqref{eq:reach} and \eqref{eq:common} still hold, since their construction requires only $L^1$ data. The first tests $\ell$ on a step function, and
 \[
  |\ell(Q_N(T)f-\widehat C_N P_N f)|
  \le\N\ell\big(2^{-n-3}\mu_n\N f_E+\N{f-P_N f}_E\big).
 \]
-This is at most $\mu_n/4$ for large $N$. For $S$ exchange $f,g$ in the finite construction and transpose the approximating matrices. Transposition preserves the error in $\E$ and the two cell arguments in \eqref{eq:reach} exchange roles. Thus for either operator a polynomial divisible by $z^2$ gives a nonzero value under $\ell$. This forces injectivity. Applying the argument to $A^m f$ and using Hahn--Banach proves (ii).
+This is at most $\mu_n/4$ for large $N$. For $S$, exchange $f,g$ in the finite construction and transpose the approximating matrices. Transposition preserves the error in $\E$, and the two cell arguments in \eqref{eq:reach} exchange roles. Thus, for either operator, a polynomial divisible by $z^2$ gives a nonzero value under $\ell$. This forces injectivity. Applying the argument to $A^m f$ and using Hahn--Banach proves (ii).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -465,13 +465,13 @@ Interchanging $f$ and $g$ proves Lemma~\ref{lem:transfer} for $S$ as well. Both 
 \end{equation}
 for every nonzero pair with finite $J$. Separation by the continuous dual of $\sigma(X,X')$ gives \eqref{eq:tails}.
 
-If the norm is order continuous, truncation gives density of $\Lip$. Put $\psi(t)=\N{\one_{(0,t)}}_X$. In this case $\psi(0+)=0$. Whenever this limit vanishes, the estimate
+If the norm is order continuous, truncation gives density of $\Lip$. Put $\psi(t)=\N{\one_{(0,t)}}_X$. In this case, $\psi(0+)=0$. Whenever this limit vanishes, the estimate
 \[
  \N h_X\le b\N\one_X+C\psi(|\{|h|>b\}|)\qquad(|h|\le C,\ b>0)
 \]
-gives bounded convergence by Chebyshev's inequality. Thus Theorem~\ref{thm:norm} proves (i)$\Rightarrow$(ii). Clearly (ii)$\Rightarrow$(iii).
+gives bounded convergence by Chebyshev's inequality. Thus Theorem~\ref{thm:norm} proves (i)$\Rightarrow$(ii). Clearly, (ii)$\Rightarrow$(iii).
 
-Conversely, (iii) implies separability by cyclicity of $\one$. Hence $\psi(0+)=0$, since otherwise the indicators of the intervals $(0,t)$ form an uncountable separated family. Theorem~\ref{thm:norm} now gives density of $\Lip$. For $0\le h_j\downarrow0$ choose $v\in\Lip$ close to $h_1$ and put $C=\N v_\infty$. The excess $(h_j-C)_+$ is dominated by $|h_1-v|$ while $h_j\wedge C\to0$ in $X$ by bounded convergence. This proves (iii)$\Rightarrow$(i).
+Conversely, (iii) implies separability by cyclicity of $\one$. Hence $\psi(0+)=0$, since otherwise the indicators of the intervals $(0,t)$ form an uncountable separated family. Theorem~\ref{thm:norm} now gives density of $\Lip$. For $0\le h_j\downarrow0$, choose $v\in\Lip$ close to $h_1$ and put $C=\N v_\infty$. The excess $(h_j-C)_+$ is dominated by $|h_1-v|$, while $h_j\wedge C\to0$ in $X$ by bounded convergence. This proves (iii)$\Rightarrow$(i).
 \end{proof}
 
 \stephead{Returning to the fifth iterate}
@@ -496,9 +496,9 @@ In $\E$,
  U=\sum_{k\ge1}2^{-k}T^k,\qquad
  T=2U(I+U)^{-1}=2\sum_{j\ge1}(-1)^{j-1}U^j.
 \]
-Indeed $\N{(2I-T)^{-1}}_\E\le1$ and $\N{U^j}_\E\le\N{T^j}_\E$, so \eqref{eq:power} and submultiplicativity imply convergence. Each map is a norm limit of polynomials in the other. Both are continuous for the integral duality by the transposed series. For $0\ne f\ge0$ and a set $D$ of positive measure, \eqref{eq:moments} gives $\int_D T^k f>0$ for some $k\ge1$, hence $\int_D Uf>0$. This proves strict positivity. The exponential series gives the same conclusion for the positive contractions $V_s$.
+Indeed, $\N{(2I-T)^{-1}}_\E\le1$ and $\N{U^j}_\E\le\N{T^j}_\E$, so \eqref{eq:power} and submultiplicativity imply convergence. Each map is a norm limit of polynomials in the other. Both are continuous for the integral duality by the transposed series. For $0\ne f\ge0$ and a set $D$ of positive measure, \eqref{eq:moments} gives $\int_D T^k f>0$ for some $k\ge1$, hence $\int_D Uf>0$. This proves strict positivity. The exponential series gives the same conclusion for the positive contractions $V_s$.
 
-To recover $T$ from $V_s$, put $W(u)=I-e^{uT}$ and $Q_n(w)=-\sum_{j=1}^n w^j/j$. For $0\le u\le s$ we have $\N{W(u)Y}_\E\le se^s\N{TY}_\E$ by integration. Since $T$ commutes with $W(u)$, iteration and differentiation give
+To recover $T$ from $V_s$, put $W(u)=I-e^{uT}$ and $Q_n(w)=-\sum_{j=1}^n w^j/j$. For $0\le u\le s$, we have $\N{W(u)Y}_\E\le se^s\N{TY}_\E$ by integration. Since $T$ commutes with $W(u)$, iteration and differentiation give
 \[
  \frac{d}{du}\bigl(Q_n(W(u))-uT\bigr)=-W(u)^nT,\qquad
  \N{W(u)^nT}_\E\le(se^s)^n\N{T^n}_\E\N T_\E.
@@ -507,16 +507,16 @@ The bound tends to zero by quasinilpotence. Integrating from $0$ to $s$ gives $Q
 \end{proof}
 
 \stephead{Testing strict positivity on a set}
-Take $f=\one_D$ with $D,E$ as in Worked example~\ref{ex:tail}. The zeroth moment $\int_E f$ vanishes. If, for instance, $\int_E T^3f=a>0$, the third term alone gives $\int_E Uf\ge a/8$. We need no advance choice of the index. Equation~\eqref{eq:moments} supplies some positive term for every set of positive measure. In particular the zero set of $Uf$ cannot have positive measure.
+Take $f=\one_D$ with $D,E$ as in Worked example~\ref{ex:tail}. The zeroth moment $\int_E f$ vanishes. If, for instance, $\int_E T^3f=a>0$, the third term alone gives $\int_E Uf\ge a/8$. We need no advance choice of the index. Equation~\eqref{eq:moments} supplies some positive term for every set of positive measure. In particular, the zero set of $Uf$ cannot have positive measure.
 
-Since $V_s^n=V_{ns}$, the assertion applies to every positive integer power of $V_s$. Moreover, \eqref{eq:tails} holds for $U$ and $V_s$. Indeed $U$ is injective and $V_s$ is invertible. For either map the $\sigma(X,X')$-closure of such a span is nonzero and invariant by continuity. It is therefore $T$-invariant and equals $X$.
+Since $V_s^n=V_{ns}$, the assertion applies to every positive integer power of $V_s$. Moreover, \eqref{eq:tails} holds for $U$ and $V_s$. Indeed, $U$ is injective, and $V_s$ is invertible. For either map, the $\sigma(X,X')$-closure of such a span is nonzero and invariant by continuity. It is therefore $T$-invariant and equals $X$.
 
-The operator $U$ dominates no nonzero positive rank-one map $K=x\otimes g$, where $Kh=x\p h g$, $0\ne x\in X_+$ and $0\ne g\in X'_+$. Otherwise $U^2x\ge KUx=\p{Ux}g x$ and iteration contradicts quasinilpotence since $\p{Ux}g>0$.
+The operator $U$ dominates no nonzero positive rank-one map $K=x\otimes g$, where $Kh=x\p h g$, $0\ne x\in X_+$, and $0\ne g\in X'_+$. Otherwise, $U^2x\ge KUx=\p{Ux}g x$, and iteration contradicts quasinilpotence since $\p{Ux}g>0$.
 
-For spectral statements take complex scalars, complexifying real data. For $A\in\{T,S,U\}$, $0\ne x\in X$ and $0\ne g\in X'$ put $a_k=\p{A^kx}g$. By \eqref{eq:tails} and the preceding argument, infinitely many $a_k$ are nonzero. Write $r$ for spectral radius.
+For spectral statements, take complex scalars, complexifying real data. For $A\in\{T,S,U\}$, $0\ne x\in X$, and $0\ne g\in X'$, put $a_k=\p{A^kx}g$. By \eqref{eq:tails} and the preceding argument, infinitely many $a_k$ are nonzero. Write $r$ for spectral radius.
 
 \begin{theorem}\label{thm:positive}
-For nonzero $x,g\ge0$, $P=A+\e x\otimes g$ and $\e>0$,
+For nonzero $x,g\ge0$, $P=A+\e x\otimes g$, and $\e>0$,
 \begin{equation}\label{eq:rate}
  r(P)^{k+1}\ge\e a_k\quad(k\ge0),\qquad
  r(P)\to0,\qquad \frac{r(P)}{\e^\alpha}\to\infty\quad
@@ -526,31 +526,31 @@ The spectral radius is an eigenvalue. When $A=U$, it is the only peripheral spec
 \end{theorem}
 
 \begin{proof}
-For the lower bound put $b_{i,n}=\p{A^i P^n x}g$. These quantities are nonnegative and
+For the lower bound, put $b_{i,n}=\p{A^i P^n x}g$. These quantities are nonnegative, and
 \[
  b_{i,n+1}=b_{i+1,n}+\e a_i b_{0,n}.
 \]
 It follows that $b_{0,n+k+1}\ge b_{k,n+1}\ge\e a_k b_{0,n}$. Thus
 $(\e a_k)^j a_k\le b_{0,j(k+1)+k}\le\N g_{X'}\N x_X\N{P^{j(k+1)+k}}$.
-Taking $j$th roots when $a_k>0$ and using Gelfand's formula proves the inequality. The radius tends to zero by $r(P)^d\le\N{P^d}$ for each $d$ and quasinilpotence of $A$. Given $\alpha>0$ fix $k$ with $a_k>0$ and $1/(k+1)<\alpha$. This gives the last assertion of \eqref{eq:rate}.
+Taking $j$th roots when $a_k>0$ and using Gelfand's formula proves the inequality. The radius tends to zero by $r(P)^d\le\N{P^d}$ for each $d$ and quasinilpotence of $A$. Given $\alpha>0$, fix $k$ with $a_k>0$ and $1/(k+1)<\alpha$. This gives the last assertion of \eqref{eq:rate}.
 
 Now allow arbitrary nonzero $x,g$ and $\e\in\C\setminus\{0\}$, keeping $P=A+\e x\otimes g$. Since $\N{A^k}^{1/k}\to0$, the series
 $F(z)=\sum_{k\ge0}a_k z^{k+1}=z\p{(I-zA)^{-1}x}g$ is entire. We have
 \begin{equation}\label{eq:res}
  0\ne\lambda\in\sigma(P)\quad\Longleftrightarrow\quad F(1/\lambda)=1/\e .
 \end{equation}
-Indeed factor $\lambda I-P=(\lambda I-A)(I-\e y\otimes g)$ with $y=(\lambda I-A)^{-1}x$. The last factor is invertible exactly when $1-\e\p y g\ne0$ and otherwise kills $y\ne0$. This proves \eqref{eq:res} by the resolvent series. Thus the nonzero spectra agree on all admissible spaces.
+Indeed, factor $\lambda I-P=(\lambda I-A)(I-\e y\otimes g)$ with $y=(\lambda I-A)^{-1}x$. The last factor is invertible exactly when $1-\e\p y g\ne0$ and otherwise kills $y\ne0$. This proves \eqref{eq:res} by the resolvent series. Thus the nonzero spectra agree on all admissible spaces.
 
-For positive data $F$ increases strictly from zero to infinity on the positive axis. Write $F(R)=1/\e$ with $R>0$. Since $|F(z)|\le F(|z|)$, the radius is $1/R$, an eigenvalue. For $A=U$ every $a_k$ with $k\ge1$ is positive. Equality in the triangle inequality at a solution with $|z|=R$ forces $z^2$ and $z^3$ to have the same phase, so $z=R$.
+For positive data, $F$ increases strictly from zero to infinity on the positive axis. Write $F(R)=1/\e$ with $R>0$. Since $|F(z)|\le F(|z|)$, the radius is $1/R$, an eigenvalue. For $A=U$, every $a_k$ with $k\ge1$ is positive. Equality in the triangle inequality at a solution with $|z|=R$ forces $z^2$ and $z^3$ to have the same phase, so $z=R$.
 \end{proof}
 
 \worked{cycle}{A rank-one return between two cells}
-Take $C$ from Worked example~\ref{ex:cells}, $x=(0,1)$ and $g=(1,0)$. Since $\p v g=v_1/3$, the perturbation returns the first value to the second cell with factor $\e/3$.
+Take $C$ from Worked example~\ref{ex:cells}, $x=(0,1)$, and $g=(1,0)$. Since $\p v g=v_1/3$, the perturbation returns the first value to the second cell with factor $\e/3$.
 \[
  P_\e=C+\e x\otimes g=\begin{pmatrix}0&1\\ \e/3&0\end{pmatrix},
  \qquad P_\e^2=(\e/3)I.
 \]
-For each $\lambda$ satisfying $\lambda^2=\e/3$, the vector $(1,\lambda)$ is an eigenvector. For $\e\ne0$, we can also recover both roots from \eqref{eq:res}. Indeed $Cx=(1,0)$ and $C^2=0$, so $a_0=0$, $a_1=1/3$ and all later moments vanish. Thus $F(z)=z^2/3$ and $F(1/\lambda)=1/\e$ gives the same equation. Figure~\ref{fig:cycle} compares two choices of $\e$.
+For each $\lambda$ satisfying $\lambda^2=\e/3$, the vector $(1,\lambda)$ is an eigenvector. For $\e\ne0$, we can also recover both roots from \eqref{eq:res}. Indeed, $Cx=(1,0)$ and $C^2=0$, so $a_0=0$, $a_1=1/3$, and all later moments vanish. Thus $F(z)=z^2/3$, and $F(1/\lambda)=1/\e$ gives the same equation. Figure~\ref{fig:cycle} compares two choices of $\e$.
 
 \begin{figure}[!htb]
 \centering
@@ -592,7 +592,7 @@ For $\e>0$, equality holds in \eqref{eq:rate} at $k=1$ since $r(P_\e)^2=\e/3$. O
 The assertion about infinitely many spectral values also follows from \cite[Theorem 6.3(ii)]{B} under weaker decay. The circle estimate below controls small complex parameters.
 
 \begin{theorem}\label{thm:complex}
-The stage tolerances can be chosen so that Theorem~\ref{thm:main} holds and, for each fixed nonzero $x\otimes g$ as above, every $\e\ne0$ gives infinitely many distinct nonzero eigenvalues of $P=A+\e x\otimes g$. For $M(R)=\max_{|z|=R}|F(z)|$ and $M(R)=1/|\e|$ one has
+The stage tolerances can be chosen so that Theorem~\ref{thm:main} holds and, for each fixed nonzero $x\otimes g$ as above, every $\e\ne0$ gives infinitely many distinct nonzero eigenvalues of $P=A+\e x\otimes g$. For $M(R)=\max_{|z|=R}|F(z)|$ and $M(R)=1/|\e|$, one has
 \[
  \log(1/r(P))\sim\log R=o(\log(1/|\e|))\qquad(|\e|\downarrow0)
 \]
@@ -601,13 +601,13 @@ uniformly in the argument of $\e$. Both limits in \eqref{eq:rate} hold with $|\e
 \begin{proof}
 Starting with $d_0=1$, the next size $d_{n+1}=d_n+1+d_n\max(2,d_n)$ is fixed before the perturbation. We impose the additional condition $2d_n\delta_{n+1}\le e^{-d_{n+1}^3}$. All earlier upper bounds survive. For $d_n\le k<d_{n+1}$, \eqref{eq:power} gives $\N{T^k}_\E\le\N{T^{d_n}}_\E\le e^{-k^3}$. The same holds for $S,U$, so $|a_k|\le C e^{-k^3}$ for a constant depending on the pair.
 
-For large $R$ put $L=\log R$, $s=R\exp(L^{3/4})$ and $N=\lceil6\sqrt L\rceil$. The Taylor polynomial $Q$ of $F$ through degree $N$ is nonzero for large $R$ by \eqref{eq:moments}. Since $\log(2s)\le N^2/8$, on $|z|\le2s$ the remainder is bounded by $C\sum_{k\ge N}e^{-k^3+(k+1)N^2/8}\le C/(1-e^{-1})=:B$. Also $M(s)\ge(s/R)M(R)$ by the maximum principle for $F(z)/z$.
+For large $R$, put $L=\log R$, $s=R\exp(L^{3/4})$, and $N=\lceil6\sqrt L\rceil$. The Taylor polynomial $Q$ of $F$ through degree $N$ is nonzero for large $R$ by \eqref{eq:moments}. Since $\log(2s)\le N^2/8$, on $|z|\le2s$ the remainder is bounded by $C\sum_{k\ge N}e^{-k^3+(k+1)N^2/8}\le C/(1-e^{-1})=:B$. Also $M(s)\ge(s/R)M(R)$ by the maximum principle for $F(z)/z$.
 
-Of the $N+1$ radii $s+js/N$, $0\le j\le N$, at least one, say $\rho$, is at distance at least $s/(4N)$ from every root modulus of $Q$ (Figure~\ref{fig:circle}). For $|z|=\rho$, $|w|=s$ and any root $b$, the triangle inequality gives $|w-b|\le |z-b|+3s\le20N|z-b|$. Factoring $Q$ and maximizing over $w$ gives
+Of the $N+1$ radii $s+js/N$, $0\le j\le N$, at least one, say $\rho$, is at distance at least $s/(4N)$ from every root modulus of $Q$ (Figure~\ref{fig:circle}). For $|z|=\rho$, $|w|=s$, and any root $b$, the triangle inequality gives $|w-b|\le |z-b|+3s\le20N|z-b|$. Factoring $Q$ and maximizing over $w$ gives
 \[
  \min_{|z|=\rho}|F(z)|\ge(20N)^{-N}(M(s)-B)-B>2M(R),
 \]
-since $N\log(20N)=o(L^{3/4})$. By \eqref{eq:moments} and Cauchy's estimates $M(R)$ dominates every fixed power of $\rho$ as $\log\rho\sim\log R$.
+since $N\log(20N)=o(L^{3/4})$. By \eqref{eq:moments} and Cauchy's estimates, $M(R)$ dominates every fixed power of $\rho$ as $\log\rho\sim\log R$.
 
 % One local exclusion interval, followed by the geometry of a surviving circle.
 \begin{figure}[!htb]
@@ -644,32 +644,32 @@ since $N\log(20N)=o(L^{3/4})$. By \eqref{eq:moments} and Cauchy's estimates $M(R
     \node[below,text=figamber] at (12,-1) {$|b|$};
   \end{scope}
 \end{tikzpicture}
-\caption{Each root modulus excludes at most one of the $N+1$ radii $r_j=s+js/N$. Since $\deg Q\le N$, some $\rho$ remains. On $|z|=\rho$ we have $|z-b|\ge\bigl|\rho-|b|\bigr|\ge s/(4N)$ for every root $b$.}
+\caption{Each root modulus excludes at most one of the $N+1$ radii $r_j=s+js/N$. Since $\deg Q\le N$, some $\rho$ remains. On $|z|=\rho$, we have $|z-b|\ge\bigl|\rho-|b|\bigr|\ge s/(4N)$ for every root $b$.}
 \label{fig:circle}
 \end{figure}
 
-If $F$ omitted $c$ for $|z|\ge d\ge1$, apply the maximum principle to $(z/d)^m/(F(z)-c)$ on $d\le |z|\le\rho$. On the inner circle the bound is independent of $m$. For each $m$ we can choose $\rho>2d$ so large that the outer bound is at most one. Evaluation at $2d$ gives a contradiction as $m\to\infty$. Take $c=1/\e$ in \eqref{eq:res}.
+If $F$ omitted $c$ for $|z|\ge d\ge1$, apply the maximum principle to $(z/d)^m/(F(z)-c)$ on $d\le |z|\le\rho$. On the inner circle, the bound is independent of $m$. For each $m$, we can choose $\rho>2d$ so large that the outer bound is at most one. Evaluation at $2d$ gives a contradiction as $m\to\infty$. Take $c=1/\e$ in \eqref{eq:res}.
 
 \newpage
 
-Finally $M$ is continuous, strictly increasing and unbounded. For $M(R)=1/|\e|$ no solution has modulus less than $R$. At least one has modulus at most $\rho$, since otherwise $1/(F-1/\e)$ would have modulus smaller on that circle than at zero. Hence $1/(2s)\le r(P)\le1/R$. In particular
+Finally, $M$ is continuous, strictly increasing, and unbounded. For $M(R)=1/|\e|$, no solution has modulus less than $R$. At least one has modulus at most $\rho$, since otherwise $1/(F-1/\e)$ would have modulus smaller on that circle than at zero. Hence $1/(2s)\le r(P)\le1/R$. In particular
 \[
  0\le\log(1/r(P))-\log R\le(\log R)^{3/4}+\log 2.
 \]
-For each $k$ with $a_k\ne0$ we have $M(R)\ge |a_k|R^{k+1}$. Such $k$ are unbounded, so $\log R=o(\log M(R))$. This proves both limits uniformly in $\arg\e$.
+For each $k$ with $a_k\ne0$, we have $M(R)\ge |a_k|R^{k+1}$. Such $k$ are unbounded, so $\log R=o(\log M(R))$. This proves both limits uniformly in $\arg\e$.
 \end{proof}
 
 \worked{schedule}{What one stage controls}
-The first three stage sizes are $1,4,21$. Taking $n=1$ gives $8\delta_2\le e^{-21^3}$. Thus a single choice of $\delta_2$ controls all powers from four through twenty. At $k=7$ we have
+The first three stage sizes are $1,4,21$. Taking $n=1$ gives $8\delta_2\le e^{-21^3}$. Thus a single choice of $\delta_2$ controls all powers from four through twenty. At $k=7$, we have
 \[
  \N{T^7}_\E\le\N{T^4}_\E\,\N T_\E^3\le e^{-9261}\le e^{-343}.
 \]
 The size of the \emph{next} stage enters because the exponent $k^3$ grows throughout this interval.
 
 \worked{radius}{Five trial radii}
-In Figure~\ref{fig:circle} the shaded interval has half the grid spacing. To see how this works, take $s=8$, $N=4$ and $Q(z)=z(z-8)(z+10)(z-14i)$. The grid is $8,10,12,14,16$ and the root moduli are $0,8,10,14$. Both $12$ and $16$ work. At $\rho=12$ every root is at least two units from the circle, while $s/(4N)=1/2$ suffices.
+In Figure~\ref{fig:circle}, the shaded interval has half the grid spacing. To see how this works, take $s=8$, $N=4$, and $Q(z)=z(z-8)(z+10)(z-14i)$. The grid is $8,10,12,14,16$, and the root moduli are $0,8,10,14$. Both $12$ and $16$ work. At $\rho=12$, every root is at least two units from the circle, while $s/(4N)=1/2$ suffices.
 
-In general $|z-b|\ge s/(4N)$ gives $3s\le12N|z-b|$. Thus $|w-b|\le(1+12N)|z-b|\le20N|z-b|$. Multiplying over at most $N$ roots, counted with multiplicity, explains the factor $(20N)^N$.
+In general, $|z-b|\ge s/(4N)$ gives $3s\le12N|z-b|$. Thus $|w-b|\le(1+12N)|z-b|\le20N|z-b|$. Multiplying over at most $N$ roots, counted with multiplicity, explains the factor $(20N)^N$.
 
 \stephead{Translating back to the spectrum}
 Let $z_*$ be a solution of smallest modulus to $F(z)=1/\e$. The proof gives $R\le|z_*|\le\rho$. Other solutions may lie much farther out. By \eqref{eq:res}, taking reciprocals makes $\lambda_*=1/z_*$ an eigenvalue of largest modulus, as in Figure~\ref{fig:inverse}.
@@ -711,7 +711,7 @@ The logarithmic width of the second annulus is $\log(\rho/R)\le(\log R)^{3/4}+\l
 
 \newpage
 
-The restriction to $X'$ matters. If order continuity fails, choose a nontrivial closed invariant subspace $M$, a nonzero vector in $M$ and a nonzero continuous functional vanishing on $M$. All corresponding moments vanish. The rank-one factorization then gives no nonzero spectrum.
+The restriction to $X'$ matters. If order continuity fails, choose a nontrivial closed invariant subspace $M$, a nonzero vector in $M$, and a nonzero continuous functional vanishing on $M$. All corresponding moments vanish. The rank-one factorization then gives no nonzero spectrum.
 
 \worked{infty}{A functional that misses every iterate}
 Return to the unit interval and take the faster operator $T$ on complex $\Lip$. Set $f=\one_{(0,1/2)}$ and put
@@ -720,13 +720,13 @@ Return to the unit interval and take the faster operator $T$ on complex $\Lip$. 
 \]
 This space contains $f$ and is $T$-invariant. It is separable, so the interval indicators in Worked example~\ref{ex:tail} show that it is proper. Equation~\eqref{eq:tails} makes $M$ weak-star dense.
 
-Choose $h\notin M$. By Hahn--Banach there is a continuous linear functional $\ell$ on $\Lip$ with $\ell(h)=1$ and $\ell|_M=0$. If $\ell$ were integration against some $g\in L^1$, weak-star density would force $\ell=0$. Thus the two kinds of tests give different answers on the very same orbit. For this $\ell$ the entire function in the rank-one calculation is
+Choose $h\notin M$. By Hahn--Banach, there is a continuous linear functional $\ell$ on $\Lip$ with $\ell(h)=1$ and $\ell|_M=0$. If $\ell$ were integration against some $g\in L^1$, weak-star density would force $\ell=0$. Thus the two kinds of tests give different answers on the very same orbit. For this $\ell$, the entire function in the rank-one calculation is
 \[
  F_\ell(z)=\sum_{k\ge0}\ell(T^k f)z^{k+1}=0.
 \]
 It never takes the value $1/\e$ for $\e\ne0$. Hence $T+\e f\otimes\ell$ has no nonzero spectral value. For a nonzero integral test, Theorem~\ref{thm:complex} gives infinitely many eigenvalues.
 
-For clarity, keep $T$, $f$ and $\e\ne0$ fixed and write $P_\phi=T+\e f\otimes\phi$.
+For clarity, keep $T$, $f$, and $\e\ne0$ fixed and write $P_\phi=T+\e f\otimes\phi$.
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.4}
@@ -742,13 +742,13 @@ $\ell$ as above & None & Empty\\
 \end{center}
 
 \subsection*{Formal verification}
-We formalized the theorems, lemmas, proposition and Example~\ref{ex:outside} in Lean~4. We construct $X'$ from the integral pairing and treat real spaces as the real-valued parts of their complexifications. The source package maps each result and all nine worked examples to the corresponding proofs. These include the sharp value $13/4$ for the averaging map, the two-cell spectral radius and the functional in Worked example~\ref{ex:infty}. Some formal proofs use equivalent arguments. The figures illustrate the proofs.
+We formalized the theorems, lemmas, proposition, and Example~\ref{ex:outside} in Lean~4. We construct $X'$ from the integral pairing and treat real spaces as the real-valued parts of their complexifications. The source package maps each result and all nine worked examples to the corresponding proofs. These include the sharp value $13/4$ for the averaging map, the two-cell spectral radius, and the functional in Worked example~\ref{ex:infty}. Some formal proofs use equivalent arguments. The figures illustrate the proofs.
 
-\stephead{Acknowledgment}We used AI assistance in preparing the manuscript, figures and Lean proofs.
+\stephead{Acknowledgment}We used AI assistance in preparing the manuscript, figures, and Lean proofs.
 
 \begin{thebibliography}{9}
 \bibitem{UT} Anonymous, \emph{Universal tails and entire functions without invariant subspaces}, online manuscript, December 4, 2026, \href{https://rio2016.5ch.io/test/read.cgi/math/1796352648/-100}{thread 1796352648, posts 3 ff.}
-\bibitem{B} J. Bra\v{c}i\v{c}, R. Drnov\v{s}ek, M. Kandi\'c, V. M\"uller and A. Peperko, \emph{Bounded spectral radii of rank-one perturbations and invariant subspaces}, \href{https://arxiv.org/abs/2612.04103v2}{arXiv:2612.04103v2}, 2026.
+\bibitem{B} J. Bra\v{c}i\v{c}, R. Drnov\v{s}ek, M. Kandi\'c, V. M\"uller, and A. Peperko, \emph{Bounded spectral radii of rank-one perturbations and invariant subspaces}, \href{https://arxiv.org/abs/2612.04103v2}{arXiv:2612.04103v2}, 2026.
 \bibitem{Claude} Claude and Anthropic, \emph{A counterexample to the invariant subspace problem on $\ell^2$}, \href{https://hexagonmath.org/2612.00240v1}{Hexagon 2612.00240v1}, 2026.
 \bibitem{K} Komorebi P., \emph{Counterexamples to the invariant subspace problem on $\ell^p$, $c_0$, $L^p(0,1)$, and $L^p(0,\infty)$}, \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/releases/tag/v1.1.1}{GitHub release v1.1.1}, December 8, 2026.
 \bibitem{Trad} P. Tradacete, \emph{A positive operator on $L^2[0,1]$ without nontrivial closed invariant subspaces}, \href{https://hexagonmath.org/2612.00658v1}{Hexagon 2612.00658v1}, 2026.
