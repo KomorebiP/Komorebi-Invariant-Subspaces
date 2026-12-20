@@ -5,6 +5,7 @@ import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Analysis.Convex.Birkhoff
@@ -89,4 +90,4 @@ def audit (env : Environment) (args : List String) : IO Unit := do
 set_option maxHeartbeats 0 in
 run_cmd do
   audit (← getEnv) ["Resolvent", "Spectral", "Branches", "Pencil",
-    "HalfSpaces", "Multiplicity", "Localization", "Assembly", "Similarity", "Placement", "Schedule", "Jets", "Divisor", "Scalar", "Shift", "Realization", "Gauge", "Pairing", "Reduction", "Descent", "Endpoint", "Separation", "Splitting", "TailWeights", "Orbit", "BlockRatio", "MatchingSpace", "BlockAction", "ShiftCyclic", "MatchingEndpoint", "PowerTests", "ChartTests", "ConjugatedPowers", "NormalizedTests", "FlagRecovery", "RowCorrection", "ProvisionalRows", "GradedJets", "ReciprocalProduct", "LogUpdate", "Prolongation", "InterpolatedRows", "CoupledPowers", "CutEstimates", "CutLimit", "InterpolationStep", "FirstCoupling", "KrylovCoupling", "OrbitSchedule", "PrefixCancellation", "DiagonalBounds", "UniformTails"]
+    "HalfSpaces", "Multiplicity", "Localization", "Assembly", "Similarity", "Placement", "Schedule", "Jets", "Divisor", "Scalar", "Shift", "Realization", "Gauge", "Pairing", "Reduction", "Descent", "Endpoint", "Separation", "Splitting", "TailWeights", "Orbit", "BlockRatio", "MatchingSpace", "BlockAction", "ShiftCyclic", "MatchingEndpoint", "PowerTests", "ChartTests", "ConjugatedPowers", "NormalizedTests", "FlagRecovery", "RowCorrection", "ProvisionalRows", "GradedJets", "ReciprocalProduct", "LogUpdate", "Prolongation", "InterpolatedRows", "CoupledPowers", "CutEstimates", "CutLimit", "InterpolationStep", "FirstCoupling", "KrylovCoupling", "OrbitSchedule", "PrefixCancellation", "DiagonalBounds", "UniformTails", "DiskFactors", "PrefixBounds", "CutPowers", "CutTranspose", "PhysicalTails", "InverseFormula", "BoundedInverse", "ComparisonIdentity", "ComparisonTail", "RowTransport", "PhysicalStep"]

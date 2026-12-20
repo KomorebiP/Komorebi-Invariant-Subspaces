@@ -100,7 +100,7 @@ For [separate_of_flags](lean/FlagRecovery.lean), take P equal to the paper's bas
 | First block, using U | less than L | C | C⁻¹ | C⁻¹P |
 | Last block, using V | at least L+d | (C⁻¹)ᵀ | Cᵀ | (P⁻¹C)ᵀ |
 
-These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The finite polynomial identities for C are checked below. Their operator versions and the quantitative bounds for the actual change of basis are still needed.
+These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The finite polynomial identities for C are checked below. The block estimates and both triangular identities are now proved in §4 of the companion. The resulting matrices still have to be converted to the two row factorizations used by FlagRecovery.
 
 ### The last column and the two tails
 
@@ -108,7 +108,25 @@ These are the intended substitutions. Lower block triangularity of C⁻¹P and P
 
 [DiagonalBounds](lean/DiagonalBounds.lean) assumes nonvanishing on the closed disk of radius R and a common boundary bound B for the products and reciprocals. Each scalar is bounded by B/Rᵏ. A monomial estimate M(R/4)ᵏ on the evaluated powers therefore bounds each block by BM/4ᵏ. Every fixed row or column meets each distance at most once. Starting at distance L gives the bound (4/3)BM/4ᴸ. The two rectangular restrictions and the defect share this bound when H ≥ 2L. The full matrices use L = 0.
 
-[uniform_tails](lean/UniformTails.lean) chooses one length threshold for these three bounds in any complex normed algebra. Assume ‖aⁿ‖ ≤ M(R/8)ⁿ for the padded old operator and ‖u−a‖ ≤ R/(8M). The proof bounds ‖aᵏuⁿ‖ by M(R/8)ᵏ(R/4)ⁿ by induction on n. This permits noncommuting perturbations. Taking k = 0 supplies the estimate used above. For the normalization of the paper take R = δ/2. The result controls the sums of block norms, including the products of bounds needed in (4.5), uniformly in the dimension. It requires the prefix and power hypotheses and does not choose the diagonal.
+[uniform_tails](lean/UniformTails.lean) chooses one length threshold for these three bounds in any complex normed algebra. Assume ‖aⁿ‖ ≤ M(R/8)ⁿ for the padded old operator and ‖u−a‖ ≤ R/(8M). The proof bounds ‖aᵏuⁿ‖ by M(R/8)ᵏ(R/4)ⁿ by induction on n. This permits noncommuting perturbations. Taking k = 0 supplies the estimate used above. For the normalization of the paper take R = δ/2. The result controls the sums of block norms, including the products of bounds needed in (4.5), uniformly in the dimension. The following construction supplies the prefix and power hypotheses.
+
+### Choosing the diagonal and the block operators
+
+The code uses normalized entries σᵢ with end values −1/δ and 1/δ. [DiskFactors](lean/DiskFactors.lean) truncates the germ of exp(−log(1−(z/δ)²)/n) through degree L−1. The nth power of the copy cancels the two outer factors through this same degree. Cauchy estimates on the circle of radius 3δ/4 imply that on the smaller disk of radius δ/2 the copy differs from 1 by at most 12/n. For large n, it has no zeros on the disk of radius δ/τ. Factoring over ℂ and padding to length L gives the interior entries.
+
+[choose_diagonal](lean/PrefixBounds.lean) concatenates n copies between the signed endpoints. A complete copy and its reciprocal have norm at most exp(24/n) for n ≥ 24. A partial copy costs at most exp(1) and the two end factors together cost at most exp(2). The common bound exp(27) is fixed before L. This proof uses a larger constant than the manuscript. No optimization of the constant is required.
+
+[CutPowers](lean/CutPowers.lean) bounds every shift segment at an arbitrary positive geometric rate, absorbing the finitely many early weights into a single constant. It expands the powers of the actual truncated step in the orbit frame. [old_bound](lean/CutTranspose.lean) controls all admissible cuts, the padded operators and their finite bilinear transposes. [with_tails](lean/PhysicalTails.lean) uses the maximum of the two evaluated block norms and sums it in both directions. Its estimates include both rectangular restrictions and the normalized last column. The smallness threshold for the prolongation parameter is independent of the cut.
+
+### The inverse and the corrected row
+
+[InverseFormula](lean/InverseFormula.lean) treats G = C⁻¹V as a lower triangular matrix with a single polynomial g on its diagonal. The strictly lower part gI−G is nilpotent. A finite sum gives a polynomial numerator for the inverse, with denominator gᴰ and g(0) = 1. Evaluating the reciprocal at t uses exactly d terms since tᵈ = 0. The inverse works on both sides, and the proof also establishes the lower triangularity of V⁻¹C after substitution.
+
+[BoundedInverse](lean/BoundedInverse.lean) factors 1−gᴰ as Xu(X). First it bounds u(t) by a fixed K ≥ 1. Then it bounds the powers of t at rate 1/(2K). The resulting geometric series controls V(t)⁻¹ in both endpoint orientations uniformly in d. The choice of this bound follows the diagonal and precedes the provisional shift weights.
+
+[ComparisonIdentity](lean/ComparisonIdentity.lean) proves equality on every bounded input. Through index H the products of the initial weights cancel exactly and the comparison row equals the average of the outer rows of V(t) composed with χ. From H+1 through J the row vanishes. [ComparisonTail](lean/ComparisonTail.lean) gives a uniform geometric estimate for the remaining terms and chooses J before the old cut. [RowTransport](lean/RowTransport.lean) proves the row product law and transfers the summed errors through the inverse.
+
+[physical_step](lean/PhysicalStep.lean) makes the choices in a single construction. If C bounds the change of basis and its inverse and κ = ξ/(8C), the error is less than C(2κ+κ)+ξ/4 = 5ξ/8. This proves the third inequality in (4.2) for the block row measured by the sum of its functional norms. The starting vector is copied into the two outer blocks. Physical.moment verifies the series for every power with the transported row, Physical.old_moment identifies the unchanged coefficients and Physical.power proves the exact d-step identity on the image of the supported blocks.
 
 ### The provisional row errors
 
@@ -149,7 +167,7 @@ The polynomial called p in the logarithm argument is P−1. The function f is th
 
 In the finite coupling, H = D−1 and δ = β/32. The entries of σ in the code are the paper's diagonal entries divided by δ. The matrices A and W in the Krylov module are Z₀/δ and Z/δ. The verified defect has only one possible nonzero column, equal to the discarded iterate of A. The formula holds for every diagonal. It supplies no smallness estimate by itself.
 
-The functional in [Interpolation.realizes](lean/CoupledPowers.lean) is evaluated by a convergent series on the stated orbit. The conjugacy there is an algebraic equivalence of the full product of blocks. Applying the result to the particular bounded change of coordinates of Lemma 4.1 still requires its construction and norm estimates.
+The functional in [Interpolation.realizes](lean/CoupledPowers.lean) is evaluated by a convergent series on the stated orbit. The conjugacy there is an algebraic equivalence of the full product of blocks. Physical.moment now makes the specific substitution in Lemma 4.1 and sums the transported row against the conjugated orbit.
 
 ## Reading the hypotheses
 
@@ -167,7 +185,7 @@ The functional in [Interpolation.realizes](lean/CoupledPowers.lean) is evaluated
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. [OrbitSchedule](lean/OrbitSchedule.lean) supplies the seed, the orbit-coordinate transition and a scheduled run. To obtain the physical construction one must strengthen the stage data to retain the changes of basis and prove the lift to `DualCuts` for every resulting run. This includes the norm and moment bounds in `Cuts`, the transpose and row estimates, and the separation tests for paired vectors.
 
-1. Complete the quantitative matrix construction in §4. Choose the diagonal factors with the prefix bounds and cancellations. Prove the uniform power bound for the padded old cuts at each endpoint and apply uniform_tails to the actual block operators. Obtain the inverse and endpoint bounds for V(t), transfer the two restrictions in (4.5) to the recovery tests and verify (4.2) in common coordinates. This includes identifying the comparison rows through the truncation order with the transported old row and bounding the remaining comparison tail.
+1. Prove the first and second inequalities of (4.2) for the actual conjugated operator and its scaled dth power. Use the small outgoing weight and apply the block estimates in both endpoint norms. Flatten the blocks to construct the new admissible cuts, instantiate the flags and prove the finite tests in (4.4) for that operator. Carry the resulting change of basis through the iteration in common coordinates. The single-step row estimate and moment identities alone do not establish convergence of successive physical models.
 2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
@@ -177,7 +195,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 52-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. The conditional dual-pair theorem still requires the physical construction and lifts.
+The verification note on page 22 summarizes the 63-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. The conditional dual-pair theorem still requires the physical construction and lifts.
 
 ## Audit procedure
 

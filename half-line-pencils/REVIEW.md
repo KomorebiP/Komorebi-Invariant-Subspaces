@@ -2,7 +2,7 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 176b9d1ce994e1d1dcaa69c26fd4102709fb89c9e0d63bf0d67c590f699763be. PDF SHA-256 1ea483aa134099333ee150dadc70ace5afe7eb383ccd35a75dc07e211ca41e12.
+Current source SHA-256 7e3068c8c2d56bad2deebb269b6cb28ad52d7a06367f09fbcc16f31a97bf3580. PDF SHA-256 94232bd8aa9bd95e66275fae724851b8f193479fdce888e3102b34a85dc055a5.
 
 First illustrated source SHA-256 c90f66bd5dca61af376e2f4de4e17fe8cc9cfc946fc0e4824bb971738c8f9864. PDF SHA-256 bc20a5a6694baeb1e1bf1bdccf6981d60d88a317e04b210a3665c297de450fd5.
 
@@ -56,9 +56,9 @@ The first illustrated PDF was built with Tectonic and cached packages. The final
 
 The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
 
-## Audit of the 52-module companion
+## Audit of the 63-module companion
 
-I checked the correspondence with §§3–5 of the illustrated paper. I retained all 49 previously checked mathematical sources, compiled three additions and replayed all 52 together. The joint audit reports 2,421 local declarations, including 1,655 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed.
+I checked the correspondence with §§3–5 of the illustrated paper. I retained all 52 previously checked mathematical sources, compiled eleven additions and replayed all 63 together. The joint audit reports 2,757 local declarations, including 1,931 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed.
 
 | Obligation | Self-review result |
 |---|---|
@@ -72,8 +72,11 @@ I checked the correspondence with §§3–5 of the illustrated paper. I retained
 | Finite matrix identities | Passed. The last-column formula is for the normalized matrix. The constant slice uses H = D−1. The sign in the defect is A−W. |
 | Prolongation | Passed under the old cut hypotheses. The argument covers m = 1 and d = m+1. The comparison with the old row is uniform in all larger block sizes. |
 | Orbit iteration | Passed. Each transition records the new weights, row and exponent. The case of identically zero prescribed moments still includes the nonzero extra moment. |
-| Restricted matrices | Passed given the prefix bounds, cancellation and old power bound. The exponent in the normalized defect is H+1−i. The last column of the inverse restricted to rows 0 through L has distance at least L when H ≥ 2L. The perturbation proof does not assume commutation. |
-| Physical realization in Lemma 4.1 | Incomplete. The choice of the diagonal, application to the two endpoint spaces, control of V(t) and its inverse and comparison of successive stages in (4.2) remain. |
+| Restricted matrices | Passed with the constructed prefixes, cancellations and old power bound. The exponent in the normalized defect is H+1−i. The last column of the inverse restricted to rows 0 through L has distance at least L when H ≥ 2L. The perturbation proof does not assume commutation. |
+| Signed diagonal | Passed. The normalized endpoints are −1/δ and 1/δ. The prefix bound exp(27) controls both products and reciprocals and is independent of L. |
+| Powers and inverse | Passed. The d-step identity is on the specified supported blocks. The zero power is included in the uniform old power estimate. The transpose is bilinear. The inverse identities are two-sided. |
+| Row and moments | Passed for one physical step. The truncation is chosen before the cut. The transported difference costs less than 5ξ/8. The moments use the copied input and the same transported row. |
+| Physical realization in Lemma 4.1 | Incomplete. The first two inequalities in (4.2), admissibility of the new cuts, separation for the constructed operator and iteration in common coordinates remain. |
 | Simultaneous theorem | Incomplete. The construction and scale-compatible lifts for Reduction.Models are still missing. |
 
 The current PDF updates only the verification text on page 22. I checked that the other 21 rendered pages match the preceding illustrated edition pixel for pixel, and inspected the new closing page. I did not change the proofs or the figures. This is a self-review.
