@@ -4,7 +4,7 @@ import hashlib, os, subprocess, sys, tempfile, time
 
 base = Path(__file__).resolve().parent
 mods = ["Resolvent", "Spectral", "Branches", "Pencil", "HalfSpaces",
-        "Multiplicity", "Localization", "Assembly", "Similarity", "Placement", "Schedule", "Jets", "Divisor", "Scalar", "Shift", "Realization", "Gauge", "Pairing", "Reduction", "Descent", "Endpoint", "Separation", "Splitting", "TailWeights"]
+        "Multiplicity", "Localization", "Assembly", "Similarity", "Placement", "Schedule", "Jets", "Divisor", "Scalar", "Shift", "Realization", "Gauge", "Pairing", "Reduction", "Descent", "Endpoint", "Separation", "Splitting", "TailWeights", "Orbit", "BlockRatio", "MatchingSpace", "BlockAction", "ShiftCyclic", "MatchingEndpoint", "PowerTests", "ChartTests", "ConjugatedPowers", "NormalizedTests"]
 
 def run(args, cwd):
     print("+", " ".join(args), flush=True)

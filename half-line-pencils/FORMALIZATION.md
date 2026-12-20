@@ -51,6 +51,43 @@ The quantifier over compact coupling sets follows the subsequence choice. For ea
 | §4, separation | [Separation](lean/Separation.lean) · compact, converges, continuous_value, finite_tests | Prove compactness of the set of bounded sequence pairs with bounded matching cost and two visible blocks. For matrices with controlled tails, construct their pairings from finite sections. Pointwise positive tests then give a finite family and a single positive margin. |
 | §§4 and 6 | [Splitting](lean/Splitting.lean) · powers, divisible, evaluate, ideal, split | Bound powers uniformly near a compression. Construct the splitting polynomial in X²ℂ[X] and prove the perturbation estimate for two disjoint selected blocks, with constants independent of the matrix size. |
 
+## Weighted block shifts and separation
+
+The following declarations are in the TQ.Orbit and TQ.MatchSpace namespaces.
+
+| Paper | Lean source | Result |
+|---|---|---|
+| Lemma 3.1 | [Orbit](lean/Orbit.lean) · shrink, vanishes, kills_zero, block_small | A functional that annihilates the normalized columns from a given index onward vanishes on the corresponding coordinate tail. |
+| §3 | [BlockRatio](lean/BlockRatio.lean) · cubic, cross_bound, profile_small | Prove the cubic estimate in the smaller index, with arbitrary positive changes at finitely many boundaries, and decay across late boundaries. |
+| §3 | [MatchingSpace](lean/MatchingSpace.lean) · bound_iff, representation, trunc_limit | Realize the completion by finite coordinate tests. Identify its norm, recover the sequence and prove convergence of truncations. |
+| §3 | [BlockAction](lean/BlockAction.lean) · gamma_eq, build, Action.power, Action.smooth | Construct the shift, calculate all powers on coordinate vectors and show that one block of shifts takes finite-cost data into the completion. |
+| Lemma 3.1 | [ShiftCyclic](lean/ShiftCyclic.lean) · cyclic, adjusted | The polynomial orbit closure equals the coordinate tail. The delayed version needs only a finite matching bound. The weight hypothesis includes the output form of TailWeights.replace. |
+| §§2–4 | [MatchingEndpoint](lean/MatchingEndpoint.lean) · bound_sections, infinite_endpoint, pairing | Equate the two finite matching tests. Pass endpoint bounds to infinite matrices with convergent coordinate sums. Realize the bilinear pairing by a continuous functional. |
+| §4 | [PowerTests](lean/PowerTests.lean) · detected, continuous_response, finite_powers | A late nonzero row entry detects a power of degree at least the block length. Compactness gives a finite list with one positive margin. |
+| §4 | [ChartTests](lean/ChartTests.lean) · paired_bound, Recovers.visible, transported | Transport the matching bound through both changes of coordinates. Derive the required gap in the two supports from finite approximations of coordinate rows. |
+| §4 | [ConjugatedPowers](lean/ConjugatedPowers.lean) · power_model, absolute, response_model | Prove absolute summability of the double series and identify the test with the original bilinear pairing of the conjugated power. |
+| (4.4) | [NormalizedTests](lean/NormalizedTests.lean) · Contractive.endpoints, contract, separate | Produce a finite set of polynomials divisible by the required power of X. Each is a contraction for every matching bound and on both sequence endpoints. |
+
+### How the proof of Lemma 3.1 works
+
+Fix a nonzero bounded row w. A test is finitely supported and its moduli are bounded by distinct entries of |w|. A vector acts on every such test by the bilinear sum. Phases recover each finite matched sum. The closed span of the coordinate vectors in the bounded functions on the discrete test set is the completion. The space called **Ambient** is larger. The subspace **tail w 0** is the completion. The shift acts on the ambient space, and its restriction has the stated coordinate action.
+
+I used an annihilator argument in Lean. The paper uses a triangular inverse. For a starting index s, the normalized entries involve the ratio
+
+    R(n,k) = G(s+n+k) G(s) / (G(s+n) G(s+k)),
+
+where G is the product of boundary weights below the coordinate. A periodic diagonal change of scale handles jumps within a block. Jumps across a late boundary tend to zero for each fixed offset. The cubic estimate controls the remaining jumps. This gives a nonnegative majorant of the form w(k) + w(n) for the rescaled off-diagonal entries, where w here denotes an auxiliary summable sequence.
+
+For the normalized input u and scaled functional coefficients v, bound all finite sums of |u(j)| |v(n+j)| by C, uniformly in late n. The lemma **shrink** replaces C by 3C/4 on the same tail. Iteration forces every late coefficient to vanish. The diagonal then forces the earlier coefficients down to the starting index. Separation by a continuous functional on a closed quotient gives the closure equality. This proves the asserted orbit result without claiming a formal proof of the particular inverse constructed in the paper.
+
+### Exact inputs to the separation theorem
+
+In **separate**, p is the block length d of §4. The operator is P B U, where B is the forward shift, U P is the identity and V is the algebraic transpose of P. The three matrices have finite rows and uniform absolute row and column bounds. The lemma needs no conjugation of complex scalars in the row pairing. The two conditions **Recovers** ask for finite row combinations whose errors in the sum of absolute coefficients, multiplied by the input bound, are strictly below the visibility threshold.
+
+For the first observed block, the allowed rows of U have indices below the cut L. For the last observed block, the allowed rows of V have indices at least L+p. Thus some nonzero transformed input coordinate i and row coordinate j satisfy i+p ≤ j. The proof derives pointwise and uniform separation. It does not assume a nonzero tested moment. Empty admissible sets are allowed.
+
+To apply this theorem to the specific matrices in §4, take the coordinate cut L equal to the paper's block cut times d. One still has to build the matrices and verify the two finite row approximations. The intended head approximation is the row of the projection onto the first blocks along the transported tail. The late approximation is obtained by projecting a last-block coordinate into the transported later tail. The two estimates in (4.5) are the proposed error bounds. This identification is a remaining proof obligation.
+
 ## Reading the hypotheses
 
 **Stages.** B and f denote the lifted cut operators and rows on one realization E. A denotes the uncompressed models on a possibly different space. The structure requires Cauchy sequences B and f, agreement of each moment eventually with its cut evaluation, the model series identity, common bounds, sparse powers, entire normalized stages, growing control radii, circle lower bounds and one-step increment estimates. The proof produces T and φ by completeness. The extra moment at N + 1 prevents either factor from vanishing.
@@ -67,10 +104,9 @@ The quantifier over compact coupling sets follows the subsequence choice. For ea
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. It requires a starting state with the prescribed seed, [Schedule.Extension](lean/Schedule.lean) for the operator models, and a lift to `DualCuts` for every scheduled run starting there. The lift includes the norm and moment estimates in `Cuts`, the transpose and row estimates, and separation tests for the paired vectors.
 
-1. Prove the weighted block shift lemma of §3 in the matching-norm completion, including the triangular inverse on coordinate tails. The initial shift in [Shift](lean/Shift.lean) only supplies the one-block starting model.
-2. Construct the finite coupling and infinite row correction in §4. Verify the endpoint, power and determinant estimates for that extension. Derive the provisional row bounds, approximability by finite matrices and the pointwise polynomial separation that the finite subcover proof uses. [Placement](lean/Placement.lean) handles the analytic choice of the degree once the allowed polynomial update and parameters are available.
-3. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
-4. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
+1. Construct the finite coupling and infinite row correction in §4. Verify the endpoint, power and determinant estimates for that extension. Derive the provisional row bounds. Build the matrices P, U and V and prove both finite recovery estimates for [separate](lean/NormalizedTests.lean). The weighted shift lemma and the subsequent separation argument are proved. [Placement](lean/Placement.lean) handles the analytic choice of degree once the allowed polynomial update and parameters are available.
+2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
+3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
 ## How the finite estimates fit together
 
@@ -78,7 +114,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 24-module companion. The diagrams illustrate the written argument. The formal results and their hypotheses are unchanged.
+The verification note on page 22 summarizes the 34-module companion. Lemma 3.1 and the conditional proof of (4.4) are separate developments. They do not yet instantiate Reduction.Models.
 
 ## Audit procedure
 
