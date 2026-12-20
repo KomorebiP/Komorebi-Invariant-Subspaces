@@ -234,10 +234,10 @@ VisibilityCriterion.lean   68 lines   source digest matches kernel replay
 VisibleBlocks.lean   135 lines   source digest matches kernel replay
 WeightedDensity.lean   72 lines   source digest matches kernel replay
 WeightedHilbert.lean   66 lines   source digest matches kernel replay
-215 mathematical sources unchanged from a307de32. Joint replay of all 236 modules passed.
-All pages through the last proof render identically to a307de32. Bibliography unchanged.
+All 236 mathematical sources and the joint kernel replay log are unchanged from aa679e1a.
+Proofread the manuscript and captions. The 973 inline expressions, 51 displays, 12 drawings, references, citations, and bibliography match aa679e1a.
 12 vector figures across 9 sections. Each figure link resolves on the page of its reference.
-Checked the finite pairing, reciprocal disk, comparison radii, visits and descent averages.
+All TeX commands match the preceding source in order.
 All 22 pages rendered for self-review.
 33 LaTeX labels   32 referenced labels   6 cited bibliography items
 Resolved references and citations. Final TeX pass has no missing characters, box or LaTeX warnings.

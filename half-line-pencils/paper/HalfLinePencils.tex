@@ -61,10 +61,10 @@ on the half-line}
 We construct one quasinilpotent operator on the half-line that acts
 consistently on every fully symmetric Banach function space. Every
 nonzero vector is cyclic for the integral duality, with norm cyclicity
-when the norm is order continuous. For a prescribed rank-one map with
+when the norm is order continuous. Given a rank-one map with
 both factors in $L^1\cap L^\infty$, we prescribe the nonzero spectrum
-after perturbation, its algebraic multiplicities and finitely many
-moments. At every other nonzero coupling we obtain arbitrarily large
+after perturbation, its algebraic multiplicities, and finitely many
+moments. At every other nonzero coupling, we obtain arbitrarily large
 clusters of simple eigenvalues along a common subsequence of prescribed
 disks approaching zero. The resulting eigenspaces yield a common
 family of hyperinvariant half-spaces. The proof combines the determinant construction
@@ -78,7 +78,7 @@ Suppose that a rank-one perturbation of a quasinilpotent operator is
 again quasinilpotent. Must the original operator have a nontrivial
 closed invariant subspace? This is Tcaciuc's second question
 \cite[\S4]{tc}. Kmita and Lizama \cite[Theorem A]{kl} answer it
-negatively on a complex separable infinite-dimensional Hilbert space.
+negatively on a complex, separable, infinite-dimensional Hilbert space.
 We ask how much of their spectral prescription can be realized by a
 single operator as the ambient norm varies.
 
@@ -89,8 +89,8 @@ $\pa{x}{y}=\int xy$ for the bilinear pairing. We use $e\otimes g$
 for $x\mapsto e\pa{x}{g}$. An operator on $\sumspace$ is called
 consistent when its bounded actions on the two endpoints agree on
 their intersection. Transposes are taken for the bilinear pairing.
-A multiset $\Lambda$ in $\C\setminus\{0\}$ is admissible if for every
-$r>0$ it has only finitely many entries of modulus at least $r$.
+A multiset $\Lambda$ in $\C\setminus\{0\}$ is admissible if, for every
+$r>0$, it has only finitely many entries of modulus at least $r$.
 
 The basic tension is visible already for a single projection $F$.
 We want $T+F$ to have no nonzero spectrum, yet $T+\alpha F$ should
@@ -105,14 +105,14 @@ Fix nonzero $e,g\in\capspace$, put $F=e\otimes g$, and prescribe an
 admissible multiset $\Lambda$ and $c_1,\ldots,c_N\in\C$, $N\ge0$.
 There is a consistent operator $T$ with a consistent transpose such
 that $\pa{T^je}{g}=c_j$ for $1\le j\le N$. On every fully symmetric
-Banach function space $X$ the following conclusions hold.
+Banach function space $X$, the following conclusions hold.
 \begin{enumerate}
 \item $\sigma_X(T)=\{0\}$. The spectrum of $T+F$ consists of zero
 and the entries of $\Lambda$. Each nonzero point has geometric
 multiplicity one and algebraic multiplicity given by $\Lambda$.
 \item For each $x\in X\setminus\{0\}$ and $k\ge0$, the span of
 $\{T^j x:j\ge k\}$ is dense for $\sigma(X,X')$. The same assertion
-holds for $T^\top$ on $X$. If $X$ has order-continuous norm, both
+holds for $T^\top$ on $X$. If $X$ has an order-continuous norm, both
 assertions hold in norm.
 \item For each $\alpha\in\C\setminus\{0,1\}$, the operator
 $T+\alpha F$ has infinitely many algebraically simple nonzero
@@ -126,9 +126,9 @@ countable list of additional requests, fixed before we construct $T$.
 \begin{theorem}\label{clusters}
 In Theorem~\ref{main}, prescribe countably many sequences
 $(U_{l,j},q_{l,j})_{j\ge1}$. Each $U_{l,j}$ is a nonempty open disk
-whose closure avoids zero, $\sup_{w\in U_{l,j}}|w|\to0$ as
-$j\to\infty$ for fixed $l$, and $q_{l,j}$ is a positive integer.
-For each $l$ we can select a subsequence $j_1<j_2<\cdots$ such that
+whose closure avoids zero. We assume that $\sup_{w\in U_{l,j}}|w|\to0$ as
+$j\to\infty$ for fixed $l$ and that $q_{l,j}$ is a positive integer.
+For each $l$, we can select a subsequence $j_1<j_2<\cdots$ such that
 for each compact $K\subset\C\setminus\{0,1\}$, all sufficiently large
 $n$ satisfy
 \[
@@ -168,46 +168,46 @@ single sector.
 \end{tikzpicture}
 \caption{Three selected disks approaching zero in a sector $V$.
 For one fixed coupling, the dots illustrate lower bounds of six,
-three and two simple eigenvalues, read from right to left. The disks
+three, and two simple eigenvalues, read from right to left. The disks
 are chosen before the coupling.}\label{fig:sector}
 \end{figure}
 % End figure sector
 
 \begin{corollary}\label{gauge}
 For any countable family of positive nondecreasing functions
-$b:(0,\infty)\to(0,\infty)$ we can in addition arrange that
+$b:(0,\infty)\to(0,\infty)$, we can also arrange that
 \[
  \sum_{\substack{\lambda\in V\\
  \lambda\ \mathrm{simple\ for}\ T+\alpha F}} b(|\lambda|)=\infty
 \]
 for every such $b$, every open sector $V$ with vertex zero, and
-every $\alpha\ne0,1$. In particular we can obtain divergence for every
+every $\alpha\ne0,1$. In particular, we can obtain divergence for every
 power $b(t)=t^p$, $p>0$.
 \end{corollary}
 \begin{proof}
 Add a sequence for every pair consisting of a gauge and a sector
-from a countable angular base. Take pairwise disjoint disks in that
-sector approaching zero, and in each disk $U$ request at least
+from a countable angular base. Choose pairwise disjoint disks that approach zero
+within that sector. In each disk $U$, request at least
 $\lceil1/b(\inf_{w\in U}|w|)\rceil$ points. Each selected disk
 contributes at least one. Include all positive integer powers and
 compare on $(0,1)$.
 \end{proof}
 
-For the empty multiset the same pair answers Question 2 negatively
-on every $L^p$, $1\le p<\infty$. At $L^\infty$ the density in the
+For the empty multiset, the same pair answers Question 2 negatively
+on every $L^p$, $1\le p<\infty$. On $L^\infty$, the density in the
 theorem is weak-star. The case $e=g=\one_{[0,1)}$ gives the familiar
 projection onto the constants on the first unit interval, extended
-by zero. Replacing $g$ by $\one_{[1,2)}$ gives $F^2=0$. In this case
+by zero. Replacing $g$ by $\one_{[1,2)}$ gives $F^2=0$. In this case,
 one can prescribe the first nonzero return $FT^kF=F$ at any $k\ge1$
 by setting $c_j=0$ for $1\le j<k$ and $c_k=1$.
 
 \slot{Relation to earlier constructions}
 Kmita and Lizama prove the Hilbert-space prescription and divergence
 for simple eigenvalues in \cite[Theorem A and \S8]{kl}. We use their infinite shift
-models, finite coupling and logarithmic correction. The splitting
+models, finite coupling, and logarithmic correction. The splitting
 polynomials go back to \cite[\S3]{claude}. We prove estimates in the
 two endpoint norms and adapt the half-line embedding of \cite[\S5]{half}.
-For the averaging argument we use the rearrangement test of \cite{ut}
+For the averaging argument, we use the rearrangement test of \cite{ut}
 as developed in \cite[\S\S2--3]{full}. A local
 change of variable in the last logarithmic correction allows us to
 count simple eigenvalues inside the prescribed disks. This argument
@@ -216,8 +216,8 @@ uses only a local logarithm of the factor carrying $\Lambda$.
 \slot{Why the rate of decay matters}
 The bound $\nn{T^k}\le e^{-k^3}$ in a fast-decay construction such as
 \cite{half} would make $1-z\varphi((I-zT)^{-1}x)$ entire of order zero.
-Indeed on $|z|=r>1$ the $k$th term of the resolvent series is bounded by
-$\exp(-k^3/2+C(\log r)^{3/2})$ by maximizing $t\log r-t^3/2$.
+Indeed, on $|z|=r>1$, the $k$th term of the resolvent series is bounded by
+$\exp(-k^3/2+C(\log r)^{3/2})$, as we see by maximizing $t\log r-t^3/2$.
 A zero-free determinant would be constant by Hadamard factorization.
 All moments would vanish, contradicting norm cyclicity for nonzero
 $x,\varphi$. We will control powers at a sparse sequence of indices.
@@ -232,7 +232,7 @@ where stars mean decreasing rearrangements of moduli. Matrices use the
 larger of the absolute row and column sum bounds. On sequences, $J$
 is a sum, equivalently the supremum of all finite matched sums
 $\sum_i|x_{a_i}y_{b_i}|$ with no repetition on either side. This follows by
-sorting finite samples and taking suprema. In particular the sequence
+sorting finite samples and taking suprema. In particular, the sequence
 functional is lower semicontinuous for coordinate convergence.
 % Figure matching
 The finite calculation in Figure~\ref{fig:matching} illustrates why we
@@ -266,32 +266,32 @@ For a consistent endpoint contraction $B$ on $L^1+L^\infty$,
  \int_0^t(Bx)^*\le\int_0^t x^*,\qquad
  J(Bx,y)\le J(x,y),\qquad |\pa{Bx}y|\le J(x,y).
 \end{equation}
-Indeed the first integral for $x$ equals
+Indeed, the first integral for $x$ equals
 $\inf_{x=a+b}(\nn a_1+t\nn b_\infty)$ by clipping at $x^*(t)$.
-Apply this to each decomposition. Layer cake for $y^*$ gives the second
-inequality and Hardy--Littlewood gives the third. The same proof works for
+Apply this to each decomposition. The layer-cake formula for $y^*$ gives the second
+inequality, and the Hardy--Littlewood inequality gives the third. The same proof works for
 counting measure. We use the usual fully symmetric spaces
 $L^1\cap L^\infty\hookrightarrow X\hookrightarrow L^1+L^\infty$ in which
 the first inequality forces $\nn{Bx}_X\le\nn x_X$.
 
 We give $X'$ the norm $\sup_{\nn v_X\le1}\int|vy|$ at $y$ and
 include precisely the measurable functions for which it is finite.
-If $x\in X$, $y\in X'$, then $J(x,y)\le\nn x_X\nn y_{X'}$.
-For detail, approximate $x^*,y^*$ from below on bounded intervals by
-decreasing step functions on a common equal mesh. For the second step
-function choose nested sets in the original space having the corresponding
+If $x\in X$ and $y\in X'$, then $J(x,y)\le\nn x_X\nn y_{X'}$.
+To see this, approximate $x^*,y^*$ from below on bounded intervals by
+decreasing step functions on a common uniform mesh. For the second step
+function, choose nested sets in the original space having the corresponding
 cumulative measures and attaining the indicated lower heights of $|y|$
-up to an arbitrarily small loss. Choose in order of decreasing height,
-using nonatomicity to fill ties. On successive differences put the heights
+up to an arbitrarily small loss. Choose the sets in order of decreasing height,
+using nonatomicity to fill ties. On successive differences, put the heights
 of the first step function. This test has norm at most $\nn x_X$.
-Pass to the limit. Also $y\in L^1+L^\infty$ by testing indicators of
-measure one. When $X$ has order-continuous norm, $X^*=X'$ under this
-pairing. Indeed a functional restricted to indicators on each finite
-interval defines an absolutely continuous countably additive measure
-of finite variation by order continuity and testing finite partitions
+Pass to the limit. Testing indicators of sets of measure one also gives
+$y\in L^1+L^\infty$. When $X$ has an order-continuous norm, $X^*=X'$ under this
+pairing. Indeed, on each finite interval, a functional restricted to indicators
+defines an absolutely continuous, countably additive measure
+of finite variation by order continuity and by testing finite partitions
 with phases. Its compatible Radon--Nikodym densities represent it on
-simple functions. Truncation, approximation by simple functions and
-testing phases give the associate bound and the representation on $X$.
+simple functions. Truncation, approximation by simple functions, and
+tests with phases give the associate bound and the representation on $X$.
 
 \slot{Aim of the construction}
 Matrices acting on sequence spaces below have uniformly bounded
@@ -307,10 +307,10 @@ Fix an integer block size $p\ge1$. Write $f_i$ for the
 coordinate vectors, $i\ge0$. Use the forward shift $Bf_i=\gamma_i f_{i+1}$
 of \cite[\S4]{kl}, with internal weights one and weights
 $\lambda_j=b a_j\exp(4/(j+1))$ at $i=jp+p-1$, except for finitely
-many replacements by arbitrary positive weights. Here $b>0$ and $a_j\downarrow0$ with
+many replacements by arbitrary positive weights. Here $b>0$, and $a_j\downarrow0$ with
 $a_j\ge1/(j+1)$. Write $\Gamma(i,k)=\prod_{r<k}\gamma_{i+r}$.
 The power $B^p$ is approximable in endpoint norm by finite matrices,
-since its weights tend to zero. Also $\sn{B^k}^{1/k}\to0$ by taking
+since its weights tend to zero. We obtain $\sn{B^k}^{1/k}\to0$ by taking
 successive products of the weights of $B^p$.
 % Figure shift
 Figure~\ref{fig:shift} tracks one coordinate through two successive
@@ -343,15 +343,15 @@ Only the boundary weight contributes to the product.}\label{fig:shift}
 % End figure shift
 
 \begin{lemma}\label{shift}
-For a nonzero bounded sequence $w$ let $E_w$ be the completion of the
-finite sequences for $\nn v_w=J(v,w)$. If $v\in E_w$ has first nonzero
-coordinate $s$, its polynomial orbit under $B$ spans densely in the
+For a nonzero bounded sequence $w$, let $E_w$ be the completion of the
+finite sequences under the norm $\nn v_w=J(v,w)$. If $v\in E_w$ has first nonzero
+coordinate $s$, its polynomial orbit under $B$ has dense span in the
 coordinate tail starting at $s$. If $J(v,w)<\infty$ for a bounded sequence
 $v$ outside this completion, $B^p v$ still belongs to $E_w$.
 \end{lemma}
 \begin{proof}
 The triangle inequality follows by taking suprema over finite matchings.
-The norm controls $\nn v_\infty\nn w_\infty$ and the completion embeds
+The norm controls $\nn v_\infty\nn w_\infty$, and the completion embeds
 in $c_0$ since finite truncations are contractions converging strongly
 to the identity there. All endpoint estimates pass to this norm by
 \eqref{ep}. Finite matrix approximation gives the last assertion.
@@ -364,15 +364,15 @@ $B^nv/\Gamma(s,n)$ has diagonal one and entries below it
        =\frac{\Gamma(s+k,n)}{\Gamma(s,n)}
        \le C_s(1+\min(n,k))^{-3}.
 \]
-For the bound suppose $n\ge k$, set $u=\lfloor s/p\rfloor$,
-$r=\lfloor k/p\rfloor$. The first $r$ numerator boundary factors have
+For the bound, suppose $n\ge k$ and set $u=\lfloor s/p\rfloor$
+and $r=\lfloor k/p\rfloor$. The first $r$ numerator boundary factors have
 indices shifted by at least $r$ from the denominator indices $u,\ldots,u+r-1$.
-Monotonicity cancels the $a_j$ at cost at most one. The shifted sum of
-reciprocals is at most one and the unshifted sum is at least
+Monotonicity cancels the $a_j$ at a cost of at most one. The shifted sum of
+reciprocals is at most one, and the unshifted sum is at least
 $\log(1+r/(u+1))$. The possible extra denominator costs $O_s(1+r)$.
 Finite changes cost a constant. This proves the bound as in \cite[Lemma 4.1]{kl}.
 
-For $k>n$ the norm of column $n$ of this part is at most
+For $k>n$, the norm of column $n$ of this part is at most
 $C_s(1+n)^{-3}\nn v_w$ by symmetry. Coordinate evaluation costs at most
 $1/\nn w_\infty$, so this part is a norm limit of finite-column operators.
 For $1\le k\le n$, the $k$th subdiagonal has norm at most
@@ -381,7 +381,7 @@ on each fixed subdiagonal tend to zero. They give a norm limit of
 finite matrices after summation. What remains off the diagonal acts
 strictly within the original blocks, so its $p$th power is zero.
 
-Thus on sufficiently late coordinate tails the matrix is an invertible
+Thus, on sufficiently late coordinate tails, the matrix is an invertible
 unit block triangular part plus an arbitrarily small error. The inverse
 of that part is bounded uniformly by its finite geometric series.
 The initial finite triangular matrix also has diagonal one. Solving
@@ -393,7 +393,7 @@ starting at $s$. Finite sequences are dense by definition, proving the claim.
 A model $(A,e,\psi)$ uses the shift above with $A=UBU^{-1}$, $e=Uf_0$,
 $\psi$ a row in $\ell^1$, and $U,U^{-1}$ matrices of finite endpoint
 norm preserving the head and tail at all sufficiently large cuts that
-are multiples of $p$. At such a cut $m$, $a_m$ is the first $m$ by $m$
+are multiples of $p$. At such a cut $m$, $a_m$ is the leading $m$-by-$m$
 compression. The complementary tail is $A$-invariant, so compression
 respects polynomials. The model determinant is
 \[
@@ -405,11 +405,11 @@ Put $c_0=\pa{e}{g}$ for the prescribed factors of Theorem~\ref{main}
 and adjoin $c_{N+1}=1$ to ensure a nonzero row, even when all prescribed
 moments vanish. Until the similarity argument at the end, the letters
 $e,g$ will denote constructed factors with this same pairing.
-By the Weierstrass product theorem take an entire $\Omega$ with
-$\Omega(0)=1$ and zeros exactly the reciprocals of $\Lambda$ with
+By the Weierstrass product theorem, choose an entire function $\Omega$ with
+$\Omega(0)=1$. Its zeros are the reciprocals of the entries of $\Lambda$, with
 their multiplicities. Take $\Omega=1$ for the empty multiset.
 Require $G=\Omega\exp u$ for a nonconstant polynomial $u$ with $u(0)=0$.
-Start with $p=1$, $U=I$ and $G_0=\Omega\exp u_0$, where
+Start with $p=1$, $U=I$, and $G_0=\Omega\exp u_0$, where
 \[
  u_0(z)=
  \left[\log\frac{1-\sum_{i=0}^{N+1}c_i z^{i+1}}{\Omega(z)}
@@ -418,39 +418,39 @@ Start with $p=1$, $U=I$ and $G_0=\Omega\exp u_0$, where
 The brackets mean the Taylor polynomial of the logarithm with value
 zero at zero. Thus $m_i=c_i$ for $0\le i\le N+1$.
 
-For any nonnegative $\omega_j$ with $\omega_j^{1/j}\to0$ put
+For any nonnegative $\omega_j$ with $\omega_j^{1/j}\to0$, put
 \begin{equation}\label{weight}
  a_j=\max\big\{(j+1)^{-1},\,\sup_{i\ge\max(1,j)}\omega_i^{1/(2i)}\big\}.
 \end{equation}
-For $\omega_i=|m_i|$ use these weights with $b=1$. Then
+For $\omega_i=|m_i|$, use these weights with $b=1$. Then
 $\psi(f_i)=m_i/\Gamma(0,i)$ is summable since its modulus is at most
 $a_i^i$ for $i\ge1$.
 
 \begin{lemma}\label{ext}
 Fix $0<\xi<1$, $0<b_*<B_*$, and a model. For arbitrarily large admissible
-$m$ there is a new model $(S,he,\widetilde\psi)$ on blocks of size $d>m$,
-with distinguished positions $0,D-1$, $D\ge3$. Here
-$hu=[u]_0+[u]_{D-1}$, $h^\flat v=(v_0+v_{D-1})/2$, with old vectors
-padded by zeros. Write $\widehat a=I\otimes(a_m\oplus0_{d-m})$,
-$\Sigma=Q_{D-1}-Q_0$ for the difference of position projections.
-For some $\epsilon>0$ we have
+$m$, a new model $(S,he,\widetilde\psi)$ exists on blocks of size $d>m$
+with distinguished positions $0,D-1$, where $D\ge3$. Set
+$hu=[u]_0+[u]_{D-1}$ and $h^\flat v=(v_0+v_{D-1})/2$, with old vectors
+padded by zeros. Write $\widehat a=I\otimes(a_m\oplus0_{d-m})$ and
+$\Sigma=Q_{D-1}-Q_0$ for the difference of the position projections.
+For some $\epsilon>0$, we have
 \begin{equation}\label{est}
  \sn{S-\widehat a}<\xi,\quad
  \sn{S^d/\epsilon-\Sigma\widehat a}<\xi,\quad
  \nn{\widetilde\psi-\psi_m^0 h^\flat}_1<\xi ,
 \end{equation}
-where $\psi_m^0$ is the old row cut and padded. All moments through index $N+1$
+where $\psi_m^0$ is the old row after truncation and padding. All moments through index $N+1$
 are unchanged. The increment of the exponent is
 \begin{equation}\label{increment}
  u_{\rm new}(z)-u(z)=\Xi(z^{-1},\eta(\rho z)^d),
  \qquad \Xi(s,v)=\sum_{j=1}^{J_0}B_j(s)v^j ,
 \end{equation}
 where $\Xi$ is a nonzero polynomial. We may impose any positive
-upper bound on $\rho$. After $\Xi$ and the positive parameters
-$\rho,m,\eta$ are fixed, every sufficiently large integer $d$ is
-available. All multiples of $d$ at least $Dd$ are admissible.
-A finite family $\mathcal R\subset z^d\C[z]$, with
-$\sn{q(S)}\le1$ for $q\in\mathcal R$, and $\mu>0$ satisfy
+upper bound on $\rho$. Once $\Xi$ and the positive parameters
+$\rho,m,\eta$ are fixed, any sufficiently large integer $d$ works.
+Every multiple of $d$ at least $Dd$ is admissible.
+For some finite family $\mathcal R\subset z^d\C[z]$ with
+$\sn{q(S)}\le1$ for $q\in\mathcal R$ and some $\mu>0$, we have
 \begin{equation}\label{sep}
  \max_{q\in\mathcal R}\re\pa{q(S)v}w\ge\mu
 \end{equation}
@@ -500,49 +500,49 @@ on the old coordinates.}\label{fig:copies}
 % End figure copies
 
 \slot{A finite coupling}
-Write $a_0=a_m\oplus0_{d-m}$ temporarily. For any $u>0$ a sufficiently
+Write $a_0=a_m\oplus0_{d-m}$ temporarily. For any $u>0$, a sufficiently
 small bound on $\sn{t-a_0}$ gives $\sn{t^k}\le C_u u^k$, uniformly in
-$m,d$. Indeed choose $k_0$ with $\sn{A^{k_0}}<u^{k_0}/2$, compress,
-telescope the perturbation and divide $k$ by $k_0$. Thus a fixed matrix
+$m,d$. Indeed, choose $k_0$ with $\sn{A^{k_0}}<u^{k_0}/2$, compress,
+telescope the perturbation, and divide $k$ by $k_0$. Thus a fixed matrix
 power series analytic near zero can be evaluated at $t$ with uniform
 bounds by absolute convergence.
 
-Take $0<\beta<\xi/32$, $\delta=\beta/32$ and $L\ge3$ large. Put
+Take $0<\beta<\xi/32$, $\delta=\beta/32$, and a large $L\ge3$. Put
 $\tau=\min(1/L,\delta/(1+\sn A))$. As in \cite[Lemma 5.1]{kl},
-choose $\sigma_0=-1$, $\sigma_{D-1}=1$, $D\ge3L+3$, with interior moduli
+choose $\sigma_0=-1$, $\sigma_{D-1}=1$, and $D\ge3L+3$, with interior moduli
 at most $\tau$, so that $\prod_{i<D}(1-\sigma_i z)=1+O(z^L)$ and all prefix
 products and their reciprocals are bounded by an absolute constant
-$C_*$ on $|z|\le1/2$. Indeed take an integer $\nu>2L\tau^{-L}$ and insert $\nu$
+$C_*$ on $|z|\le1/2$. Indeed, take an integer $\nu>2L\tau^{-L}$ and insert $\nu$
 copies of the factors of the Taylor polynomial of $(1-z^2)^{-1/\nu}$
 through degree $L-1$, padding with zeros. Nonconstant coefficients
 are at most $1/\nu$. The sum of the moduli of the nonconstant terms
 is at most $L\tau^{-L}/\nu<1/2$ on $|z|\le1/\tau$, so the roots lie
-outside that disk. On $|z|\le1/2$ a complete copy differs from one
+outside that disk. On $|z|\le1/2$, a complete copy differs from one
 by at most $1/\nu$. A partial copy has at most $L$ factors, each
 within $1/(2L)$ of one. These bounds control products and reciprocals
 uniformly in $L$ and $\nu$.
 
-For the forward $D$-shift $J_D$ set
+For the forward $D$-shift $J_D$, set
 \[
  Z_0(s)=s\operatorname{diag}(\sigma_i)+\delta J_D,\quad
  C(s)f_j=\delta^{-j}Z_0(s)^jf_0,\quad Z=C\delta J_DC^{-1}.
 \]
-Here $C$ is unit upper triangular. At entry $(i,j)$ for $k=j-i\ge0$,
-$C,C^{-1}$ have entries $(s/\delta)^k$ times the $z^k$ coefficients of
-$\prod_{a\le i}(1-\sigma_a z)^{-1}$ and $\prod_{a<j}(1-\sigma_a z)$ respectively.
+Here $C$ is unit upper triangular. At position $(i,j)$, where $k=j-i\ge0$,
+the entries of $C,C^{-1}$ are $(s/\delta)^k$ times the $z^k$ coefficients of
+$\prod_{a\le i}(1-\sigma_a z)^{-1}$ and $\prod_{a<j}(1-\sigma_a z)$, respectively.
 These follow by enumerating the diagonal moves and expanding
 $\prod_{a<j}(Z_0-s\sigma_aI)f_0=\delta^j f_j$.
-After substitution the $k$th diagonal of either matrix has endpoint
+After substitution, the $k$th diagonal of either matrix has endpoint
 norm at most $C_* C_{\delta/8}4^{-k}$, since each row and column
 meets at most one block of a fixed diagonal.
 Only the last column of $Z-Z_0$ can be nonzero. Its entry at $D-k$
 is $-\delta(s/\delta)^k$ times the $z^k$ coefficient of
-$\prod_{a\le D-k}(1-\sigma_a z)^{-1}$. For $1\le k<L$ this series
+$\prod_{a\le D-k}(1-\sigma_a z)^{-1}$. For $1\le k<L$, this series
 agrees through degree $k$ with the product of the omitted $k-1$
 factors. Its coefficient at degree $k$ vanishes, leaving a summable tail.
 
 Extend $C(t)$ by the identity on positions beyond the first $D$.
-Take $L$ large, then $\sn{t-a_0}$ small, so $\sn{Z(t)-Z_0(t)}<\delta$ and
+First take $L$ large and then take $\sn{t-a_0}$ small, so $\sn{Z(t)-Z_0(t)}<\delta$ and
 \begin{equation}\label{tails}
  \sn{Q_0C(t)Q_{\ge L}}\sn{C(t)^{-1}},
  \quad\sn{C(t)}\sn{Q_{<L+1}C(t)^{-1}Q_{D-1}}
@@ -552,32 +552,32 @@ Both restricted diagonals start at distances tending to infinity with $L$.
 Set $h_0=f_0+f_{D-1}$ and $V(s)f_j=\delta^{-j}Z(s)^jh_0$ on the
 first $D$ positions. As $V(0)$ is unit lower triangular, $V(t)$ and
 its inverse have endpoint norms bounded by a fixed $C_V\ge1$.
-Extend by identity. On the first $D$ positions $C^{-1}V$ commutes with
+Extend by the identity. On the first $D$ positions, $C^{-1}V$ commutes with
 $J_D$ and is lower triangular, as is its inverse. Thus $V(t)$ and
 $C(t)$ carry each position tail onto the same subspace.
 
 Let $Wf_j=w_j f_{j+1}$ have weights $\delta$ up to $j=D-2$,
-$0<w_{D-1}=b_0<\beta/C_V$ and $0<w_j\le\beta$ afterwards.
+$0<w_{D-1}=b_0<\beta/C_V$, and $0<w_j\le\beta$ afterwards.
 Then $Y=V(t)(W\otimes I)V(t)^{-1}$ differs from $\Sigma\widehat a$
-by less than $\xi$ in endpoint norm. Its first square block is $Z(t)$,
-the outgoing block costs at most $b_0 C_V$ and the tail costs at most
+by less than $\xi$ in endpoint norm. Its first square block is $Z(t)$.
+The outgoing block costs at most $b_0 C_V$, and the tail costs at most
 $\beta$. Inside, the cost is at most $3\delta+\sn{t-a_0}$.
 
 \slot{Preserving the prescribed zero divisor}
 Set $p_j(s)=h^\flat Z(s)^j h_0$ for $j<D$ and zero thereafter, where
-on scalar positions $h^\flat$ averages the two end coordinates.
+$h^\flat$ averages the two end coordinates in the scalar case.
 The polynomial $P(s,v)=\sum p_j(s)v^j$ has
 $P(0,v)=1+(\delta v)^{D-1}/2$. Choose $R>0$ so $|P-1|<1/2$
-for $|s|\le R$, $|v|\le4/\beta$.
+for $|s|\le R$ and $|v|\le4/\beta$.
 Let $\Xi$ truncate $\log P$ in $v$ through order $J_0\ge D$. Write
 \[
  \exp\Xi(s,v)=\sum_{j\ge0}P_j(s)v^j,\qquad
  P_j(s)=\sum_k P_{jk}s^k .
 \]
-Then $P_j=p_j$ for $j\le J_0$ and all degrees in $s$ at $v^j$ are
+Then $P_j=p_j$ for $j\le J_0$, and all degrees in $s$ at $v^j$ are
 at most $aj$ for $a=\max(1,\deg Z)$. This follows by multiplying
-series, also for $\Xi$. Since $B_{D-1}(0)=\delta^{D-1}/2$, the increment in \eqref{increment} is nontrivial for large $d$. Uniform convergence bounds for the truncations
-on $|v|\le2/\beta$, Cauchy's inequalities and the power estimate for
+series. The same argument applies to $\Xi$. Since $B_{D-1}(0)=\delta^{D-1}/2$, the increment in \eqref{increment} is nontrivial for large $d$. Uniform convergence bounds for the truncations
+on $|v|\le2/\beta$, Cauchy's inequalities, and the power estimate for
 $u=R/2$ give
 \[
  |P_{jk}|\le C_1(\beta/2)^j R^{-k},\qquad
@@ -599,9 +599,9 @@ $b_{m-1}$ on the initial orbit basis up to that index. Then
 \]
 on admissible cuts. Prolong $a_m$ to $t$ by adding the map
 $\rho l_m/\nn{l_m}_1$ into the first new coordinate, shifting through
-the new coordinates with weight $\rho$ and killing the last.
-Thus $\sn{t-a_0}\le\rho$, $t^d=0$. For $i<m$ we have $t^ie=b_i$,
-and from $i=m$ to $d-1$ the successive new coordinates have factors
+the new coordinates with weight $\rho$, and killing the last.
+Thus $\sn{t-a_0}\le\rho$, and $t^d=0$. For $i<m$, we have $t^ie=b_i$,
+and from $i=m$ to $d-1$, the successive new coordinates have factors
 $\rho^{i-m+1}/\nn{l_m}_1$. Let $\chi(t^ie)=m_i$ on this basis. Then
 \[
  \nn{\chi-\psi_m^0}_1\le
@@ -614,7 +614,7 @@ row $f$ on the new block, uniformly in $d$,
  \nn f_1\le C_m\sum_{i<d}\rho^{-i}|f(t^ie)|.
 \end{equation}
 
-With $\ell_d$ the last orbit coordinate row and $\epsilon=\eta\rho^d$, put
+Let $\ell_d$ be the last orbit coordinate row. With $\epsilon=\eta\rho^d$, put
 \[
  B_t=I\otimes t+\epsilon W\otimes(e\otimes\ell_d),\qquad
  S=V(t)B_tV(t)^{-1}.
@@ -627,12 +627,12 @@ that this inequality and $\eta\beta<1$ both hold.
 Here $V(t)$ commutes with $I\otimes t$, and \eqref{coordinate}
 controls the row norm of $\ell_d$.
 
-For $d>m+aJ_0+N+2+\deg u$ prescribe
+For $d>m+aJ_0+N+2+\deg u$, prescribe
 \[
  \widetilde G=G\exp\Xi(z^{-1},\epsilon z^d)
      =1-\sum_{n\ge0}\widetilde m_n z^{n+1}.
 \]
-The added exponent is polynomial. Its $j$th group of terms lies
+The added exponent is a polynomial. Its $j$th group of terms lies
 in degrees $[dj-aj,dj]$. These intervals are disjoint and start above
 both $N+2$ and $\deg u$. We need
 $\widetilde\psi=\Phi V(t)^{-1}$ with
@@ -669,38 +669,38 @@ exponential preserves the moments through index $N+1$.}\label{fig:bands}
 
 \slot{Summing the errors}
 Use provisional products first, denoting the rows by $\Phi_j^0$.
-Extend $m_{-1}=-1$, $m_n=0$ for $n<-1$. The errors in the orbit coordinates before division by
+Set $m_{-1}=-1$ and $m_n=0$ for $n<-1$. The errors in the orbit coordinates before division by
 $W_j^0$ are
 \[
  \Delta_{ji}=\sum_{l,k\ge0}P_{lk}\epsilon^{l-j}m_{(j-l)d+i+k}
           -\sum_{i+k<d}P_{jk}m_{i+k}.
 \]
 This is coefficient extraction, with a finite first sum because $k\le al$.
-Write $A_*=\sum_{l,k}\beta^{-l}|P_{lk}|\rho^k<\infty$,
+Write $A_*=\sum_{l,k}\beta^{-l}|P_{lk}|\rho^k<\infty$ and
 $U_t=\sum_{n\ge t}\rho^{-n}|m_n|$. Substitution of $\epsilon$ gives
 \[
  \sum_{j\ge0,\,i<d}\beta^{-j}\rho^{-i}|\Delta_{ji}|
  \le A_*\left(U_d+\frac{\eta\beta}{1-\eta\beta}U_{-1}
              +\sum_{s\ge1}(\eta\beta)^{-s}U_{sd}\right).
 \]
-Indeed at $l=j$ only $i+k\ge d$ survives. For $l>j$ sum the geometric
-factors $(\eta\beta)^{l-j}$, and for $j-l=s>0$ the moment index
+Indeed, when $l=j$, only terms with $i+k\ge d$ survive. For $l>j$, sum the geometric
+factors $(\eta\beta)^{l-j}$. For $j-l=s>0$, the moment index
 is at least $sd$. Entireness gives $U_t\le C_\omega\omega^t$ for any
 $0<\omega<1$ and $t\ge0$. Choose $\eta$ small and then $d$ large.
-By \eqref{coordinate} the sum of the row norms of
+By \eqref{coordinate}, the sum of the row norms of
 $\Phi_j^0-\chi P_j(t)/W_j^0$ is less than $\kappa$.
-Through $j=J_0$ the comparison rows are exactly those of
+Through $j=J_0$, the comparison rows are exactly those of
 $(\chi h^\flat)V(t)$, and the remaining comparison rows cost less than
-$\kappa$ by choice of $J_0$.
+$\kappa$ by the choice of $J_0$.
 
-Finally $\omega_j=\nn{\Phi_j^0}_1$ has $\omega_j^{1/j}\to0$ by
-\eqref{coordinate} and entireness of $\widetilde G$ with $d$ fixed.
+Finally, $\omega_j=\nn{\Phi_j^0}_1$ satisfies $\omega_j^{1/j}\to0$ by
+\eqref{coordinate} and the entireness of $\widetilde G$ with $d$ fixed.
 Use \eqref{weight} and set $w_j=\beta a_j\exp(4/(j+1))$ from a
-sufficiently late $N\ge D$. There $a_j\le1/2$ and $w_j\le\beta$.
+sufficiently large index $N\ge D$ onward. Then $a_j\le1/2$, and $w_j\le\beta$.
 Since $1\le W_j^0/W_j\le a_j^{-(j-N)}$ for $j\ge N$,
 $\nn{\Phi_j-\Phi_j^0}_1\le a_j^{j+N}\le 2^{-j}$ there.
 Take $N$ large enough that the total is below $\kappa$.
-Multiplying by $V(t)^{-1}$ and using the estimate on $\chi$ gives the
+We multiply by $V(t)^{-1}$ and use the estimate on $\chi$ to obtain the
 last inequality of \eqref{est}. The map
 $U'f_{dj+i}=V(t)[t^ie]_j$ is a repeated finite basis change followed
 by $V(t)$, with finite endpoint norms in both directions. It gives
@@ -717,24 +717,24 @@ In $E_w$, Lemma~\ref{shift} applied after $d$ steps implies
 \operatorname{cl}_{E_w}\operatorname{span}\{S^jv:j\ge d\}
  \ \supseteq\ V(t)Q_{\ge L+1} E_w .
 \]
-Indeed $J((U')^{-1}v,w)<\infty$ by \eqref{ep}, and the repeated
+Indeed, $J((U')^{-1}v,w)<\infty$ by \eqref{ep}, and the repeated
 basis change and its inverse preserve each complete block tail.
 Choose a phased coordinate vector $y$ in position $D-1$ with
 $\pa yw\ge b_*$. The vector $y'=C(t)Q_{\ge L+1}C(t)^{-1}y$
-belongs to the displayed right side and
+belongs to the subspace on the right, and
 $\nn{y'-y}_1<b_*/(2B_*)$ by \eqref{tails}. Hence $\re\pa{y'}w>0$.
 Evaluation against $w$ is continuous on $E_w$, so a polynomial in
 $z^d\C[z]$ gives a strictly positive real part. Normalize its
 endpoint operator norm to one.
 
-The admissible pairs form a compact set in coordinate topology by the
-finite matched sums description of $J$ and the finite dimensions of the
+The admissible pairs form a compact set in the topology of coordinatewise
+convergence. This follows from the description of $J$ by finite matched sums and the finite dimensions of the
 tested blocks. Each $q(S)$ is approximable in endpoint norm by finite
-matrices. Indeed $S^d=\epsilon Y$ has that property and the matrices
-here have finitely supported rows and columns. By \eqref{ep} the pairings
+matrices. Indeed, $S^d=\epsilon Y$ has that property, and the matrices
+here have finitely supported rows and columns. By \eqref{ep}, the pairings
 are uniform limits of coordinate-continuous functions on this set.
 A finite subcover and the positive minimum of the finite maximum give
-\eqref{sep}. For an empty set the assertion is vacuous.
+\eqref{sep}. For an empty set, the assertion is vacuous.
 \end{proof}
 
 \section{Placing large clusters inside small disks}\label{sec:disk}
@@ -746,7 +746,7 @@ $P=2\pi i$. We write $\overline{\mathbb D}_r=\{t:|t|\le r\}$.
 Suppose $G=\Omega\exp u$ is the current determinant. Fix the data
 $\Xi,\rho,\eta$ in \eqref{increment}. Let $U$ be an open disk with
 $0\notin\overline U$ and $\sup_{w\in U}|w|<\rho$. For all sufficiently
-large $d$ there is a holomorphic injection $z_d$ on a neighborhood
+large $d$, there is a holomorphic injection $z_d$ on a neighborhood
 of $\overline{\mathbb D}_{1/2}$ with $1/z_d(t)\in U$. There are positive
 integers $M_d\to\infty$ and a holomorphic logarithm $H_d$ of
 $G_{\rm new}(z_d(t))$ there such that
@@ -754,8 +754,8 @@ $G_{\rm new}(z_d(t))$ there such that
  \sup_{|t|\le1/2}
  \big|H_d(t)-P M_d(1+t)\big|\le |P|M_d/64.
 \]
-On any fixed disk $|z|\le R$ with $\rho R<1$, the increment in
-\eqref{increment} tends uniformly to zero.
+On each disk $|z|\le R$ with $\rho R<1$, the increment in
+\eqref{increment} converges uniformly to zero.
 \end{lemma}
 \begin{proof}
 Let $J$ be the largest index with $B_J\ne0$ in \eqref{increment}.
@@ -766,29 +766,29 @@ disk about $\zeta$ and set
 \[
  C_d=B_J(1/\zeta)\eta^J(\rho\zeta)^{dJ}.
 \]
-Choose $M_d$ nearest to $|C_d|/(2\pi)$ and a logarithm $\gamma_d$
-of $P M_d/C_d$ with imaginary part in $[-\pi,\pi]$. For large $d$
-these logarithms are bounded. Define
+Let $M_d$ be an integer nearest to $|C_d|/(2\pi)$. Take a logarithm $\gamma_d$
+of $P M_d/C_d$ with imaginary part in $[-\pi,\pi]$. For large $d$,
+these logarithms are bounded. Set
 \[
  z_d(t)=\zeta\exp\!\left(
  \frac{\gamma_d+\log(1+t)}{dJ}\right),\qquad |t|<3/4,
 \]
-with the branch vanishing at $t=0$. These maps converge uniformly to
-$\zeta$ on $|t|\le 2/3$. Raising to power $dJ$ proves injectivity.
-For large $d$ we may take
+where the branch vanishes at $t=0$. The maps converge uniformly to
+$\zeta$ on $|t|\le 2/3$. Raising the images to the power $dJ$ proves injectivity.
+For large $d$, set
 \[
  H_d(t)=(L+u)(z_d(t))+\Xi(z_d(t)^{-1},\eta(\rho z_d(t))^d).
 \]
-Upon division by $P M_d$ the top term is exactly
-$(1+t)B_J(1/z_d(t))/B_J(1/\zeta)$. Each lower term at index $j<J$
+After division by $P M_d$, the leading term is
+$(1+t)B_J(1/z_d(t))/B_J(1/\zeta)$. Each term with $j<J$
 is $O(|\rho\zeta|^{-d(J-j)})$ uniformly on the smaller disk, and
 $L+u$ stays bounded there. This proves the first estimate. On the
-original disk a monomial $s^kv^j$ contributes at most
+original disk, each $s^kv^j$ contributes at most
 $\eta^j(\rho R)^{dj}R^{-k}$ for $R>0$ and $dj>k$.
 \end{proof}
 % Figure reciprocal
-Figure~\ref{fig:reciprocal} illustrates the inversion. If
-$1/\zeta\in U$ and $\sup_{w\in U}|w|<\rho$, then $|\rho\zeta|>1$.
+Figure~\ref{fig:reciprocal} shows why
+$1/\zeta\in U$ and $\sup_{w\in U}|w|<\rho$ imply $|\rho\zeta|>1$.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[paper diagram]
@@ -832,27 +832,27 @@ panels use different scales.}\label{fig:reciprocal}
 % End figure reciprocal
 
 \begin{lemma}\label{count}
-Let $K\subset\C\setminus\{0,1\}$ be compact and $q\ge1$ an integer.
+Let $K\subset\C\setminus\{0,1\}$ be compact and let $q\ge1$ be an integer.
 Suppose $G_\infty(z_d(t))=\exp H(t)$ with $H$ holomorphic near
 $\overline{\mathbb D}_{1/2}$ and $\sup_{|t|\le1/2}|H-H_d|\le1$.
-Then for all sufficiently large $d$ and every $\alpha\in K$,
+Then, for all sufficiently large $d$ and every $\alpha\in K$,
 \[
  G_\infty(z)=(\alpha-1)/\alpha
 \]
 has at least $q$ distinct simple solutions with $1/z\in U$.
 \end{lemma}
 \begin{proof}
-For each $\alpha$ choose a logarithm $l_\alpha$ of $(\alpha-1)/\alpha$
-with imaginary part in $[-\pi,\pi]$. Their moduli are bounded on $K$.
+For each $\alpha$, choose a logarithm $l_\alpha$ of $(\alpha-1)/\alpha$
+with imaginary part in $[-\pi,\pi]$. The moduli of these logarithms are bounded on $K$.
 Take $d$ large enough that $1\le |P|M_d/64$ and
-$\sup_K|l_\alpha|+q|P|\le |P|M_d/8$. For $0\le k<q$ compare
+$\sup_K|l_\alpha|+q|P|\le |P|M_d/8$. For $0\le k<q$, compare
 \[
  H(t)-P M_d-l_\alpha-kP\quad\text{with}\quad P M_d t .
 \]
-On $|t|=1/2$ their difference has modulus at most
-$(1/32+1/8)|P|M_d$. By Rouch\'e's theorem there is one zero counted
-with multiplicity for each $k$. The levels are distinct. Exponentiation
-has nonzero derivative, and $z_d$ is injective and conformal. The
+On $|t|=1/2$, their difference has modulus at most
+$(1/32+1/8)|P|M_d$. By Rouch\'e's theorem, there is one zero, counted
+with multiplicity, for each $k$. The levels are distinct. Exponentiation
+has a nonzero derivative, and $z_d$ is injective and conformal. The
 resulting zeros in the $z$-plane are therefore distinct and simple.
 \end{proof}
 % Figure rouche
@@ -884,17 +884,17 @@ Figure~\ref{fig:rouche}.
 \end{scope}
 \end{tikzpicture}
 \caption{The level offset lies in the shaded inner disk.
-Allowing the full logarithm error increases the radius to $5/32$
+Allowing the full error in the logarithm increases the radius to $5/32$
 (dashed circle), strictly below $|t|=1/2$. The small circle illustrates
 the largest allowed error at a boundary offset.}\label{fig:rouche}
 \end{figure}
 % End figure rouche
 
 \section{The common half-line operator}
-At level $n$ let the model be $(A_n,e_n,\psi_n)$, the next chosen cut
-have size $r_n$, and $t_n$ be the compression. Choose the first cut
-with $r_0\ge3$. At step $n+1$ use Lemma~\ref{ext} with
-$B_*=2^{2(n+1)}$, $b_*=1/(n+1)$. The new cut, chosen at the following
+At level $n$, let the model be $(A_n,e_n,\psi_n)$, let the next cut
+have size $r_n$, and let $t_n$ be the compression. Choose the first cut
+with $r_0\ge3$. At step $n+1$, use Lemma~\ref{ext} with
+$B_*=2^{2(n+1)}$ and $b_*=1/(n+1)$. The new cut, chosen at the following
 step, must include the first $D$ complete blocks. Thus $r_{n+1}\ge Dd$.
 The separation constant $\mu_{n+1}$ and family $\mathcal R_{n+1}$
 are known before this new cut is selected.
@@ -908,13 +908,13 @@ often, one per step. Use the compact exhaustion
  K_n=\{\alpha:|\alpha|\le n+2,\quad
                   \min(|\alpha|,|\alpha-1|)\ge1/(n+2)\}.
 \]
-At the start of stage $n$ take $R_n>n+1$, larger than $R_{n-1}$
+At the start of stage $n$, take $R_n>n+1$, larger than $R_{n-1}$
 when $n>0$, enclosing every previously selected image
 $z_d(\overline{\mathbb D}_{1/2})$. Require $|u_n(z)|\ge n+2$
-on $|z|=R_n$, possible because $u_n$ is a nonconstant polynomial.
+on $|z|=R_n$, which is possible because $u_n$ is a nonconstant polynomial.
 
-Impose the finite operator conditions below, then require
-$\rho R_n<1/2$ in Lemma~\ref{ext}. Once $\rho$ is known choose a disk
+Impose the finite operator conditions below and then require
+$\rho R_n<1/2$ in Lemma~\ref{ext}. Once $\rho$ is known, choose a disk
 from the sequence being visited, with index larger than every previously
 chosen index for that sequence and with $\sup_U|w|<\rho$. We may
 require disjointness from earlier closed disks since the disks approach
@@ -925,9 +925,9 @@ count and $K_n$. Take $d$ large enough for these estimates and for
 \]
 Every condition at this point holds for all sufficiently large $d$.
 The $u_n$ converge locally uniformly to an entire $u$ with $u(0)=0$
-and $|u-u_n|\le2^{-n}$ on $|z|\le R_n$. In particular the subsequent
-corrections on each selected image total at most one. Also $u$ takes
-every complex value $b$. On a sufficiently late circle $|u|>2|b|$,
+and $|u-u_n|\le2^{-n}$ on $|z|\le R_n$. In particular, the subsequent
+corrections on each selected image total at most one. Moreover, $u$ takes
+every complex value $b$. On a sufficiently late circle, $|u|>2|b|$,
 so Rouch\'e's theorem applied to $u$ and $u-b$ gives the claim.
 % Figure visits
 Reading across any row of Figure~\ref{fig:visits} gives the stages
@@ -972,21 +972,21 @@ in $z^2\C[z]$ such that
 \begin{equation}\label{split}
  \sn{Q(S)-Q_0 q_-(\widehat a)-Q_{D-1}q_+(\widehat a)}<\theta_{n+1}.
 \end{equation}
-Indeed take $Y=S^d/\epsilon$ and evaluate
+Indeed, take $Y=S^d/\epsilon$ and evaluate
 $\tfrac12 p_-(S)(Y^2-SY)+\tfrac12 p_+(S)(Y^2+SY)$.
 Substitution of $(\widehat a,\Sigma\widehat a)$ gives exactly the two
 target blocks. Polynomial continuity on bounded balls uses only
 \eqref{est} and the fixed $p_\pm$. Add all these $Q$ and
 $\mathcal R_{n+1}$ to $\mathcal F_n$ to obtain $\mathcal F_{n+1}$.
 
-Once $A_i$ is known choose $k_i\ge1$ with
-$\sn{A_i^{k_i}}<2^{-ik_i}/2$. At step $n+1$ further require
+Once $A_i$ is known, choose $k_i\ge1$ with
+$\sn{A_i^{k_i}}<2^{-ik_i}/2$. At step $n+1$, also require
 \[
  \sn{S^{k_i}-\widehat a^{k_i}}<2^{-(n-i+2)}2^{-ik_i}
  \quad(0\le i\le n).
 \]
 These are finitely many conditions before the choice of $r_n$.
-Compression, repetition and zero padding preserve the bounds for
+Compression, repetition, and zero padding preserve the bounds for
 polynomials with zero constant term. Induction and geometric summation
 give $\sn{q(A_n)}\le2$ for $q\in\mathcal F_n$ and
 $\sn{A_j^{k_i}}\le2^{-ik_i}$ for $j\ge i$.
@@ -998,13 +998,13 @@ their old coordinate numbers within those slots. Assign every other
 coordinate a new cell appended to the right. The supports exhaust the
 half-line because $r_{n+1}\ge3r_n$. Each support is thus an initial
 interval tiled by dyadic cells, regardless of their coordinate labels. Coordinate values embed by $h$.
-Let $P_n$ take cell means, zero outside. For any matrix $M$ at the
+Let $P_n$ take cell means and vanish outside the cells. For any matrix $M$ at the
 cut, lift it to later stages by repeating $M\oplus0_{d-r_n}$
-in every block at the next level, and iterating. Denote the lift by
+in every block at the next level and iterating. Denote the lift by
 $\mathcal L_n(M)$. This respects products and intertwines the inclusions.
 The transpose of the repeated matrix repeats the transpose, and
-the cell measure is constant within a level. Hence for step functions
-$v,w$ at any common later level we have
+the cell measure is constant within a level. Hence, for step functions
+$v,w$ at any common later level, we have
 $\pa{\mathcal L_n(M)v}{w}=\pa{v}{\mathcal L_n(M^\top)w}$.
 These lifts need not preserve the identity. In
 particular, we use the equality between lifting a polynomial and
@@ -1049,18 +1049,18 @@ from their order in the matrix.
 \node[note,below] at (269,-2) {slot $D-1$};
 \end{tikzpicture}
 \caption{Bisection of three cells with values $a,b,c$.
-Left children occupy the start of slot $0$ and right children the
+Left children occupy the start of slot $0$, and right children occupy the
 start of slot $D-1$. The embedded vector is zero on appended cells.
 Some blocks and padding are omitted.}\label{fig:cells}
 \end{figure}
 % End figure cells
 
 The union of the step spaces is dense in $L^1$. The lifts and their
-transposes therefore extend to $L^1$, with the same bounds. Duality
-of the two lifts defines the $L^\infty$ actions. They agree with the
-step actions by testing against step functions, and on $L^1\cap L^\infty$
-by taking $P_j$ approximants, which converge in $L^1$ and weak-star.
-Indeed $\pa{P_jx}{y}=\pa{x}{P_jy}$ for $y\in L^1$ and
+transposes therefore extend to $L^1$ with the same bounds. Duality
+of the two lifts defines the $L^\infty$ actions. Testing against step functions shows
+that they agree with the step actions. On $L^1\cap L^\infty$, agreement follows
+by taking $P_j$ approximants, which converge in $L^1$ and in the weak-star topology.
+Indeed, $\pa{P_jx}{y}=\pa{x}{P_jy}$ for $y\in L^1$, and
 $P_jy\to y$ in $L^1$. The two proposed outputs on an intersection
 input thus agree against every bounded test of bounded support.
 These are consistent operators on the sum space. Product preservation
@@ -1070,7 +1070,7 @@ Write $T_n=\mathcal L_n(t_n)$. Compression of \eqref{est} gives
 $\sn{T_{n+1}-T_n}\le\theta_{n+1}$. Let $T$ and $T^\top$ be the
 endpoint norm limits of lifts and transpose lifts. They are transposes
 on $L^1,L^\infty$. We have $\sn{T^{k_i}}\le2^{-ik_i}$, proving
-quasinilpotence also on every $X$ by \eqref{ep}. For $q\in\mathcal F_n$
+quasinilpotence also on every $X$ by \eqref{ep}. For $q\in\mathcal F_n$,
 telescoping the polynomial estimates gives
 \begin{equation}\label{limit}
  \sn{q(T)}\le2,\qquad
@@ -1086,34 +1086,34 @@ under bisection. Thus
  \nn{g_{n+1}-g_n}_1\le\theta_{n+1},\qquad
  \nn{g_{n+1}-g_n}_\infty\le2^{n+1}\theta_{n+1}.
 \]
-It follows that $g_n\to g$ in both norms. For fixed $j$ and $n$ large enough that $j<r_n$ the initial
+It follows that $g_n\to g$ in both norms. For fixed $j$ and $n$ large enough that $j<r_n$, the initial
 orbit is inside the cut through index $j$, so
 $\psi_n(A_n^je_n)=\int (T_n^j e)g_n\to\int(T^je)g$.
 
 To pass from coefficients to entire functions, note that
-$\nn{\psi_n}_1$ stays bounded by \eqref{est} and $\nn{e_n}_\infty=1$.
-For a disk of radius $R$ choose $i$ with $R2^{-i}<1/2$.
-Writing $j=a k_i+b$, $0\le b<k_i$, bounds
+$\nn{\psi_n}_1$ stays bounded by \eqref{est}, and $\nn{e_n}_\infty=1$.
+For a disk of radius $R$, choose $i$ with $R2^{-i}<1/2$.
+Writing $j=a k_i+b$ with $0\le b<k_i$, we bound
 $R^j\sn{A_n^j}$ for $n\ge i$ by
 $(R2^{-i})^{ak_i}(1+R\sup_n\sn{A_n})^{k_i}$. This is summable in $j$.
-Consequently the model determinants converge locally uniformly to
+Consequently, the model determinants converge locally uniformly to
 \begin{equation}\label{detlim}
  G(z)=1-z\pa{(I-zT)^{-1}e}{g}=\Omega(z)\exp u(z).
 \end{equation}
-The power series has the same coefficients on every $X$ and all
-moments through $N+1$ retain their prescribed values. In particular
+The power series has the same coefficients on every $X$, and all
+moments through $N+1$ retain their prescribed values. In particular,
 $g\ne0$. The inverse in \eqref{detlim} exists for every $z$ by the
 power estimates, and its action on $e$ lies in $\capspace$.
 
 \section{Simultaneous separation in the limit}
 Let $x,y\ne0$ belong to $L^1+L^\infty$ with $J(x,y)<\infty$.
-At level $M$ write $v_M=P_Mx$, $w_M=P_My$ in raw cell values.
-Descend to level $n\le M$ by choosing independently either distinguished
-slot with equal probability at each step, using the same choices for
+At level $M$, write $v_M=P_Mx$ and $w_M=P_My$ in raw cell values.
+Descend to level $n\le M$ by independently choosing one of the two distinguished
+slots with equal probability at each step, using the same choices for
 both inputs and retaining the old coordinates only.
-Write $v_j,w_j$ for the vectors encountered and $J_j=2^{-j}J(v_j,w_j)$.
+Write $v_j,w_j$ for the vectors encountered and set $J_j=2^{-j}J(v_j,w_j)$.
 Matching sorted samples separately inside the two slots gives a permitted
-matching at the parent size. Consequently
+matching at the parent size. Consequently,
 \begin{equation}\label{avg}
  \av J_j\le J(x,y),\qquad
  \av\nn{v_j}_\infty\le2^j\nn{x_1}_1+\nn{x_\infty}_\infty
@@ -1121,26 +1121,26 @@ matching at the parent size. Consequently
 \end{equation}
 The first inequality iterates the conditional inequality starting
 with \eqref{ep} for both projections. For the second, the $L^1$ norm
-of a restriction in the coarser cell measure is contractive on average
+of a restriction in the coarser cell measure is contractive on average,
 and the sup norm is contractive on each path. The same holds for $w$.
 
 \slot{The two required coordinates}
 For all large $n$, uniformly in $M\ge n$, the upper bounds $2^{2n}$ on
 the two sup norms and on the \emph{unscaled} $J(v_n,w_n)$ hold together
-with probability tending to one, by \eqref{avg}. For the lower bounds
-fix a bounded dyadic interval $I$ with $\int_I |x|>0$, contained in
-the old support and a union of old cells for large $n$.
+with probability tending to one, by \eqref{avg}. For the lower bounds,
+fix a bounded dyadic interval $I$ with $\int_I |x|>0$. For large $n$, this interval lies in
+the old support and is a union of old cells.
 Force the next descent from $n$ to $n-1$ to use slot $0$ and call its
 result $v^-$. Then
 \[
  \av\int_I|v^- -P_{n-1}x|
  \le 2\int_I|P_Mx-P_{n-1}x|\longrightarrow0
 \]
-uniformly in $M\ge n$. Indeed averaging over both choices gives equality
+uniformly in $M\ge n$. Indeed, averaging over both choices gives equality
 without the factor two by bisection. Local $L^1$ convergence follows by
-approximation on $I$ by dyadic steps. Thus with probability tending to one
+approximation on $I$ by dyadic steps. Thus, with probability tending to one,
 $\nn{(v_n)_0}_\infty\ge 1/n$. Apply the same reasoning to $y$ on its own
-interval forcing slot $D-1$. By the union bound the conditions of
+interval, forcing slot $D-1$. By the union bound, the conditions of
 \eqref{sep} hold together with probability at least $1/2$ for a fixed
 sufficiently large $n$ and every $M\ge n$. Fix $n$ large enough that
 $J(x,y)2^{-2n-7}\le 2^{-n-2}$ as well.
@@ -1173,9 +1173,9 @@ members of the pair.}\label{fig:descent}
 % End figure descent
 
 \slot{Combining the paths}
-For level $j$ set $H_j(v,w)=\max_{q\in\mathcal F_j}
+For level $j$, set $H_j(v,w)=\max_{q\in\mathcal F_j}
 2^{-j}\re\pa{q(t_j)v}w$. It is nonnegative since zero is allowed.
-On the good paths $H_n\ge2^{-n}\mu_n$ by compression. The two independent
+On the good paths, $H_n\ge2^{-n}\mu_n$ by compression. The two independent
 maximizers in \eqref{split} imply
 \[
  H_j(v_j,w_j)\ge
@@ -1186,33 +1186,33 @@ measure. The zero padding contributes nothing. Hence
 \[
  H_M(v_M,w_M)\ge2^{-n-1}\mu_n-J(x,y)\sum_{j>n}\theta_j .
 \]
-Here we need the error smaller than the \emph{scaled} margin.
-This holds on increasing $n$ from the outset, because
+Here we need the error to be smaller than the \emph{scaled} margin.
+This holds if we choose $n$ sufficiently large at the outset, since
 $\sum_{j>n}\theta_j\le 2^{-2n-7}\mu_n$. Thus $H_M\ge2^{-n-2}\mu_n>0$.
 
 \slot{Returning to the original pair}
-At least one of $x^*,y^*$ tends to zero at infinity by finiteness of $J$.
-If it is $x^*$, then $J(x-P_Mx,y)\to0$. Indeed truncate $x$ in support
+At least one of $x^*,y^*$ tends to zero at infinity by the finiteness of $J$.
+If it is $x^*$, then $J(x-P_Mx,y)\to0$. Indeed, truncate $x$ in support
 and height. The remainders have rearrangements dominated by $x^*$
 and tending to zero at every positive argument, since superlevel sets
 of $|x|$ have finite measure. Use dominated convergence and
 \eqref{ep} for the remainder and its averages. For a bounded truncation
-on a bounded interval, local $L^1$ convergence, a common support bound
+on a bounded interval, local $L^1$ convergence, a common support bound,
 and local integrability of $y^*$ suffice. Subadditivity in each
-variable follows from the initial-integral formula and layer cake.
+variable follows from the initial-integral formula and the layer-cake formula.
 The symmetric assertion holds if $y^*$ tends to zero.
 
 The integral transpose identity for $T$, the lifts, and their polynomials
 extends to every such pair. Approximate the selected side by bounded
-functions of bounded support as just proved. For these tests the identity
+functions of bounded support as just proved. For these tests, the identity
 holds by decomposing the other side into $L^1$ and $L^\infty$, and
 \eqref{ep} controls both errors. This also shows that $T^\top$ acts
 boundedly on $X'$ by testing against $X$ and adjusting phases.
 
 Let $q_M$ maximize $H_M$ and put $B_M=\mathcal L_M(q_M(t_M))$.
-If approximating $x$, then $B_M P_M x$ is a stage function, so pairing it
-with $y$ gives precisely the pairing with $P_My$. If approximating $y$,
-use $B_M^\top P_My$ in the same way. By \eqref{limit} and \eqref{ep},
+If we approximate $x$, then $B_M P_M x$ is a stage function, so pairing it
+with $y$ gives precisely the pairing with $P_My$. If we approximate $y$,
+we use $B_M^\top P_My$ in the same way. By \eqref{limit} and \eqref{ep},
 \[
  \re\pa{q_M(T)x}y\ge H_M(v_M,w_M)-J(x,y)\sum_{j>M}\theta_j-o(1)>0
 \]
@@ -1224,7 +1224,7 @@ Theorem~\ref{main} for the constructed factors.
 
 \section{Spectra and the prescribed factors}
 We first work with the factors produced by the construction.
-For $\lambda\ne0$ put
+For $\lambda\ne0$, put
 $R(\lambda)=(\lambda I-T)^{-1}$ and
 \[
  D_\alpha(\lambda)=1-\alpha\pa{R(\lambda)e}{g}
@@ -1236,21 +1236,21 @@ When $D_\alpha(\lambda)\ne0$, direct multiplication gives
  =R(\lambda)+\frac{\alpha\, R(\lambda)e\otimes R(\lambda)^\top g}
                        {D_\alpha(\lambda)}.
 \]
-If the denominator vanishes, $R(\lambda)e$ is an eigenvector
+If the denominator vanishes, $R(\lambda)e$ is an eigenvector,
 and the eigenvalue equation forces every eigenvector to be its
 multiple. Since $D_\alpha$ tends to one at infinity, its zeros are
-isolated. At each zero the resolvent has a pole with finite-rank
+isolated. At each zero, the resolvent has a pole with finite-rank
 principal part, as follows by expanding the two vector factors in the
 numerator. We compute the entire generalized eigenspace directly.
 
 \begin{lemma}\label{chain}
 If $D_\alpha$ has a zero of order $r\ge1$ at $w\ne0$, the vectors
 $R(w)e,\ldots,R(w)^r e$ form a basis of the generalized eigenspace of
-$T+\alpha F$ at $w$. It is already the kernel of
+$T+\alpha F$ at $w$. This eigenspace is already the kernel of
 $(wI-T-\alpha F)^r$.
 \end{lemma}
 \begin{proof}
-Write $R=R(w)$, $\varphi(y)=\pa{y}{g}$, $L=wI-T-\alpha F$ and
+Write $R=R(w)$, $\varphi(y)=\pa{y}{g}$, $L=wI-T-\alpha F$, and
 $f_y(z)=\varphi(R(z)y)$. The resolvent identity gives
 \[
  f_y(z)=f_y(w)-(z-w)f_{Ry}(z),\qquad
@@ -1263,9 +1263,9 @@ this gives
 \[
  \tau(v_j)=0\quad(0\le j<r-1),\qquad \tau(v_{r-1})\ne0 .
 \]
-Thus $Lv_0=0$ and $Lv_{j+1}=v_j$ for $0\le j<r-1$.
+Thus $Lv_0=0$, and $Lv_{j+1}=v_j$ for $0\le j<r-1$.
 Since $v_0\ne0$, applying the largest relevant power of $L$ to a
-putative dependence proves independence. Their span $M$ lies in
+putative linear dependence proves that the vectors are independent. Their span $M$ lies in
 $\ker L^r$.
 % Figure chain
 Figure~\ref{fig:chain} shows the action of $L$ and $\tau$ when $r=4$.
@@ -1305,39 +1305,39 @@ For the reverse inclusion at every power, observe that
 \]
 If $Ly\in M$, the second identity removes its $v_{r-1}$ coefficient.
 It follows that $RLy\in M$, so the first identity gives $y\in M$.
-Starting from $L^ky=0$ and applying this implication $k$ times
-proves $\ker L^k\subseteq M$ for every $k$. The argument also covers
+Starting from $L^ky=0$, we apply this implication $k$ times
+to prove $\ker L^k\subseteq M$ for every $k$. The argument also covers
 $r=1$, when $Ly\in M$ forces $Ly=0$.
 \end{proof}
 
 \begin{proof}[Completion of the proofs of Theorems~\ref{main} and \ref{clusters}]
-For a pole with finite-rank principal part the generalized eigenspace
+For a pole with finite-rank principal part, the generalized eigenspace
 is the range of the Riesz projection. Lemma~\ref{chain} therefore
 computes the algebraic multiplicity.
 
-Zero also belongs to each spectrum. Otherwise $B=T+\alpha F$ is
-invertible and $B^{-1}T=I-\alpha B^{-1}F$ is injective by the
-separation argument. An injective identity minus a rank-one map is
-invertible by the same rank-one formula. This contradicts
+Zero also belongs to each spectrum. Otherwise, $B=T+\alpha F$ would be
+invertible, and $B^{-1}T=I-\alpha B^{-1}F$ would be injective by the
+separation argument. If the identity minus a rank-one map is injective, it is
+invertible by the same rank-one formula. This would contradict
 $\sigma_X(T)=\{0\}$.
 
 At $\alpha=1$, equation \eqref{detlim} gives the prescribed multiset.
-Indeed the exponential never vanishes, and inversion has nonzero
+Indeed, the exponential never vanishes, and inversion has a nonzero
 derivative away from zero, so both preserve the relevant zero orders.
-For $\alpha\ne0,1$ use Lemma~\ref{count} on the chosen disks.
-Indeed at the step from $n$ to $n+1$ the limiting logarithm on the
+For $\alpha\ne0,1$, use Lemma~\ref{count} on the chosen disks.
+Indeed, at the step from $n$ to $n+1$, the limiting logarithm on the
 chosen image is $H_d+(u-u_{n+1})\circ z_d$, whose correction is at
 most one. Every compact $K$ in the stated parameter set is contained
 in all sufficiently late $K_n$. The exhaustion and the repeated
 visits give exactly the subsequences of Theorem~\ref{clusters}.
 The sector requests give part~(3) of Theorem~\ref{main}.
-For $\Omega=1$ one can also see infinitude directly from
-surjectivity of $u$ by taking the logarithms of $(\alpha-1)/\alpha$.
+For $\Omega=1$, one can also see infinitude directly from
+the surjectivity of $u$ by taking the logarithms of $(\alpha-1)/\alpha$.
 
 \slot{One similarity on both endpoints}
 Write $e_*,g_*$ for the requested factors and retain $e,g$ for the
 constructed pair. Regard $g,g_*$ as rows, so $g(e)=g_*(e_*)$.
-On $D=\capspace$ the integral pairing separates points, since $D$
+On $D=\capspace$, the integral pairing separates points, since $D$
 contains all indicators of sets of finite measure. Two nonzero linear
 forms are simultaneously nonzero somewhere. Indeed, take one witness
 for each form. If neither works for both, their sum does.
@@ -1346,18 +1346,18 @@ Choose a row $h\in D$ with $h(e)h(e_*)\ne0$ and put
 \[
  A x=x+\frac{h(x)}{h(e)}(e_*-e),\qquad b=g_*\circ A .
 \]
-Then $Ae=e_*$ and interchanging $e,e_*$ gives the inverse of $A$.
-Thus $b$ is nonzero on $D$ and $b(e)=g(e)$. Choose $v\in D$ with
+Then $Ae=e_*$, and interchanging $e,e_*$ gives the inverse of $A$.
+Thus $b$ is nonzero on $D$, and $b(e)=g(e)$. Choose $v\in D$ with
 $g(v)b(v)\ne0$. Define
 \[
  Qx=x+\frac{g(x)-b(x)}{b(v)}v,\qquad S=AQ .
 \]
 Interchanging $g,b$ gives the inverse of $Q$. Since $Qe=e$ and
-$bQ=g$, we have $Se=e_*$ and $g_*S=g$. In particular
+$bQ=g$, we have $Se=e_*$ and $g_*S=g$. In particular,
 $SFS^{-1}=e_*\otimes g_*$. Neither step divides by the common
 pairing, which may vanish.
 
-All choices were made in $D$. The maps, their inverses and their
+All choices were made in $D$. The maps, their inverses, and their
 integral transposes are identities plus finite sums of rank-one maps
 with both factors in $D$. Thus they act consistently and boundedly
 on every $X$ and $X'$. Conjugating $T$ by $S$ preserves the spectra
@@ -1372,12 +1372,12 @@ On any fixed order-continuous $X$, one can prescribe an arbitrary
 rank-one map $x\otimes\varphi$ with $x\in X$ and $\varphi\in X^*$.
 Take $c_0=\varphi(x)$ and use the preceding argument with vectors
 from $X$ and rows from $X^*$.
-The similarity can now depend on $X$. For finite $p$ the usual change
+The similarity can now depend on $X$. For finite $p$, the usual change
 of variables also transfers the example to $L^p(0,1)$, with a
 $p$-dependent Jacobian factor.
 
 \slot{Scope}
-In the empty case exactly one nonzero coupling preserves
+For the empty multiset, exactly one nonzero coupling preserves
 quasinilpotence. Tcaciuc's criterion \cite[Theorem 2.3]{tc} requires
 two distinct nonzero couplings on the same line. Our cyclicity
 conclusion concerns $T$ and $T^\top$. We make no assertion of
@@ -1386,33 +1386,33 @@ positivity or of transitivity of $T+F$.
 \section{Common hyperinvariant half-spaces}
 A closed subspace is hyperinvariant for $B$ if every bounded operator
 commuting with $B$ preserves it. A half-space has both infinite
-dimension and infinite codimension. The same integral equations below
-describe the subspaces throughout the scale, even though the commutant
-can depend on the space.
+dimension and infinite codimension. The same integral equations
+describe the subspaces on every space, although the commutant
+may vary.
 
 \begin{corollary}\label{cuts}
-For each fixed $\alpha\ne0,1$ the hyperinvariant subspaces of
+For each fixed $\alpha\ne0,1$, the hyperinvariant subspaces of
 $B=T+\alpha F$ contain an order-isomorphic copy of the power set of
-$\N$, simultaneously on all the spaces $X$ of Theorem~\ref{main}.
-Each infinite coinfinite set gives a half-space. The same holds at
+$\N$ on all spaces $X$ of Theorem~\ref{main} simultaneously.
+Each infinite set with an infinite complement gives a half-space. This also holds at
 $\alpha=1$ if $\Lambda$ has infinitely many simple entries.
 \end{corollary}
 \begin{proof}
 Choose distinct simple nonzero eigenvalues $\lambda_j$, $j\ge0$,
 common to all $X$. Write $R_j=(\lambda_j I-T)^{-1}$,
-$v_j=R_je$ and $f_j(y)=\pa{R_jy}{g}$. The vectors $v_j$ and the
+$v_j=R_je$, and $f_j(y)=\pa{R_jy}{g}$. The vectors $v_j$ and the
 densities $R_j^\top g$ belong to $\capspace$. For every $X$,
 \[
  \ker f_j=\ran(\lambda_j I-B),\qquad
  f_j(v_j)=D_\alpha'(\lambda_j)/\alpha\ne0 .
 \]
-Indeed $f_j((\lambda_j I-B)y)=0$ since $\alpha\pa{v_j}{g}=1$,
+Indeed, $f_j((\lambda_j I-B)y)=0$ since $\alpha\pa{v_j}{g}=1$,
 and $(\lambda_j I-B)R_jy=y$ when $f_j(y)=0$. The derivative identity
-follows from $R'(\lambda)=-R(\lambda)^2$. For $i\ne j$ we have
+follows from $R'(\lambda)=-R(\lambda)^2$. For $i\ne j$, we have
 $f_i(v_j)=0$ by applying $f_i$ to
 $(\lambda_i I-B)v_j=(\lambda_i-\lambda_j)v_j$.
 
-For $I\subseteq\N$ put
+For $I\subseteq\N$, put
 \[
  M_X(I)=\{y\in X:f_j(y)=0\text{ for every } j\notin I\}.
 \]
@@ -1420,13 +1420,13 @@ Each kernel is closed and is a range preserved by every operator
 commuting with $B$. Their intersection is hyperinvariant. Inclusion
 of index sets gives inclusion of the spaces, and $v_i\in M_X(I)$
 exactly when $i\in I$, proving the converse. The vectors indexed by
-$I$ are linearly independent in $M_X(I)$ and those indexed by its
-complement have independent cosets in $X/M_X(I)$, by testing against
-the corresponding rows. This proves both dimension assertions.
+$I$ are linearly independent in $M_X(I)$, and those indexed by its
+complement have independent cosets in $X/M_X(I)$. Test against
+the corresponding rows to obtain both assertions.
 \end{proof}
 % Figure indices
-For the even indices, Figure~\ref{fig:indices} shows the two independent
-families in the proof.
+For even indices, Figure~\ref{fig:indices} shows the two independent
+families.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[paper diagram]
@@ -1463,28 +1463,28 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 \newpage
 \section*{Verification and acknowledgments}
 The accompanying 236-module Lean development constructs the scalar determinant
-with the prescribed zero orders, moments and local counts.
-On the space of bounded complex sequences it realizes the spectral
+with the prescribed zero orders, moments, and local counts.
+On the space of bounded complex sequences, it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
 This sequence model has invariant subspaces. Lean also checks
 the generalized eigenspace calculation in Lemma~\ref{chain},
-the rank-one changes of variables in \S8 and the subspace argument
+the rank-one changes of variables in \S8, and the subspace argument
 in Corollary~\ref{cuts}.
 
 For Lemma~\ref{shift}, Lean verifies the matching completion by finite
-tests and proves the cubic weight estimate. For~\eqref{sep} it uses
+tests and proves the cubic weight estimate. For~\eqref{sep}, it uses
 both triangular factorizations and the tail bounds in~\eqref{tails}
 to recover coordinates and obtain finitely many contractive monomials
 with a common positive margin.
 
 For \S4, Lean chooses the diagonal entries and proves the block
 bounds in~\eqref{tails} for the prolongation and its transpose.
-It verifies~\eqref{coordinate}, constructs $V(t)^{-1}$ and controls
+It verifies~\eqref{coordinate}, constructs $V(t)^{-1}$, and controls
 both changes of basis uniformly in the block size. In sequence
-coordinates it proves all three estimates in~\eqref{est} and the
+coordinates, it proves all three estimates in~\eqref{est} and the
 admissibility of the new cuts. The iteration preserves the moments
 and supplies the charts of \S5. Lean bounds the error tails in \S6.
-On bounded sequences it proves the sparse power estimates
+On bounded sequences, it proves the sparse power estimates
 and the splitting estimate~\eqref{split} in the sup operator norm.
 On the half-line, Lean identifies $(L^1)^*$ isometrically with
 $L^\infty$ by the bilinear integral. It proves the formula for the
@@ -1500,7 +1500,7 @@ checks that the same simple roots give the subspaces in
 Corollary~\ref{cuts} on all spaces. For the empty multiset on $L^1$,
 it gives a rank-one projection $F$ with both $T$ and $T+F$
 quasinilpotent. We used AI assistance in developing the arguments,
-editing the manuscript and preparing the formal proofs.
+editing the manuscript, and preparing the formal proofs.
 The review reported here is a self-review.
 
 
