@@ -1,0 +1,51 @@
+# Mathematical self-review
+
+19 December 2026 · HalfLinePencils · TQ2–03
+
+Reviewed source SHA-256 45289b91c512fccaf5e3b171a79559ed32413cb1b738257e01f3c9b10fe4f266. PDF SHA-256 4cb0b3181b28b7302859e842cac576ad7b71009c1c09878fe3d03c1845cfcf99.
+
+## Assessment
+
+The claim is simultaneous realization for each admissible multiset, finite moment list and given integral rank-one map with both factors in the intersection of the two endpoints. My self-review verdict for the manuscript is **proved as written**. This covers Theorems 1.1 and 1.2, Lemma 8.1 and Corollaries 1.3 and 9.1. The main outstanding formal verification step is to build the models and realize the simultaneous endpoint, chart and separation estimates inside Lean. See [FORMALIZATION.md](FORMALIZATION.md).
+
+The original [question](https://arxiv.org/pdf/1805.03277v2#page=10) concerns a single nonzero rank-one perturbation that preserves quasinilpotence. [Kmita and Lizama](https://hexagonmath.org/pdf/2612.03694#page=2) had already answered that question negatively on Hilbert space. Their Theorem A also includes finite spectral moments, spectral multiplicities and divergence of simple-eigenvalue power sums at the other nonzero couplings. Their §8 considers gauges as well. I make no priority claim for those assertions. The present proof addresses the common operator on a whole function-space scale, prescribed local counts along subsequences, and common hyperinvariant spaces.
+
+## Dependency checks
+
+| Step | Check made in the manuscript |
+|---|---|
+| §§2–3, rearrangement | The contraction estimate follows from the initial integral formula. The matched-sum description uses finite matchings even for a bounded input with no decay. The shift lemma uses the completion only after the first full block shift if necessary. |
+| §3, tail inversion | For k greater than n the column norms have a summable bound. For k at most n the subdiagonal bounds are summable. The entries crossing a fixed block boundary pattern tend to zero. The remaining strictly internal part is nilpotent with a uniformly bounded finite inverse series. |
+| §4, finite coupling | Both row and column norms are estimated. A fixed block diagonal meets any row or column in at most one block. The last-column cancellation uses the omitted k−1 factors. The conjugating matrix can be ill-conditioned but is fixed before the small boundary weight is chosen. |
+| §4, scalar prescription | The initial Taylor jet includes a further moment equal to one. The new powers lie above that jet and above the old degree. The nonzero coefficient at index D−1 prevents a trivial correction. The arbitrary zeros are carried by Ω throughout. |
+| §4, row interpolation | The order is to fix the truncation, choose ρ, enlarge the old cut, decrease η and then enlarge d. In the coefficient sum the diagonal costs the tail from d, the terms above the diagonal form a geometric sum, and the remaining terms use the tails from multiples of d. Only afterwards are the provisional weights replaced. |
+| §5, localization | First fix ρ and then choose a target disk with supremum modulus below ρ. The point ζ avoids both the zero divisor and the highest coefficient's zero set. The integer rounding in M is absorbed into a bounded logarithm. The local map is injective since its dJ-th power is affine with nonzero slope. |
+| §5, count | The normalized local error is at most 1/64 before passage to the limit and at most 1/32 afterwards. The target offsets cost at most 1/8, and 1/32 + 1/8 is below 1/2. Each level has one zero counted with multiplicity. The levels are distinct. Only bounded moduli of choices of logarithms on K are required. |
+| §6, no circular choice | Each new disk is chosen after the scale is known. On the next step enlarge the control radius to contain the preceding images. Future perturbations on each such image then total at most one. The finite old polynomial and power tests have already been fixed when the extension tolerance is chosen. |
+| §6, common realization | Lifts respect products but may lose the identity. The polynomial comparisons use zero constant terms. The means agree with the transposed step matrices in the bilinear integral, furnishing consistent endpoint actions. The factor 2ⁿ on the row exactly compensates for the cell length. |
+| §7, scaled separation | The leaf payoff is 2⁻ⁿ μₙ. Good paths have probability at least one half. The budget is at most one quarter of that payoff after fixing n large enough. Forcing one path choice costs at most a factor of two. The compact test requires lower bounds on separate blocks, so the two original functions may have disjoint supports. |
+| §7, endpoint passage | Finiteness of the rearrangement integral forces at least one decreasing rearrangement to vanish at infinity. Approximate just that side. Integral duality transfers the transpose and supplies the weak density statement. Order continuity is used for the full-dual conclusion. |
+| §8, spectrum | The numerator in the rank-one inverse is nonzero at every scalar root. Its principal part has finite-rank coefficients. Zero persists by injectivity of T and the rank-one inverse test. |
+| Lemma 8.1, multiplicity | The resolvent identity lowers the order by one at each vanishing entry. The detector row kills the range and separates the last chain vector. The implication from Ly in the chain span to y in the span excludes longer chains. For r = 1 the span is a line and the same detector forces Ly = 0. Lean verifies this calculation and the transfer of zero orders through inversion. |
+| §8, specified factors | I replaced a basis-extension argument with two explicit changes of variables. For A the h-coordinate scales by h(e∗)/h(e). For Q the new b-coordinate is the old g-coordinate. Swapping the two vectors or rows gives the respective inverse, and Q fixes e because the pairings agree. Neither denominator is the prescribed moment. The same formulas therefore handle the zero-pairing case. |
+| §9, hyperinvariance | Each row kernel is exactly the range of λI−B. The derivative test gives a nonzero diagonal and the eigenvalue equation gives zero off the diagonal. These tests also prove independence of the quotient classes. The same rows and vectors work for every X. |
+
+## Scope and provenance
+
+The sequence of disk requests must be fixed in advance. Only a subsequence is guaranteed, and the threshold can depend on the compact set of couplings. A finite list of moments does not specify the entire determinant. The common prescribed factors lie in both endpoint spaces. The arbitrary rank-one statement for a particular order-continuous space allows a separate similarity. At infinity we assert weak-star density. Neither positivity of T nor transitivity of T+F is asserted.
+
+The half-line embedding uses the [v1.1.1 source, §5](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/6ca2fd64d19f9ea38201be93db2a2b0adf555c44). The rearrangement method follows the [fully symmetric manuscript](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/2b729c98d3650028fa4adcf3acd011051580e3ae/fully-symmetric) and its attribution to the anonymous Universal Tails manuscript. The references to Universal Tails and the original coupled-block construction follow the cited project sources. I have not independently audited those manuscripts or undertaken an exhaustive priority search.
+
+## Production review
+
+I proofread the new AMS manuscript, including the displayed equations, references and theorem numbering. The notation for the finite coupling entries changed from uᵢ to σᵢ to distinguish them from the stage exponents. In §6 the cut sizes changed from mₙ to rₙ to distinguish them from moments. These are consistent renamings. No change of a sign, inequality direction, constant or quantifier was made as a typographical repair. The substantive changes to the previous note are the enlarged spectral prescription, disk argument, common similarity and subspace result.
+
+In the 18-page revision I clarified the finite changes of weights, specified the integer choice in the multiplier construction, made the smallness condition on ηβ explicit and added a direct proof of the generalized eigenspace formula. These are mathematical edits separate from the prose and typography pass. I checked the new argument against the scalar resolvent identity, including the sign and the simple-root boundary case. I found no additional unresolved local notation or cross-reference issues.
+
+The final PDF was built with Tectonic and cached packages. All 18 pages were rendered for inspection. The final log showed no unresolved references or overfull or underfull boxes. The PDF contains 11 bookmarks and 72 links. Internal page destinations were checked. That check does not establish future availability of external URLs.
+
+## Source and review limits
+
+The initial review used the primary version of Kmita and Lizama, Hexagon 2612.03694v1, in particular Theorem A and §§4–8. The later check confirmed the listing. The PDF host refused a repeat fetch, so the theorem and notation comparison relies on the earlier primary reading. In their notation the acting space H is Hilbert. Here X varies, the scalar row is integration against g, and the determinant variable is reciprocal to the spectral variable. Their Hilbert estimates alone would not give the endpoint estimates used here. The paper reconstructs the relevant steps.
+
+I rechecked [Tcaciuc, §4](https://arxiv.org/pdf/1805.03277v2#page=10), [Claude, Lemmas 3.1–3.2](https://hexagonmath.org/pdf/2612.00240v1#page=2) and the title and setting of [Universal Tails](https://rio2016.5ch.io/test/read.cgi/math/1796352648/-100). The earlier Hilbert-space answer is known after translation of notation. The comparison establishes no global priority for the extension. None of these checks is an independent referee report.
