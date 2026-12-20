@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 215-module Lean development constructs the scalar determinant
+The accompanying 236-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1486,21 +1486,22 @@ admissibility of the new cuts. The iteration preserves the moments
 and supplies the charts of \S5. Lean bounds the error tails in \S6.
 On bounded sequences it proves the sparse power estimates
 and the splitting estimate~\eqref{split} in the sup operator norm.
-On the half-line, Lean constructs both endpoint actions and checks
-their agreement on the intersection. It uses the $K$-functional
-description of fully symmetric spaces. The integral tests on $X$
-are exactly the continuous functionals with measurable densities.
-Both operators have weakly dense orbit tails for this pairing, and
-norm-dense tails when the norm is order continuous. With the empty
-multiset on $L^1$, the perturbation can be a rank-one projection
-$F$ with both $T$ and $T+F$ quasinilpotent.
+On the half-line, Lean identifies $(L^1)^*$ isometrically with
+$L^\infty$ by the bilinear integral. It proves the formula for the
+$K$-functional in \S2 by clipping at $x^*(t)$. This gives the
+equivalence between the two formulations of full symmetry. The
+formal theorem takes the rearrangement inequality as the space
+axiom and both factors as elements of $L^1\cap L^\infty$.
 
 The \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{\mbox{Lean companion}}
-proves Theorems~\ref{main} and~\ref{clusters} in this formulation.
-The same determinant gives the multiplicities, the common subsequences
-and the points used for the subspaces in Corollary~\ref{cuts}.
-We used AI assistance in developing the arguments, editing the manuscript
-and preparing the formal proofs. The review reported here is a self-review.
+proves Theorems~\ref{main} and~\ref{clusters}, including both orbit
+assertions on each space. It constructs the integral associate and
+checks that the same simple roots give the subspaces in
+Corollary~\ref{cuts} on all spaces. For the empty multiset on $L^1$,
+it gives a rank-one projection $F$ with both $T$ and $T+F$
+quasinilpotent. We used AI assistance in developing the arguments,
+editing the manuscript and preparing the formal proofs.
+The review reported here is a self-review.
 
 
 \begin{thebibliography}{9}\raggedright

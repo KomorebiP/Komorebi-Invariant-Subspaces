@@ -2,7 +2,9 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 6aec05514b165e1443e31bc18013423f78bd2adf21fd7f91fa68e37c3b4a7f10. PDF SHA-256 a3c9e5f3e75d3da0f0bf621dac18a46a13d5720b1620b7c7eb1541cbbb3d62ce.
+Current source SHA-256 3a208e1abd970675d7f7229209cb195220e82c569450b83ca34d27dc21b5f040. PDF SHA-256 1fea2af8b403aa00141e1b7745407b57a26770d39bf705ebe6fd41044f634422.
+
+Source at a307de32, SHA-256 6aec05514b165e1443e31bc18013423f78bd2adf21fd7f91fa68e37c3b4a7f10. PDF SHA-256 a3c9e5f3e75d3da0f0bf621dac18a46a13d5720b1620b7c7eb1541cbbb3d62ce.
 
 Source at 36fe1eeb, SHA-256 1ea0eceea6cd096b52a6f51d0543cd2920f05c02720ffa2613722fadeb3f5a02. PDF SHA-256 f6521233c262246df69aa9ee121fed225b463ff1c64432d2b81e37e93bbacfe0.
 
@@ -58,11 +60,11 @@ The first illustrated PDF was built with Tectonic and cached packages. The final
 
 The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. The half-line construction and the [proof map](FORMALIZATION.md#the-simultaneous-half-line-theorem) now cover both actions on each space. The audit checks the Lean statements with their stated hypotheses. The review of their correspondence with the paper is a self-review.
 
-## Audit of the 215-module companion
+## Audit of the 236-module companion
 
 In the preceding edition I checked the correspondence with §§3–5 of the illustrated paper. I added eleven modules for the L¹ proof. IntegralRun now records the zero test, HalfLineScalar retains the separation test, and HalfLineSpectrum includes cyclicity and the two corollaries for Question 2. I rebuilt the affected modules and replayed all 142 together. That audit reported 4,092 local declarations, including 3,023 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed. The dyadic enumeration also required an explicit natural number recursor to eliminate an unsafe auxiliary declaration. I rebuilt the dependent files and ran the same checks again.
 
-For this edition I added 73 modules. I checked the quantifier order by tracing the root set in ScaleTheorem and its inclusion in every OnScale conclusion. The L∞ endpoint is presented as the L¹ dual. The full symmetry hypothesis is K-monotonicity on the sum couple. The formal proof uses those presentations directly. It does not include separate equivalence proofs for the decreasing rearrangement definition or the mathlib L∞ representation. The proof of the associate criterion checks the bound in both directions using measurable phases. I compiled the additions and replayed all 215 modules together. The kernel checked 4,944 local declarations, including 3,662 theorem constants. The only axioms reached were propext, Classical.choice and Quot.sound.
+I kept the 215 previously checked mathematical modules and compiled 21 additional modules. I checked the interpretation of the two endpoints, the rearrangement at flat levels and infinite distribution values, and the order of quantifiers in the new theorem. The joint kernel replay covers 5,181 local declarations, including 3,861 theorem constants. These counts include generated declarations. The only axioms reached were propext, Classical.choice and Quot.sound.
 
 | Obligation | Self-review result |
 |---|---|
@@ -98,7 +100,10 @@ For this edition I added 73 modules. I checked the quantifier order by tracing t
 | Endpoints and consistency | Passed. DualEndpoint, EndpointPencils and CommonActions identify the actions, transfer powers and establish agreement on overlaps. |
 | Integral testing | Passed. AssociateNorm proves the absolute-integral bound in both directions. IntegralOrbits and IntegralAssociate prove weak density of every tail. |
 | Norm testing | Passed. LebesgueOrder derives the small-support estimate from order continuity. NormOrbits proves density in both orientations. |
-| Simultaneous prescription | Passed for the K-functional presentation. The scalar root set and subsequences precede the choice of X. HalfLinePencils includes the prescribed factors, both endpoints and every OnScale conclusion. |
+| L¹ dual and L∞ | Passed. The Riesz representation on a weighted Hilbert space gives a density. The essential bound, approximation in L¹ and isometric inverse are checked. |
+| K-functional and rearrangements | Passed. The distribution identity includes infinite level measures. Clipping attains the infimum at every positive t. The real integral is finite there. |
+| Fully symmetric spaces | Passed. Both conversions are checked. The concrete L¹ and L∞ spaces satisfy the rearrangement axiom and the two actions agree almost everywhere on the intersection. |
+| Simultaneous prescription | Passed. The common root set, counts and subsequences precede the quantifier over fully symmetric spaces. The two input factors are L¹ classes that belong to L∞. The zeroth moment is forced by their pairing. |
 | Hyperinvariant subspaces | Passed. The common indices work for every realization. The resolvent tests agree on overlaps and give separate dimension and codimension witnesses. |
 
 The current PDF updates only the verification text on page 22. I checked that the other 21 rendered pages match the preceding illustrated edition pixel for pixel, and inspected the new closing page. I did not change the proofs or the figures. This is a self-review.
