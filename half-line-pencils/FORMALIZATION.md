@@ -78,7 +78,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The paper's verification paragraph describes the original nine-module companion. This guide records the expanded companion for the same PDF and LaTeX source.
+The verification note on page 22 summarizes the 24-module companion. The diagrams illustrate the written argument. The formal results and their hypotheses are unchanged.
 
 ## Audit procedure
 

@@ -20,7 +20,7 @@ reviews, whose evidence remains included.
 
 [**Rank-one spectral prescription and cyclicity on the half-line**](half-line-pencils/paper/HalfLinePencils.pdf) · December 19, 2026
 
-We prescribe the nonzero spectrum of a rank-one perturbation and finitely many moments across fully symmetric function spaces. The paper also gives local counts of simple eigenvalues and a common family of hyperinvariant half-spaces. The [24-module Lean companion](half-line-pencils/README.md) constructs the determinant and verifies the spectral and gauge conclusions on bounded sequences. It proves weak density and its transpose counterpart for a dual pair under explicit construction hypotheses. The [formalization guide](half-line-pencils/FORMALIZATION.md) lists the remaining steps for the simultaneous half-line theorem.
+We prescribe the nonzero spectrum of a rank-one perturbation and finitely many moments across fully symmetric function spaces. The paper also gives local counts of simple eigenvalues and a common family of hyperinvariant half-spaces. The [guide to the twelve figures](half-line-pencils/README.md#guide-to-the-figures) lists the diagrams by section and page. The [24-module Lean companion](half-line-pencils/README.md) constructs the determinant and verifies the spectral and gauge conclusions on bounded sequences. It proves weak density and its transpose counterpart for a dual pair under explicit construction hypotheses. The [formalization guide](half-line-pencils/FORMALIZATION.md) lists the remaining steps for the simultaneous half-line theorem.
 
 [LaTeX source](half-line-pencils/paper/HalfLinePencils.tex) · [Paper, proofs and replay logs (ZIP)](half-line-pencils/HalfLinePencils-AMS-Lean.zip)
 

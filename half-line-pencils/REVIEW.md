@@ -1,8 +1,10 @@
 # Mathematical self-review
 
-19 December 2026 · HalfLinePencils · TQ2–03
+19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Reviewed source SHA-256 45289b91c512fccaf5e3b171a79559ed32413cb1b738257e01f3c9b10fe4f266. PDF SHA-256 4cb0b3181b28b7302859e842cac576ad7b71009c1c09878fe3d03c1845cfcf99.
+Illustrated source SHA-256 c90f66bd5dca61af376e2f4de4e17fe8cc9cfc946fc0e4824bb971738c8f9864. PDF SHA-256 bc20a5a6694baeb1e1bf1bdccf6981d60d88a317e04b210a3665c297de450fd5.
+
+Earlier 18-page source SHA-256 45289b91c512fccaf5e3b171a79559ed32413cb1b738257e01f3c9b10fe4f266. PDF SHA-256 4cb0b3181b28b7302859e842cac576ad7b71009c1c09878fe3d03c1845cfcf99.
 
 ## Assessment
 
@@ -42,11 +44,15 @@ I proofread the new AMS manuscript, including the displayed equations, reference
 
 In the 18-page revision I clarified the finite changes of weights, specified the integer choice in the multiplier construction, made the smallness condition on ηβ explicit and added a direct proof of the generalized eigenspace formula. These are mathematical edits separate from the prose and typography pass. I checked the new argument against the scalar resolvent identity, including the sign and the simple-root boundary case. I found no additional unresolved local notation or cross-reference issues.
 
-The final PDF was built with Tectonic and cached packages. All 18 pages were rendered for inspection. The final log showed no unresolved references or overfull or underfull boxes. The PDF contains 11 bookmarks and 72 links. Internal page destinations were checked. That check does not establish future availability of external URLs.
+The earlier 18-page PDF had 11 bookmarks and 72 links. I rendered all 22 pages of the illustrated edition and checked the twelve drawings against their captions and the surrounding argument. I checked the finite matching example, the reciprocal disk and boundary point, the normalized radii in the Rouché comparison, the visit indices and the three levels of averages in the descent tree. The examples illustrate the proof and supply no additional hypotheses.
+
+After removing the new figure blocks, their introductory sentences and a page break, I compared the source from the start of the document through the last proof with the 18-page edition. It matches exactly. The bibliography also matches. I corrected the PDF title metadata and updated the closing note to describe the expanded companion.
+
+The illustrated PDF was built with Tectonic and cached packages. The final log showed no unresolved references or overfull or underfull boxes. The PDF contains 11 bookmarks and 84 links. I checked the internal page destinations, including the links to all twelve figures. That check does not establish future availability of external URLs.
 
 ## Expanded Lean verification
 
-The paper and its source retain the hashes above. The newer Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
+All 24 Lean modules and the kernel replay log match the previous edition byte for byte. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
 
 ## Source and review limits
 

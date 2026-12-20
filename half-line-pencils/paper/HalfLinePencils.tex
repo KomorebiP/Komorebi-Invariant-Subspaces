@@ -1,6 +1,36 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amsmath,amssymb,mathtools,microtype}
-\usepackage[unicode,hidelinks,pdftitle={Rank-one spectral prescription on the half-line},pdfauthor={Komorebi P.}]{hyperref}
+% The figures are vector drawings. Coordinates are in TeX points.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{FigInk}{HTML}{20364C}
+\definecolor{FigMid}{HTML}{516478}
+\definecolor{FigLine}{HTML}{A2B1BE}
+\definecolor{FigSea}{HTML}{006C70}
+\definecolor{FigRust}{HTML}{A7411D}
+\definecolor{FigPale}{HTML}{EDF2F5}
+\definecolor{FigMint}{HTML}{DEF0ED}
+\definecolor{FigPeach}{HTML}{FAE7DB}
+\tikzset{
+ paper diagram/.style={x=1pt,y=1pt,draw=FigInk,text=FigInk,
+   line cap=round,line join=round,line width=.6pt,
+   font=\footnotesize,inner sep=1.6pt,outer sep=0pt,
+   >={Stealth[length=4.7pt,width=4pt]}},
+ note/.style={font=\sffamily\footnotesize,text=FigMid},
+ tag/.style={font=\sffamily\bfseries\footnotesize,text=FigInk},
+ axis/.style={draw=FigMid,line width=.52pt,->},
+ guide/.style={draw=FigLine,line width=.48pt},
+ trace/.style={draw=FigMid,dash pattern=on 2.2pt off 2.2pt},
+ sea/.style={draw=FigSea,fill=FigMint,line width=.85pt},
+ rust/.style={draw=FigRust,fill=FigPeach,line width=.85pt},
+ patharrow/.style={draw=FigSea,line width=1.05pt,->}
+}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.12}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 3pt}
+\usepackage[unicode,hidelinks,pdftitle={Rank-one spectral prescription and cyclicity on the half-line},pdfauthor={Komorebi P.}]{hyperref}
 \setlength{\emergencystretch}{1.7em}
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -107,6 +137,41 @@ $n$ satisfy
 \]
 The subsequence is common to all $X$ and $K$.
 \end{theorem}
+% Figure sector
+Figure~\ref{fig:sector} shows how the disk counts can be used inside a
+single sector.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+% One possible configuration of requested simple points.
+\fill[FigPale] (16,0)--(265,47)--(265,-47)--cycle;
+\draw[FigMid] (265,47)--(16,0)--(265,-47);
+\draw[trace] (16,0)--(268,0);
+\draw[axis] (16,-17)--(16,38) node[above] {$\operatorname{Im}\lambda$};
+\draw[axis] (265,0)--(302,0) node[right] {$\operatorname{Re}\lambda$};
+\fill[FigInk] (16,0) circle (1.7pt);
+\node[below left] at (14,-2) {$0$};
+\node at (243,31) {$V$};
+\foreach \x/\r in {53/5.5,102/12,197/26}
+  \draw[sea] (\x,0) circle (\r pt);
+\foreach \x/\y in {51/1.6,55/-1.6,96/3,100/-5,108/3,
+  179/5,189/-11,193/13,199/1,208/15,212/-8}
+  \fill[FigRust] (\x,\y) circle (1.6pt);
+\draw[guide] (53,-6)--(53,-22);
+\draw[guide] (102,-13)--(102,-28);
+\draw[guide] (197,-27)--(197,-40);
+\node[below] at (53,-22) {$U_{l,j_{n+2}}$};
+\node[below] at (102,-28) {$U_{l,j_{n+1}}$};
+\node[below] at (197,-40) {$U_{l,j_n}$};
+\draw[patharrow] (169,37)--(60,19);
+\node[note,rotate=9.4,above] at (114,29) {increasing index};
+\end{tikzpicture}
+\caption{Three selected disks approaching zero in a sector $V$.
+For one fixed coupling, the dots illustrate lower bounds of six,
+three and two simple eigenvalues, read from right to left. The disks
+are chosen before the coupling.}\label{fig:sector}
+\end{figure}
+% End figure sector
 
 \begin{corollary}\label{gauge}
 For any countable family of positive nondecreasing functions
@@ -169,6 +234,32 @@ is a sum, equivalently the supremum of all finite matched sums
 $\sum_i|x_{a_i}y_{b_i}|$ with no repetition on either side. This follows by
 sorting finite samples and taking suprema. In particular the sequence
 functional is lower semicontinuous for coordinate convergence.
+% Figure matching
+The finite calculation in Figure~\ref{fig:matching} illustrates why we
+allow independent permutations of the two samples.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\foreach \dx/\titletext in {0/Original order,174/Decreasing order}{
+  \begin{scope}[xshift=\dx pt]
+    \node[tag] at (83,91) {\titletext};
+    \draw[guide] (20,45)--(150,45);
+    \node[left] at (18,61) {$|x|$};
+    \node[left] at (18,28) {$|y|$};
+  \end{scope}}
+\draw[guide] (161,0)--(161,91);
+\foreach \x/\a/\b in {40/2/5,84/4/1,128/1/3,214/4/5,258/2/3,302/1/1}{
+  \draw[sea] (\x-10,47) rectangle (\x+10,47+6*\a);
+  \draw[rust] (\x-10,43) rectangle (\x+10,43-6*\b);
+  \node[above] at (\x,47+6*\a) {$\a$};
+  \node[below] at (\x,43-6*\b) {$\b$};}
+\node at (83,-9) {$2\cdot5+4\cdot1+1\cdot3=17$};
+\node at (257,-9) {$4\cdot5+2\cdot3+1\cdot1=27$};
+\end{tikzpicture}
+\caption{Each column pairs two moduli. Sorting both samples in
+the same order gives the largest matched sum, here $J(x,y)=27$.}\label{fig:matching}
+\end{figure}
+% End figure matching
 
 For a consistent endpoint contraction $B$ on $L^1+L^\infty$,
 \begin{equation}\label{ep}
@@ -221,6 +312,35 @@ $a_j\ge1/(j+1)$. Write $\Gamma(i,k)=\prod_{r<k}\gamma_{i+r}$.
 The power $B^p$ is approximable in endpoint norm by finite matrices,
 since its weights tend to zero. Also $\sn{B^k}^{1/k}\to0$ by taking
 successive products of the weights of $B^p$.
+% Figure shift
+Figure~\ref{fig:shift} tracks one coordinate through two successive
+applications of $B^p$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\foreach \i/\start in {0/0,1/110,2/220}{
+  \fill[FigPale,rounded corners=2pt] (\start,4) rectangle (\start+94,40);
+  \node[note,below] at (\start+47,3) {block $\i$};}
+\foreach \i/\x in {0/14,1/47,2/80,3/124,4/157,5/190,6/234,7/267,8/300}{
+  \node at (\x,21) {$f_{\i}$};}
+\foreach \x in {14,47,124,157,234,267}{
+  \draw[->] (\x+8,21)--(\x+24,21);
+  \node[above,font=\scriptsize] at (\x+16,22) {$1$};}
+\foreach \x/\j in {80/0,190/1}{
+  \draw[FigRust,line width=1.1pt,->] (\x+9,21)--(\x+35,21);
+  \node[above,text=FigRust] at (\x+22,22) {$\lambda_\j$};}
+\foreach \x/\j in {47/0,157/1}{
+  \draw[patharrow] (\x+1.7,37) .. controls (\x+20,72) and (\x+90,72) .. (\x+108.3,37);
+  \node[above,text=FigSea] at (\x+55,65) {$B^3 f_{\the\numexpr 1+3*\j\relax}
+    =\lambda_\j f_{\the\numexpr 4+3*\j\relax}$};}
+\draw[->] (309,21)--(322,21);
+\node[right] at (323,21) {$\cdots$};
+\end{tikzpicture}
+\caption{The shift with $p=3$. Each three-step path crosses
+exactly one block boundary and retains its position in the next block.
+Only the boundary weight contributes to the product.}\label{fig:shift}
+\end{figure}
+% End figure shift
 
 \begin{lemma}\label{shift}
 For a nonzero bounded sequence $w$ let $E_w$ be the completion of the
@@ -341,6 +461,43 @@ $\nn{v_0}_\infty,\nn{w_{D-1}}_\infty\ge b_*$.
 \begin{proof}
 We adapt \cite[Proposition 4.3 and \S\S5--6]{kl}. We give the estimates
 because Hilbert norm bounds alone would not imply \eqref{est}.
+% Figure copies
+Figure~\ref{fig:copies} records the two positions that carry the old
+vector through this extension.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\draw[sea] (120,79) rectangle (174,97);
+\draw[guide,fill=FigPale] (174,79) rectangle (200,97);
+\node at (147,88) {$u$};
+\node at (187,88) {$0$};
+\node[note,right] at (208,88) {after padding};
+\draw[patharrow] (138,77) .. controls (128,58) and (49,70) .. (40,46);
+\draw[patharrow] (182,77) .. controls (192,58) and (271,70) .. (280,46);
+\node[text=FigSea] at (160,62) {$h$};
+\foreach \x in {0,240}{
+  \draw[sea] (\x,24) rectangle (\x+54,44);
+  \draw[guide,fill=FigPale] (\x+54,24) rectangle (\x+80,44);
+  \node at (\x+27,34) {$u$};
+  \node at (\x+67,34) {$0$};}
+\foreach \x in {84,183}{
+  \draw[guide,fill=FigPale] (\x,24) rectangle (\x+53,44);
+  \node at (\x+26.5,34) {$0$};}
+\node at (160,34) {$\cdots$};
+\node[note] at (40,13) {position $0$};
+\node[note] at (160,13) {interior positions};
+\node[note] at (280,13) {position $D-1$};
+\node[text=FigRust] at (40,-2) {$-1$};
+\node at (160,-2) {$0$};
+\node[text=FigSea] at (280,-2) {$+1$};
+\node[left] at (11,-2) {$\Sigma$};
+\end{tikzpicture}
+\caption{The embedding $h$ copies the padded vector into the two
+outer positions of the first $D$ blocks. The last row gives the
+multipliers of $\Sigma$. The averaging map $h^\flat$ recovers $u$
+on the old coordinates.}\label{fig:copies}
+\end{figure}
+% End figure copies
 
 \slot{A finite coupling}
 Write $a_0=a_m\oplus0_{d-m}$ temporarily. For any $u>0$ a sufficiently
@@ -482,6 +639,33 @@ $\widetilde\psi=\Phi V(t)^{-1}$ with
 $\Phi_j(t^ie)=\epsilon^{-j}\widetilde m_{dj+i}/W_j$.
 We verify summability and closeness, retaining the order of choices in
 \cite[Lemma 6.1]{kl}.
+% Figure bands
+Figure~\ref{fig:bands} shows the gap between the prescribed coefficients
+and the first possible change.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\draw[axis] (4,19)--(331,19);
+\draw[rust] (19,22) rectangle (50,32);
+\node[above,text=FigRust] at (34.5,34) {fixed};
+\foreach \x/\n in {19/0,50/{N+2},115/d,211/{2d},307/{3d}}{
+  \draw (\x,16)--(\x,22);
+  \node[below] at (\x,15) {$\n$};}
+\foreach \x/\w/\j/\lower in {115/12/1/{d-a},211/24/2/{2d-2a},307/36/3/{3d-3a}}{
+  \draw[sea] (\x-\w,22) rectangle (\x,32);
+  \draw[guide] (\x-\w,33)--(\x-\w,45);
+  \node[above] at (\x-\w,46) {$\lower$};
+  \node[above,text=FigSea] at (\x-\w,62) {$j=\j$};}
+\draw[trace] (51,27)--(102,27);
+\node[note] at (76,36) {gap};
+\node[note,below] at (321,-1) {degree};
+\end{tikzpicture}
+\caption{Possible degrees of the first three groups in
+$\Xi(z^{-1},\epsilon z^d)$. Each band runs from $dj-aj$ to $dj$.
+Because the first band starts above $N+2$, multiplication by the
+exponential preserves the moments through index $N+1$.}\label{fig:bands}
+\end{figure}
+% End figure bands
 
 \slot{Summing the errors}
 Use provisional products first, denoting the rows by $\Phi_j^0$.
@@ -602,6 +786,50 @@ $L+u$ stays bounded there. This proves the first estimate. On the
 original disk a monomial $s^kv^j$ contributes at most
 $\eta^j(\rho R)^{dj}R^{-k}$ for $R>0$ and $dj>k$.
 \end{proof}
+% Figure reciprocal
+Figure~\ref{fig:reciprocal} illustrates the inversion. If
+$1/\zeta\in U$ and $\sup_{w\in U}|w|<\rho$, then $|\rho\zeta|>1$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+% The two axes have independent scales. The disks are exact inverse images.
+\begin{scope}[xshift=58pt]
+  \draw[trace] (0,0) circle (48pt);
+  \draw[axis] (-56,0)--(70,0) node[right] {$\operatorname{Re} w$};
+  \draw[axis] (0,-54)--(0,57);
+  \node[above] at (0,60) {spectral variable $w$};
+  \node[below left] at (-1,-1) {$0$};
+  \draw[sea] (24,0) circle (8pt);
+  \node[above,text=FigSea] at (26,15) {$U$};
+  \fill[FigRust] (24,8) circle (2pt);
+  \draw[FigRust] (24,8)--(14,21)--(-7,21);
+  \node[left,text=FigRust] at (-7,21) {$w_0$};
+  \node[below right] at (49,-1) {$1$};
+  \node[below] at (0,-56) {$|w-\tfrac12|<\tfrac16$};
+\end{scope}
+\draw[patharrow] (143,6)--(187,6);
+\node[above] at (165,10) {$z=1/w$};
+\begin{scope}[xshift=228pt]
+  \draw[trace] (0,0) circle (28pt);
+  \draw[axis] (-34,0)--(94,0) node[above=6pt] {$\operatorname{Re}z$};
+  \draw[axis] (0,-54)--(0,57);
+  \node[above] at (30,60) {determinant variable $z$};
+  \node[below left] at (-1,-1) {$0$};
+  \node[below right] at (29,-1) {$1$};
+  \draw[sea] (63,0) circle (21pt);
+  \node[text=FigSea] at (63,7) {$1/U$};
+  \fill[FigRust] (50.4,-16.8) circle (2pt);
+  \draw[FigRust] (50.4,-16.8)--(40,-34)--(33,-34);
+  \node[left,text=FigRust] at (33,-34) {$1/w_0$};
+  \node[below] at (30,-56) {$|z-\tfrac94|<\tfrac34$};
+\end{scope}
+\end{tikzpicture}
+\caption{Inversion sends the open disk $U$ to the disk on the
+right. The marked boundary point $w_0=\tfrac12+\tfrac i6$ maps to
+$\tfrac95-\tfrac35 i$. Both dashed circles have radius one. The two
+panels use different scales.}\label{fig:reciprocal}
+\end{figure}
+% End figure reciprocal
 
 \begin{lemma}\label{count}
 Let $K\subset\C\setminus\{0,1\}$ be compact and $q\ge1$ an integer.
@@ -627,6 +855,40 @@ with multiplicity for each $k$. The levels are distinct. Exponentiation
 has nonzero derivative, and $z_d$ is injective and conformal. The
 resulting zeros in the $z$-plane are therefore distinct and simple.
 \end{proof}
+% Figure rouche
+The two error bounds in this comparison are drawn to scale in
+Figure~\ref{fig:rouche}.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\begin{scope}[xshift=65pt]
+  \fill[FigPale] (0,0) circle (55pt);
+  \draw[FigInk,line width=.9pt] (0,0) circle (55pt);
+  \draw[trace] (0,0) circle (17.1875pt);
+  \draw[sea] (0,0) circle (13.75pt);
+  \draw[FigMid,->] (0,0)--(-39,38.7);
+  \node at (-27,12) {$\tfrac12$};
+  \fill[FigInk] (0,0) circle (1.1pt);
+  \draw[FigRust] (13.75,0) circle (3.4375pt);
+  \fill[FigRust] (13.75,0) circle (1.1pt);
+  \draw[FigRust] (17.1875,0)--(57,27)--(76,27);
+  \node[above,text=FigRust] at (66.5,28) {$1/32$};
+  \node[below] at (0,-58) {comparison circle};
+\end{scope}
+\begin{scope}[xshift=150pt]
+  \node[tag,right] at (0,47) {After division by $P M_d$};
+  \node[right] at (0,24) {$\displaystyle\left|\frac{l_\alpha+kP}{PM_d}\right|\le\frac18$};
+  \node[right] at (0,-2) {$\displaystyle\left|\frac{H(t)-PM_d(1+t)}{PM_d}\right|\le\frac1{32}$};
+  \draw[guide] (0,-20)--(163,-20);
+  \node[right] at (0,-38) {$\displaystyle\frac18+\frac1{32}=\frac5{32}<\frac12$};
+\end{scope}
+\end{tikzpicture}
+\caption{The level offset lies in the shaded inner disk.
+Allowing the full logarithm error increases the radius to $5/32$
+(dashed circle), strictly below $|t|=1/2$. The small circle illustrates
+the largest allowed error at a boundary offset.}\label{fig:rouche}
+\end{figure}
+% End figure rouche
 
 \section{The common half-line operator}
 At level $n$ let the model be $(A_n,e_n,\psi_n)$, the next chosen cut
@@ -667,6 +929,36 @@ and $|u-u_n|\le2^{-n}$ on $|z|\le R_n$. In particular the subsequent
 corrections on each selected image total at most one. Also $u$ takes
 every complex value $b$. On a sufficiently late circle $|u|>2|b|$,
 so Rouch\'e's theorem applied to $u$ and $u-b$ gives the claim.
+% Figure visits
+Reading across any row of Figure~\ref{fig:visits} gives the stages
+at which we choose disks for that request.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[note,left] at (32,73) {round};
+\foreach \l in {1,2,3,4}{
+  \node[left] at (32,73-15*\l) {$l=\l$};
+  \draw[guide] (37,73-15*\l)--(315,73-15*\l);}
+\foreach \x in {62,118,202}{\draw[trace] (\x,3)--(\x,65);}
+\foreach \n/\l in {0/1,1/1,2/2,3/1,4/2,5/3,6/1,7/2,8/3,9/4}{
+  \node[below] at (48+28*\n,1) {$\n$};
+  \ifnum\l=2
+    \draw[FigRust,densely dotted] (48+28*\n,42)--(48+28*\n,1);
+    \fill[FigRust] (48+28*\n-3,40) rectangle (48+28*\n+3,46);
+  \else
+    \fill[FigSea] (48+28*\n,73-15*\l) circle (2.8pt);
+  \fi}
+\node[note,below left] at (32,1) {stage $n$};
+\node[right] at (316,43) {$\cdots$};
+\foreach \x/\labeltext in {48/1,90/2,160/3,258/4}
+  \node[note] at (\x,73) {$\labeltext$};
+\end{tikzpicture}
+\caption{Round $k$ visits requests $1,\ldots,k$ in this example.
+Squares mark the visits to request $2$ at stages $n=2,4,7,\ldots$.
+Each visit selects a later disk. The stage number can differ from
+the disk index.}\label{fig:visits}
+\end{figure}
+% End figure visits
 
 \slot{Splitting the old polynomials}
 Begin with $\mathcal F_0=\{0\}$. Choose
@@ -717,6 +1009,51 @@ $\pa{\mathcal L_n(M)v}{w}=\pa{v}{\mathcal L_n(M^\top)w}$.
 These lifts need not preserve the identity. In
 particular, we use the equality between lifting a polynomial and
 evaluating it on the lift only for polynomials vanishing at zero.
+% Figure cells
+Figure~\ref{fig:cells} distinguishes the spatial order of the cells
+from their order in the matrix.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[note,left] at (64,87) {old cells};
+\node[note,left] at (64,58) {after bisection};
+\node[note,left] at (64,9) {by position};
+\foreach \x/\a in {70/a,114/b,158/c}{
+  \draw[guide,fill=FigPale] (\x,78) rectangle (\x+44,96);
+  \node at (\x+22,87) {$\a$};
+  \draw[guide] (\x,78)--(\x,67);
+  \draw[sea] (\x,49) rectangle (\x+22,67);
+  \draw[rust] (\x+22,49) rectangle (\x+44,67);
+  \node at (\x+11,58) {$\a$};
+  \node at (\x+33,58) {$\a$};}
+\draw[guide] (202,78)--(202,67);
+\foreach \x in {202,224,246,268}
+  \draw[guide,fill=FigPale] (\x,49) rectangle (\x+22,67);
+\node[right] at (292,58) {$\cdots$};
+\node[note] at (250,87) {appended cells};
+\draw[guide,->] (250,78)--(250,69);
+\foreach \x/\y in {81/81,125/103,169/125}
+  \draw[FigSea,->] (\x,48) .. controls (\x,36) and (\y,32) .. (\y,20);
+\foreach \x/\y in {103/237,147/259,191/281}
+  \draw[FigRust,->] (\x,48) .. controls (\x,34) and (\y,36) .. (\y,20);
+\foreach \k/\a in {0/a,1/b,2/c}{
+  \draw[sea] (70+22*\k,0) rectangle (92+22*\k,18);
+  \draw[rust] (226+22*\k,0) rectangle (248+22*\k,18);
+  \node at (81+22*\k,9) {$\a$};
+  \node at (237+22*\k,9) {$\a$};}
+\foreach \x in {136,292}{
+  \draw[guide,fill=FigPale] (\x,0) rectangle (\x+20,18);
+  \node at (\x+10,9) {$0$};}
+\node at (191,9) {$\cdots$};
+\node[note,below] at (113,-2) {slot $0$};
+\node[note,below] at (269,-2) {slot $D-1$};
+\end{tikzpicture}
+\caption{Bisection of three cells with values $a,b,c$.
+Left children occupy the start of slot $0$ and right children the
+start of slot $D-1$. The embedded vector is zero on appended cells.
+Some blocks and padding are omitted.}\label{fig:cells}
+\end{figure}
+% End figure cells
 
 The union of the step spaces is dense in $L^1$. The lifts and their
 transposes therefore extend to $L^1$, with the same bounds. Duality
@@ -807,6 +1144,33 @@ interval forcing slot $D-1$. By the union bound the conditions of
 \eqref{sep} hold together with probability at least $1/2$ for a fixed
 sufficiently large $n$ and every $M\ge n$. Fix $n$ large enough that
 $J(x,y)2^{-2n-7}\le 2^{-n-2}$ as well.
+% Figure descent
+In Figure~\ref{fig:descent}, exactly half of the paths are good.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\foreach \y/\j in {93/{n+3},64/{n+2},35/{n+1},6/n}{
+ \node[left] at (32,\y) {$\j$};
+ \draw[guide] (39,\y)--(45,\y);}
+\foreach \x/\y/\w in {182/93/72,110/64/36,254/64/36,74/35/18,146/35/18,218/35/18,290/35/18}{
+  \draw[FigSea,line width=.82pt] (\x,\y)--(\x-\w,\y-29);
+  \draw[FigRust,line width=.82pt,densely dashed] (\x,\y)--(\x+\w,\y-29);}
+\foreach \x/\y/\p in {182/93/{1/2},110/64/{1/4},254/64/{3/4},74/35/0,146/35/{1/2},218/35/{1/2},290/35/1}
+  \node[fill=white,draw=FigMid,rounded corners=4pt,minimum width=26pt,minimum height=15pt]
+     at (\x,\y) {$\p$};
+\foreach \x in {56,92,128,236} \draw[FigMid,fill=white] (\x,6) circle (3.6pt);
+\foreach \x in {164,200,272,308} \fill[FigInk] (\x,6) circle (3.6pt);
+\node[above,text=FigSea] at (136,82) {slot $0$};
+\node[above,text=FigRust] at (244,82) {slot $D-1$};
+\node[note,below] at (19,-3) {level};
+\node[note,below] at (182,-3) {four good paths out of eight};
+\end{tikzpicture}
+\caption{A three-step descent with equal branch weights.
+Filled leaves satisfy all the required tests. Each internal label is
+the fraction of good leaves below it. The same path is taken for both
+members of the pair.}\label{fig:descent}
+\end{figure}
+% End figure descent
 
 \slot{Combining the paths}
 For level $j$ set $H_j(v,w)=\max_{q\in\mathcal F_j}
@@ -903,6 +1267,37 @@ Thus $Lv_0=0$ and $Lv_{j+1}=v_j$ for $0\le j<r-1$.
 Since $v_0\ne0$, applying the largest relevant power of $L$ to a
 putative dependence proves independence. Their span $M$ lies in
 $\ker L^r$.
+% Figure chain
+Figure~\ref{fig:chain} shows the action of $L$ and $\tau$ when $r=4$.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[left,note] at (55,68) {vector};
+\node[left] at (55,12) {$\tau$};
+\draw[guide] (64,26)--(325,26);
+\foreach \x/\j/\k in {98/0/1,164/1/2,230/2/3,296/3/4}{
+  \node at (\x,68) {$\ifnum\k=1 R\else R^{\k}\fi e$};
+  \draw[guide] (\x,59)--(\x,51);
+  \ifnum\j=3
+    \draw[rust] (\x,40) circle (11pt);
+    \node[text=FigRust] at (\x,12) {$\ne0$};
+  \else
+    \draw[sea] (\x,40) circle (11pt);
+    \node at (\x,12) {$0$};
+  \fi
+  \node at (\x,40) {$v_\j$};}
+\foreach \x in {296,230,164}{
+  \draw[FigInk,line width=.9pt,->] (\x-13,40)--(\x-53,40);
+  \node[above] at (\x-33,41) {$L$};}
+\draw[FigInk,line width=.9pt,->] (85,40)--(69,40);
+\node at (63,40) {$0$};
+\end{tikzpicture}
+\caption{An order-four zero gives a chain of length four.
+Read the arrows from right to left. The functional $\tau$ vanishes on
+the first three vectors and on $\ran L$, so no vector can map to
+$v_3$ under $L$.}\label{fig:chain}
+\end{figure}
+% End figure chain
 
 For the reverse inclusion at every power, observe that
 \[
@@ -1029,27 +1424,66 @@ $I$ are linearly independent in $M_X(I)$ and those indexed by its
 complement have independent cosets in $X/M_X(I)$, by testing against
 the corresponding rows. This proves both dimension assertions.
 \end{proof}
+% Figure indices
+For the even indices, Figure~\ref{fig:indices} shows the two independent
+families in the proof.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\foreach \j in {0,...,5}{
+  \node at (36+18*\j,113) {$v_{\j}$};
+  \node[left] at (20,95-16*\j) {$f_{\j}$};
+  \foreach \k in {0,...,5}{
+    \ifnum\j=\k
+      \ifodd\j
+        \draw[rust] (36+18*\j-4,95-16*\k-4) rectangle (36+18*\j+4,95-16*\k+4);
+      \else
+        \fill[FigSea] (36+18*\j,95-16*\k) circle (4.2pt);
+      \fi
+    \else
+      \node[text=FigMid,font=\scriptsize] at (36+18*\j,95-16*\k) {$0$};
+    \fi}}
+\draw[FigMid] (28,103)--(25,103)--(25,7)--(28,7);
+\draw[FigMid] (134,103)--(137,103)--(137,7)--(134,7);
+\node at (146,2) {$\ddots$};
+\fill[FigSea] (176,89) circle (4.2pt);
+\node[tag,right] at (188,89) {In the subspace};
+\node[right] at (188,72) {$v_0,\ v_2,\ v_4,\ \ldots$};
+\draw[guide] (170,56)--(321,56);
+\draw[rust] (172,32) rectangle (180,40);
+\node[tag,right] at (188,36) {In the quotient};
+\node[right] at (188,19) {$[v_1],\ [v_3],\ [v_5],\ \ldots$};
+\end{tikzpicture}
+\caption{The matrix $(f_i(v_j))$ for $I=\{0,2,4,\ldots\}$.
+Both symbols denote nonzero entries. The odd rows vanish on
+$M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
+\end{figure}
+% End figure indices
 
+\newpage
 \section*{Verification and acknowledgments}
-The accompanying Lean development proves the limiting operator
-theorem from stage estimates and separation tests. It also checks
+The accompanying 24-module Lean development constructs the scalar determinant
+with the prescribed zero orders, moments and local counts.
+On the space of bounded complex sequences it realizes the spectral
+prescription and the divergence conclusions of Corollary~\ref{gauge}.
+This sequence model has invariant subspaces. Lean also checks
 the generalized eigenspace calculation in Lemma~\ref{chain},
-the two rank-one changes of variables in \S8,
-the count of simple roots from logarithmic chart bounds, the
-common subsequence for compact sets of couplings, and the
-hyperinvariant subspace argument in Corollary~\ref{cuts}.
+the rank-one changes of variables in \S8 and the subspace argument
+in Corollary~\ref{cuts}.
 
-The construction of the shifts and the finite coupling, the
-realization of the stages on the half-line, the pairing and chart estimates,
-and the realization of the similarity on the whole scale are proved
-in the paper. The Lean code takes inputs from these
-arguments as hypotheses. The
+For a dual pair, the formal proof of the density conclusions assumes
+the operator models, lift estimates and separation tests. The
+simultaneous construction on the half-line remains partially
+formalized. The outstanding steps include the weighted shift
+estimates of \S3, the coupled extension of \S4, the dyadic lifts
+and integral estimates of \S\S6--7, and compatibility across the
+function spaces. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{companion guide and source files}
 list the precise dependencies. We used AI assistance in developing the arguments,
 editing the manuscript and preparing the formal proofs. The review
 reported here is a self-review.
 
-\clearpage
+
 \begin{thebibliography}{9}\raggedright
 \bibitem{ut} Anonymous, \emph{Universal tails and entire functions without invariant subspaces}, online manuscript, December 4, 2026, \href{https://rio2016.5ch.io/test/read.cgi/math/1796352648/-100}{thread 1796352648, posts 3 ff.}
 \bibitem{claude} Claude and Anthropic, \emph{A counterexample to the invariant subspace problem on $\ell^2$}, \href{https://hexagonmath.org/2612.00240v1}{Hexagon 2612.00240v1}, 2026.
