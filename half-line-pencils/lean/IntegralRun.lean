@@ -22,6 +22,7 @@ theorem integral_run (K : ℕ) (hΩ : Differentiable ℂ Ω) (h0 : Ω 0 = 1)
     (req : Requests) (b : ℕ → ℂ) :
     ∃ (r : Schedule.Run (stages hΩ) Ω req (K+3))
       (p : ∀ n, Visit n (r.a n).state (r.a (n+1)).state) (g : ℝ → ℂ),
+      0 ∈ (r.a 0).state.family ∧
       (r.a 0).state.o.u = Jet.seed Ω b K ∧
       (∀ l, StageSupply r.u r.R Ω (req.U l) (req.q l)) ∧
       (∀ n, initial r p n = (Set.Ico (0:ℝ) 1).indicator (fun _ => (1:ℂ))) ∧
@@ -63,7 +64,7 @@ theorem integral_run (K : ℕ) (hΩ : Differentiable ℂ Ω) (h0 : Ω 0 = 1)
     exact ⟨hs,Jet.moments hΩ h0 hjet _ hs⟩
   obtain ⟨g,hg,hl,hb,he,hu',hd⟩ :=
     limit_row r p ident0 (fun n => (hm n).2.1 0 (Nat.zero_le _))
-  exact ⟨r,p,g,by rw [eq];exact hu,r.supply,unit_interval r p ident0,hm,
+  exact ⟨r,p,g,by rw [eq];simp [seedState],by rw [eq];exact hu,r.supply,unit_interval r p ident0,hm,
     lifted_matching r p,hg,hl,hb,he,nonzero r p (fun n => (hm n).2.2) hg hd,hu',hd⟩
 
 end Budget.Cells

@@ -1,10 +1,12 @@
 # What the kernel checked
 
-The half-line existence theorem is **partially formalized**. The unconditional [spectral theorem on L¹](lean/HalfLineSpectrum.lean) and [bounded sequence theorem](lean/Gauge.lean) are distinct. The reduction for the simultaneous construction is [TQ.Reduction.prescribe](lean/Reduction.lean).
+**Lean proves the fixed-factor theorem for the forward operator on complex L¹(0,∞).** [Cells.tcaciuc_projection](lean/HalfLineSpectrum.lean) gives a nonzero rank-one projection F and an operator T with no nontrivial closed invariant subspace such that T and T + F are quasinilpotent. This declaration has no input hypotheses. [Cells.tcaciuc_two](lean/HalfLineSpectrum.lean) allows any prescribed nonzero vector and nonzero continuous linear functional.
+
+The simultaneous theorem for both actions across all fully symmetric spaces is **partially formalized**. [TQ.Reduction.prescribe](lean/Reduction.lean) gives a conditional result for a dual pair. See the [remaining obligations](FORMALIZATION.md#remaining-formal-obligations).
 
 | Result | Inputs | Conclusion |
 |---|---|---|
-| [Cells.prescribe_one](lean/HalfLineSpectrum.lean) | Fixed nonzero factors on L¹(0,∞), admissible multiplicities, compatible moments, requests and gauges | A quasinilpotent operator on L¹ with the full perturbed spectrum, multiplicities, prescribed moments, localized counts and gauge conclusions |
+| [Cells.prescribe_one](lean/HalfLineSpectrum.lean) | Fixed nonzero factors on L¹(0,∞), admissible multiplicities, compatible moments, requests and gauges | An injective quasinilpotent operator on L¹ with no nontrivial closed invariant subspace, dense polynomial tails, the full perturbed spectrum, multiplicities, prescribed moments, localized counts and gauge conclusions |
 | [Scalar.prescribe](lean/Scalar.lean) | Admissible multiplicities, finite moments and shrinking open targets with counts | An entire normalized determinant with the specified zero orders, coefficients and simple level sets |
 | [Gauge.prescribe](lean/Gauge.lean) | The same data, two nonzero rank-one factors on bounded complex sequences, and a countable family of gauges | A single injective quasinilpotent operator with the prescribed perturbed spectrum, geometric and algebraic multiplicities, moments, localized counts, sector infinitude and divergence for every gauge and every positive power |
 | [Cells.integral_run](lean/IntegralRun.lean) | A normalized entire function, requests and prescribed moments | Common finite maps and initial function on the half-line, eventual integral moment matching and a bounded nonzero integrable limit density |
@@ -245,6 +247,7 @@ For each dyadic step function f bounded by M, both actions converge uniformly an
 
 [Cells.prescribe_one](lean/HalfLineSpectrum.lean) takes any nonzero vector x and nonzero continuous linear functional φ on complex L¹(0,∞), admissible multiplicities μ, a list c(0), …, c(K) with c(0) = φ(x), localized requests and a countable family of gauges. Its hypotheses contain no lift, separation or existence assumption. The output is a bounded operator A on this L¹ space such that
 
+* A is injective and has no nontrivial closed invariant subspace. For every nonzero v and every k ≥ 0 the polynomial orbit of Aᵏv is norm dense.
 * A has spectral radius zero. Zero stays in the spectrum at every complex coupling.
 * At coupling one, the spectrum consists of zero and exactly the points where μ is nonzero. At those nonzero points the algebraic multiplicity is μ and the eigenspace is one-dimensional.
 * The prescribed moments φ(Aᵏx) equal c(k) through K, and the next moment equals one.
@@ -258,7 +261,56 @@ The space in Lean is Lp ℂ 1 for Lebesgue measure restricted to [0,∞). The va
 4. [LebesgueRows](lean/LebesgueRows.lean) constructs the integral functionals and proves operator norm convergence. [LebesgueStages](lean/LebesgueStages.lean) supplies every field of Stages for the common starting function. [HalfLineScalar](lean/HalfLineScalar.lean) realizes the analytic prescription on L¹ with the indicator of [0,1) and the constructed density.
 5. [SpectrumAtZero](lean/SpectrumAtZero.lean) transports the moments and determinant through an invertible similarity. A second argument shows that zero is spectral at coupling two by the simple eigenvalues approaching zero. If zero were in the resolvent at any coupling s, the rank-one test relative to that operator would force both −s and 2−s times the same scalar to equal one. [HalfLineSpectrum](lean/HalfLineSpectrum.lean) uses this argument for the fixed factors. It does not assume that the base operator is injective.
 
-The spectral proof leaves injectivity and cyclicity on L¹ open. In particular it gives no proof of absence of invariant subspaces. The final change of variables acts on L¹ and has yet to be made compatible across the full scale.
+## Cyclicity on the Lebesgue half-line
+
+The proof uses a direct variant of §7. Test the input x against an arbitrary continuous linear functional ψ. Normalize both norms to one. At level j every cell has length δⱼ = 2⁻ʲ. For finite arrays write
+
+    |v|ⱼ = δⱼ ∑ᵢ |vᵢ|,      [v,w]ⱼ = δⱼ Re ∑ᵢ vᵢ wᵢ.
+
+On each cell I take wᵢ = ψ(1ᵢ)/δⱼ, where 1ᵢ is its indicator. Then ‖w‖∞ ≤ 1 and [v,w]ⱼ is exactly the real part of ψ evaluated at the step vector v. [UnitSteps](lean/UnitSteps.lean) proves these identities and finds a step function u of norm at most one with Re ψ(u) > 1 − 1/64. No representation theorem for the continuous dual is required.
+
+### The two coordinates
+
+Choose a step function z within 1/64 of x in L¹. Take n large enough to represent z and u at level n−1. Write zⱼ and uⱼ for their copies at level j. [VisibleBlocks](lean/VisibleBlocks.lean) proves that the capped sum δⱼ ∑ᵢ min(|zⱼᵢ|,b) is unchanged under refinement for each b ≥ 0. At the original finite level it is bounded by b times the total cell length. Consequently we may require the capped sum at level n−1 with b = 1/n to be at most 1/4. We also take δₙ < 1/32.
+
+[ReferenceSteps](lean/ReferenceSteps.lean) uses the loss
+
+    Dⱼ(v,w) = 4 |v−zⱼ|ⱼ + 4 (1−[uⱼ,w]ⱼ) + δₙ |v|ⱼ.
+
+[RetainedSlots](lean/RetainedSlots.lean) restricts the arrays to two disjoint blocks. Their average mass is at most the original mass. The same estimate holds for distance from a copied reference function. The two pairings against the children of u average to the parent pairing. Thus the average loss cannot increase as we descend.
+
+If Dₙ < 1, the first child's distance from zₙ₋₁ is less than 1/2. If all its coefficients had modulus below 1/n, the triangle inequality and the capped sum would give ‖z‖₁ < 3/4, a contradiction. The pairing of the second child against uₙ₋₁ exceeds 1/2. This forces a coordinate of w of modulus at least 1/n in that block. Finally δₙ |v|ₙ < 1 bounds the unscaled sum of |vᵢ| by 4ⁿ, which also bounds every finite matching against w. These are the exact hypotheses of the finite separation test.
+
+### One polynomial with two bounds
+
+Let Aⱼ denote the finite cut and Bⱼ its transpose. Put a = δₙ μₙ, where μₙ is the new margin at transition n−1. Let bⱼ be twice the charge θⱼ for transition j. Then θⱼ + bⱼ₊₁ ≤ bⱼ, bⱼ tends to zero and 2 bₙ ≤ a/4. For every level M ≥ n, [GainInduction](lean/GainInduction.lean) yields a polynomial q in the stored family with
+
+    [v,q(B_M)w]_M ≥ a (1−D_M(v,w)) − (bₙ−b_M) |v|_M,
+    ‖q(B_M)‖∞ ≤ 1 + bₙ − b_M.
+
+At the initial level [LeafPayoff](lean/LeafPayoff.lean) uses the separating test when Dₙ < 1. Otherwise the zero polynomial suffices. [IntegralRun](lean/IntegralRun.lean) retains the initial zero test explicitly. [SeparationEstimates](lean/SeparationEstimates.lean) bounds the signed power on the finite transposes using the column estimates. [PolynomialDescent](lean/PolynomialDescent.lean) combines the two independent child tests. Their ideal parts have disjoint output blocks, so the norm is bounded by the larger child bound. The perturbation changes the paired value by at most θⱼ times the parent mass. This proves both inequalities by induction.
+
+### The limit and the prescribed factors
+
+[PositiveStep](lean/PositiveStep.lean) takes a step vector y within min(1/64,a/32) of x at a late level M with b_M < a/16. Its mass is at most two and its loss is at most one half. Thus the payoff is at least a/4. [StepPolynomials](lean/StepPolynomials.lean) transfers the norm bound to q(T_M) on L¹. The same q satisfies ‖q(T_M)‖ ≤ 2 and ‖q(T)−q(T_M)‖ ≤ b_M. Hence
+
+    Re ψ(q(T)x) ≥ a/4 − 2 ‖x−y‖₁ − b_M > 0.
+
+Every selected polynomial has a factor X². Removing one X gives a positive test on Tx. [LebesgueCyclic](lean/LebesgueCyclic.lean) transfers the tests through the same invertible operator that aligns the prescribed factors in [HalfLineSpectrum](lean/HalfLineSpectrum.lean). A kernel vector would contradict the positive test. The quotient argument gives norm density starting at every iterate of every nonzero vector.
+
+With μ identically zero, [tcaciuc_two](lean/HalfLineSpectrum.lean) gives spectrum {0} for both T and T + F. The declaration tcaciuc_projection chooses factors with φ(x) = 1 and proves F ≠ 0 and F² = F for F = φ.smulRight x. These statements concern one concrete L¹ space. The integral transpose on that space and the simultaneous realization require additional work.
+
+## A sufficient condition for approximation of general pairs
+
+The last section of [LebesgueCyclic](lean/LebesgueCyclic.lean) proves two abstract lemmas for §7. The L¹ proof above is independent of them.
+
+Fix x and y and approximating sequences uᵢ and vⱼ in two complex vector spaces. Let S be a family of bilinear forms with finite K = sup |f(x,y)| over f in S. Suppose f(uᵢ,y) tends to f(x,y) for each f and f(uᵢ,vⱼ) tends to f(uᵢ,y) for each fixed i. Suppose also that a test on the two truncations can be combined with a second test on the two remainders. More precisely, for any f,g in S and any scalars a,b of modulus at most one there must be h in S with
+
+    h(x,y) = a f(uᵢ,vⱼ) + b g(x−uᵢ,y−vⱼ).
+
+[Truncations.tails](lean/LebesgueCyclic.lean) proves that for each ε > 0 one can choose i and j so that |g(x−uᵢ,y−vⱼ)| < ε for every g in S. First choose f with |f(x,y)| > K−ε. Choose i and then j to retain this strict inequality for |f(uᵢ,vⱼ)|. Rotate the two summands independently. Their moduli sum to at most K, which leaves less than ε for the second term.
+
+[Truncations.converge](lean/LebesgueCyclic.lean) applies the estimate to varying errors gₙ in S. If gₙ(uᵢ,y) tends to zero for each i and gₙ(z,vⱼ) tends to zero for each j and z, then gₙ(x,y) tends to zero. This criterion still requires an application to the actual spaces. For disjointly supported restrictions the intended combination is a block operator on the two pairs of supports. The proof must establish the endpoint bounds, continuity and convergence on the truncated inputs.
 
 ## Reading the hypotheses
 
@@ -274,7 +326,7 @@ The spectral proof leaves injectivity and cyclicity on L¹ open. In particular i
 
 ## Remaining formal obligations
 
-The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. The physical run retains changes of basis and the single-step estimates. The remaining work includes the following obligations.
+The forward L¹ proof uses arbitrary continuous linear functionals and an L¹-specific loss. To obtain both orientations on the whole scale, the main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. The physical run retains changes of basis and the single-step estimates. The remaining work includes the following obligations.
 
 1. Construct the L∞ actions from the two verified L¹ actions by duality. Verify agreement on the intersection and transfer products, polynomial estimates and powers in both orientations. Prove that the successive differences of the lifted operators and rows meet the chosen allowances. Transfer [the moment comparison](lean/MomentMatching.lean) and the sparse power estimates from the sequence operators to the data required in [Schedule.Cuts](lean/Schedule.lean).
 2. Verify the required bounds on each fully symmetric space. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
@@ -286,7 +338,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 131-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The dual-pair theorem still requires norm estimates, separation and compatibility of the operator limits.
+The verification note on page 22 summarizes the 142-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The L¹ proof uses the transposed matrix estimates above. The general dual-pair construction still requires the corresponding integral estimates and compatibility.
 
 ## Audit procedure
 

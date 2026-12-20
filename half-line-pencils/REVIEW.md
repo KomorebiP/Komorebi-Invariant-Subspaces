@@ -2,7 +2,7 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 16e92c9ba8ba598f0782146a3ea20fd6dd7fd89e644330382e999a1cbcf89ed6. PDF SHA-256 06aaeeebabe51a3f8906ff0fe20172082a77e496569bbc6ebeef25cb35940546.
+Current source SHA-256 1ea0eceea6cd096b52a6f51d0543cd2920f05c02720ffa2613722fadeb3f5a02. PDF SHA-256 f6521233c262246df69aa9ee121fed225b463ff1c64432d2b81e37e93bbacfe0.
 
 First illustrated source SHA-256 c90f66bd5dca61af376e2f4de4e17fe8cc9cfc946fc0e4824bb971738c8f9864. PDF SHA-256 bc20a5a6694baeb1e1bf1bdccf6981d60d88a317e04b210a3665c297de450fd5.
 
@@ -10,7 +10,7 @@ Earlier 18-page source SHA-256 45289b91c512fccaf5e3b171a79559ed32413cb1b738257e0
 
 ## Assessment
 
-The claim is simultaneous realization for each admissible multiset, finite moment list and given integral rank-one map with both factors in the intersection of the two endpoints. My self-review verdict for the manuscript is **proved as written**. This covers Theorems 1.1 and 1.2, Lemma 8.1 and Corollaries 1.3 and 9.1. The remaining formal work centers on the estimates on the common half-line lifts, including the integral separation estimates. See [FORMALIZATION.md](FORMALIZATION.md).
+The claim is simultaneous realization for each admissible multiset, finite moment list and given integral rank-one map with both factors in the intersection of the two endpoints. My self-review verdict for the manuscript is **proved as written**. This covers Theorems 1.1 and 1.2, Lemma 8.1 and Corollaries 1.3 and 9.1. The forward L¹ theorem is formalized. The remaining formal work includes separation and compatibility on the full scale and the integral transpose. See [FORMALIZATION.md](FORMALIZATION.md).
 
 The original [question](https://arxiv.org/pdf/1805.03277v2#page=10) concerns a single nonzero rank-one perturbation that preserves quasinilpotence. [Kmita and Lizama](https://hexagonmath.org/pdf/2612.03694#page=2) had already answered that question negatively on Hilbert space. Their Theorem A also includes finite spectral moments, spectral multiplicities and divergence of simple-eigenvalue power sums at the other nonzero couplings. Their §8 considers gauges as well. I make no priority claim for those assertions. The present proof addresses the common operator on a whole function-space scale, prescribed local counts along subsequences, and common hyperinvariant spaces.
 
@@ -56,9 +56,9 @@ The first illustrated PDF was built with Tectonic and cached packages. The final
 
 The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
 
-## Audit of the 131-module companion
+## Audit of the 142-module companion
 
-I checked the correspondence with §§3–5 of the illustrated paper. I retained all 117 previously checked mathematical sources, compiled fourteen additions and replayed all 131 together. The joint audit reports 3,900 local declarations, including 2,853 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed. The dyadic enumeration also required an explicit natural number recursor to eliminate an unsafe auxiliary declaration. I rebuilt the dependent files and ran the same checks again.
+I checked the correspondence with §§3–5 of the illustrated paper. I added eleven modules for the L¹ proof. IntegralRun now records the zero test, HalfLineScalar retains the separation test, and HalfLineSpectrum includes cyclicity and the two corollaries for Question 2. I rebuilt the affected modules and replayed all 142 together. The joint audit reports 4,092 local declarations, including 3,023 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed. The dyadic enumeration also required an explicit natural number recursor to eliminate an unsafe auxiliary declaration. I rebuilt the dependent files and ran the same checks again.
 
 | Obligation | Self-review result |
 |---|---|
@@ -88,7 +88,9 @@ I checked the correspondence with §§3–5 of the illustrated paper. I retained
 | Limits of step actions | Both orientations satisfy the two endpoint bounds for each increment on step inputs. The integral transpose identity holds at every stage on these inputs. |
 | Extension to L¹ | Passed. The repeated actions are linear, extend by density and converge in operator norm. A common sparse power estimate gives spectral radius zero for both limits. |
 | Fixed factors on L¹ | Passed for SpectrumData and the gauges. The point zero is handled by two resolvent equations. The prescribed factors need not have nonzero pairing. |
-| Stability of separation | Incomplete. Control of the losses under all later dyadic lifts is still needed. |
+| Stability of separation on L¹ | Passed. The charge bounds hold for every selected polynomial at all later stages. The finite transpose gives a uniform bound for the direct lift. |
+| L¹ cyclicity | Passed. The capped sum is unchanged by copying. The two coordinates are forced in separate blocks. The same test has payoff at least a/4 and norm at most two before passage to the limit. |
+| Question 2 on L¹ | Passed. The empty prescription gives the two singleton spectra. The projection specialization has no parameters. |
 | Simultaneous theorem | Incomplete. The construction and scale-compatible lifts for Reduction.Models are still missing. |
 
 The current PDF updates only the verification text on page 22. I checked that the other 21 rendered pages match the preceding illustrated edition pixel for pixel, and inspected the new closing page. I did not change the proofs or the figures. This is a self-review.

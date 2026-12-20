@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 131-module Lean development constructs the scalar determinant
+The accompanying 142-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1486,15 +1486,17 @@ admissibility of the new cuts. The iteration preserves the moments
 and supplies the charts of \S5. Lean bounds the error tails in \S6.
 On bounded sequences it proves the sparse power estimates
 and the splitting estimate~\eqref{split} in the sup operator norm.
-On $L^1(0,\infty)$ the repeated cuts and their transposes converge
-in operator norm to quasinilpotent operators. Lean verifies the
-prescribed spectrum, multiplicities, moments, local counts and gauge
-conclusions for fixed nonzero rank-one factors on this space.
+On $L^1(0,\infty)$, Lean proves that every nonzero vector has
+norm-dense polynomial orbit tails for the same operator that realizes
+the prescribed spectrum, multiplicities, moments, local counts and
+gauge conclusions. The proof tests continuous functionals directly
+on dyadic steps. With the empty multiset it gives a rank-one
+projection $F$ for which $T$ and $T+F$ are quasinilpotent and $T$
+has no nontrivial closed invariant subspace.
 
-The simultaneous construction on the half-line remains partially
-formalized. Injectivity and cyclicity on $L^1$, the $L^\infty$ realization,
-the separation argument in \S7 and compatibility across the scale
-remain to be verified. The
+The simultaneous theorem remains partially formalized. The missing
+steps include the $L^\infty$ realization, integral separation for
+general pairs and compatibility of both actions across the scale. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{\mbox{Lean companion}}
 lists the precise dependencies. We used AI assistance in developing the arguments,
 editing the manuscript and preparing the formal proofs. The review
