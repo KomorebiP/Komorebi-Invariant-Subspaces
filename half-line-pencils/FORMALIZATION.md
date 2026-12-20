@@ -100,7 +100,7 @@ For [separate_of_flags](lean/FlagRecovery.lean), take P equal to the paper's bas
 | First block, using U | less than L | C | C⁻¹ | C⁻¹P |
 | Last block, using V | at least L+d | (C⁻¹)ᵀ | Cᵀ | (P⁻¹C)ᵀ |
 
-These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The construction of C and P with these properties is still required.
+These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The finite polynomial identities for C are checked below. Their operator versions and the quantitative bounds for the actual change of basis are still needed.
 
 ### The provisional row errors
 
@@ -112,7 +112,36 @@ Here A bounds the sum of |P(l,k)| ρᵏ / βˡ. B bounds the sum of 2ⁿ ρ |m(n
 
 [ProvisionalRows](lean/ProvisionalRows.lean) proves that k ≤ al and d > a make the convolution finite. It identifies the difference of the two sums with the surviving terms used in the bound. **choose_rows** applies the coordinate and product bounds to get a summable sequence of row norms with total below κ. **provisional_product** derives the product bound from positive weights eventually equal to β. For fixed d, **entire_rows** uses the Taylor series of the new negative determinant to give the decay required by [TailWeights.replace](lean/TailWeights.lean). **replace_rows** then preserves the weighted rows exactly while making the total change arbitrarily small. **separate_rows** uses that very same choice of weights in the separation theorem. It returns the row identities and finite tests simultaneously.
 
-The two uses of entireness are distinct. We still need to identify the new Taylor coefficients with the convolution and construct the actual rows from the orbit basis. We also need the bounds for that basis and the logarithm, together with analyticity of the coefficient functions.
+The old determinant controls the provisional error as d grows. The new determinant controls the late rows once d has been fixed. The next results supply the coefficient and coordinate estimates used above and construct the corresponding functionals.
+
+## The extension in orbit coordinates
+
+[scheduled](lean/OrbitSchedule.lean) constructs a run for any normalized entire Ω, any finite list of moments, any admissible collection of requests and any plan assigning finite settings to each stage and old model. The initial polynomial is the logarithmic seed. Every stage has a row on bounded sequences. The row evaluates on the successive orbit vectors to give the prescribed coefficients through K, with one more coefficient equal to one. The same run supplies the charts of §5 for all requests.
+
+The distinction between coordinates matters. In [Interpolation.next](lean/OrbitSchedule.lean), the adjusted weights and the actual row carry over to the next stage. The row is pulled back through the orbit basis. The new basis maps in these coordinates are the identity. Each stage has its own coordinates. Convergence of the pulled-back operators in a single physical realization does not follow from this construction.
+
+| Paper | Source and entry point | What is proved |
+|---|---|---|
+| §4, coefficient support | [GradedJets](lean/GradedJets.lean) · graded.row, stable | If the coefficient of vʲ has degree at most aj in s and the constant row vanishes, analytic composition at zero preserves the bound. The first j+1 Taylor terms suffice. |
+| §4, moment convolution | [ReciprocalProduct](lean/ReciprocalProduct.lean) · scaled_coeff, discrepancy, preserve | For d > a the substitution s = 1/z, v = εzᵈ gives a polynomial increment even at zero. Extracting the coefficient of degree jd+i+1 gives the finite sum used for the error. Degrees n with n+a < d are unchanged. |
+| (4.3) | [LogUpdate](lean/LogUpdate.lean) · matching, uniform, bump_inputs, update_moments | The truncated logarithm gives the required initial rows after exponentiation. A single disk and coefficient bound work for every truncation order. The increment has the form required by the scheduler. |
+| (4.6) | [Prolongation](lean/Prolongation.lean) · Cut.coordinates, OnHead.l1 | Construct the prolonged orbit and its dual, prove nilpotence at d, and bound every supported functional by its orbit coordinates. The constant is independent of d. Its norm equals the sum of the moduli of its entries. |
+| §4, corrected rows | [InterpolatedRows](lean/InterpolatedRows.lean) · interpolate, Interpolation.tests | Choose η before d. The adjusted functionals are supported on the block, their norms are summable, and their total distance to the comparison rows is below 2κ. They supply the weight profile for separation given the two matrix factorizations and bounds. |
+| §4, block powers | [CoupledPowers](lean/CoupledPowers.lean) · cut_power, Interpolation.realizes | Every d-step path crosses one block boundary. For inputs supported on the first d coordinates of each block this gives the exact shift. The row series on each orbit power has the required sum after any algebraic change of block coordinates. |
+| §4, old cut | [CutEstimates](lean/CutEstimates.lean) · compression, extend_orbit, row_change, col_change | Verify the compression and preserve the initial orbit. The prolongation changes absolute row and column sums by at most ρ in the sense that the difference matrix has both sums bounded by ρ. |
+| §4, row at the cut | [CutLimit](lean/CutLimit.lean) · old_cut, cut_limit | Identify the old row on the compression. For any tolerance, one cut threshold works for all larger block lengths in the old model. |
+| §4, parameter order | [InterpolationStep](lean/InterpolationStep.lean) · interpolate_step | Combine the analytic and operator identities for the same update. Choose ρ, then a sufficiently late admissible cut, then η subject to an additional ceiling, then any sufficiently large d. |
+| §§4–5, initialization | [FirstCoupling](lean/FirstCoupling.lean) · initial, kernel_slice, first_step | Construct the initial model. A polynomial matrix with the specified shift at zero gives the constant slice and therefore the uniform bounds used above. |
+| §4, finite matrices | [KrylovCoupling](lean/KrylovCoupling.lean) · inverse, Wnil, defect_col, lower, concrete | Construct the Krylov basis and its two-sided inverse. Verify the last-column defect, the lower triangular relation, the intertwining identity and the matrix value at zero. Apply the first step. |
+| §§4–5, iteration | [OrbitSchedule](lean/OrbitSchedule.lean) · stages, scheduled | Instantiate Schedule.Extension in orbit coordinates. Retain the chosen weights, rows and moment identities at each transition. Construct the scheduled run. |
+
+### Notation and scope
+
+The polynomial called p in the logarithm argument is P−1. The function f is the negative determinant, so its coefficient at zero is −1 and its coefficient of degree n+1 is mₙ. The formula for the updated determinant includes z = 0. The formula with division by εʲ is used for positive η and ρ.
+
+In the finite coupling, H = D−1 and δ = β/32. The entries of σ in the code are the paper's diagonal entries divided by δ. The matrices A and W in the Krylov module are Z₀/δ and Z/δ. The verified defect has only one possible nonzero column, equal to the discarded iterate of A. The formula holds for every diagonal. It supplies no smallness estimate by itself.
+
+The functional in [Interpolation.realizes](lean/CoupledPowers.lean) is evaluated by a convergent series on the stated orbit. The conjugacy there is an algebraic equivalence of the full product of blocks. Applying the result to the particular bounded change of coordinates of Lemma 4.1 still requires its construction and norm estimates.
 
 ## Reading the hypotheses
 
@@ -128,9 +157,9 @@ The two uses of entireness are distinct. We still need to identify the new Taylo
 
 ## Remaining formal obligations
 
-The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. It requires a starting state with the prescribed seed, [Schedule.Extension](lean/Schedule.lean) for the operator models, and a lift to `DualCuts` for every scheduled run starting there. The lift includes the norm and moment estimates in `Cuts`, the transpose and row estimates, and separation tests for the paired vectors.
+The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. [OrbitSchedule](lean/OrbitSchedule.lean) supplies the seed, the orbit-coordinate transition and a scheduled run. To obtain the physical construction one must strengthen the stage data to retain the changes of basis and prove the lift to `DualCuts` for every resulting run. This includes the norm and moment bounds in `Cuts`, the transpose and row estimates, and the separation tests for paired vectors.
 
-1. Construct the coupled matrices in §4. Establish the triangular identities, restricted bounds (4.5), coordinate estimate (4.6), endpoint and power estimates. Verify the analytic hypotheses for the truncation and its coefficient support, identify the Taylor coefficients of the updated determinant with the finite convolution and assemble the actual rows with the required closeness and moments. [Placement](lean/Placement.lean) handles the analytic choice of degree once the allowed polynomial update and parameters are available.
+1. Complete the quantitative matrix construction in §4. Choose the diagonal factors with the prefix bounds and cancellations. Control the high diagonals of C and its inverse and the last-column error after substituting the prolonged operator. Obtain the inverse and endpoint bounds for V(t), prove (4.5) and verify (4.2) in common coordinates. This includes identifying the comparison rows through the truncation order with the transported old row and bounding the remaining comparison tail.
 2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
@@ -140,7 +169,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 37-module companion. The results for the shift, separation and provisional row estimates do not yet instantiate Reduction.Models.
+The verification note on page 22 summarizes the 49-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. The conditional dual-pair theorem still requires the physical construction and lifts.
 
 ## Audit procedure
 
