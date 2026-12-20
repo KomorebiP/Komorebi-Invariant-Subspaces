@@ -1,0 +1,38 @@
+"""Run with lake env python verify.py after fetching the pinned mathlib cache."""
+from pathlib import Path
+import hashlib, os, subprocess, sys, tempfile, time
+
+base = Path(__file__).resolve().parent
+mods = ["Resolvent", "Spectral", "Branches", "Pencil", "HalfSpaces",
+        "Multiplicity", "Localization", "Assembly", "Similarity"]
+
+def run(args, cwd):
+    print("+", " ".join(args), flush=True)
+    for attempt in range(6):
+        proc = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        result = proc.stdout.decode("utf-8", "replace").rstrip()
+        if proc.returncode == 0:
+            if result:
+                print(result, flush=True)
+            return result
+        retry = any(err in result.lower() for err in
+                    ["failed to read file", "failed to map", "out of memory"])
+        if not retry or attempt == 5:
+            print(result, flush=True)
+            sys.exit(proc.returncode or 1)
+        print("Dependency read or memory error, retrying the same command.", flush=True)
+        time.sleep(5)
+
+with tempfile.TemporaryDirectory(prefix="pencil-") as out:
+    os.environ["LEAN_PATH"] = out + os.pathsep + os.environ.get("LEAN_PATH", "")
+    run(["lean", "--version"], base)
+    for name in mods:
+        src = base / "lean" / (name+".lean")
+        print(src.name, hashlib.sha256(src.read_bytes()).hexdigest(), flush=True)
+        run(["lean", "-j1", "-o", str(Path(out) / (name+".olean")), src.name], src.parent)
+    audit = run(["lean", "-j1", "KernelAudit.lean"], base)
+    if ("Module " + ", ".join(mods)) not in audit.splitlines():
+        raise SystemExit("The replay did not cover the expected modules.")
+    if "All local mathematical declarations replayed and found in the kernel environment." not in audit:
+        raise SystemExit("Missing confirmation of kernel replay.")
+    print("Source compilation and kernel replay succeeded.")

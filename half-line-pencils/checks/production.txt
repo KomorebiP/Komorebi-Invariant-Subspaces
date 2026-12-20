@@ -1,0 +1,13 @@
+Assembly.lean   193 lines   source digest matches kernel replay
+Branches.lean   174 lines   source digest matches kernel replay
+HalfSpaces.lean   118 lines   source digest matches kernel replay
+Localization.lean   205 lines   source digest matches kernel replay
+Multiplicity.lean   457 lines   source digest matches kernel replay
+Pencil.lean   225 lines   source digest matches kernel replay
+Resolvent.lean   227 lines   source digest matches kernel replay
+Similarity.lean   120 lines   source digest matches kernel replay
+Spectral.lean   264 lines   source digest matches kernel replay
+21 LaTeX labels   19 referenced labels   6 cited bibliography items
+Resolved references and citations. Final TeX pass has no missing characters, box or LaTeX warnings.
+PDF   18 pages   11 bookmarks   72 links   internal page destinations in range
+All text blocks lie within page bounds. No broken-reference markers in extracted text.

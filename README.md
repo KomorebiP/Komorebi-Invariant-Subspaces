@@ -16,7 +16,13 @@ performed. The [final proofreading report](docs/FINAL_REVIEW.md) distinguishes
 the combined manuscript review from the earlier mathematical and execution
 reviews, whose evidence remains included.
 
-## Follow-up paper
+## Follow-up papers
+
+[**Rank-one spectral prescription and cyclicity on the half-line**](half-line-pencils/paper/HalfLinePencils.pdf) · December 19, 2026
+
+We prescribe the nonzero spectrum of a rank-one perturbation and finitely many moments across fully symmetric function spaces. The paper also gives local counts of simple eigenvalues and a common family of hyperinvariant half-spaces. The [Lean companion](half-line-pencils/README.md) proves the limiting theorem from stage estimates and verifies the algebraic multiplicity calculation. The [formalization guide](half-line-pencils/FORMALIZATION.md) lists the construction steps that remain in prose.
+
+[LaTeX source](half-line-pencils/paper/HalfLinePencils.tex) · [Paper, proofs and replay logs (ZIP)](half-line-pencils/HalfLinePencils-AMS-Lean.zip)
 
 [**Positive operators and cyclicity on fully symmetric spaces**](fully-symmetric/Positive-symmetric-verified.pdf) · December 19, 2026
 

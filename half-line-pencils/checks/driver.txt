@@ -1,0 +1,54 @@
+A. Clean compilation and initial replay for eight modules. Local paths abbreviated.
++ lean --version
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Resolvent.lean d0161e5c4171bb3e543307a4ce101e307bf7b09b3e389a04e04edbad5c3d3d61
++ lean -j1 -o <TEMP>/Resolvent.olean Resolvent.lean
+Spectral.lean 6aaa90a7b0ebaecf33db7147e7a1793ae64b8ee2c0aacabda866794a184ec268
++ lean -j1 -o <TEMP>/Spectral.olean Spectral.lean
+Branches.lean 5414e6fd904ababc678843ac802da14f99cd7862514137206f655345629c368b
++ lean -j1 -o <TEMP>/Branches.olean Branches.lean
+Pencil.lean 4b03da99a20714cd4070f2873e47b728c4a40a22c0baa345c9e67a30cd05af7c
++ lean -j1 -o <TEMP>/Pencil.olean Pencil.lean
+HalfSpaces.lean 68d3fbce981859ff49fd42bd1c7da26dca3be970088519cd4ded5d8c48db1ae1
++ lean -j1 -o <TEMP>/HalfSpaces.olean HalfSpaces.lean
+Multiplicity.lean 55f1e1a7f76358a87930f79a564f35869256278cd065be4c746b7b280aaaab60
++ lean -j1 -o <TEMP>/Multiplicity.olean Multiplicity.lean
+Localization.lean e574b6c7b6094210ee16d796a2663a74501a1d6ee755ce28168537a0175f48c7
++ lean -j1 -o <TEMP>/Localization.olean Localization.lean
+Assembly.lean 8f7e1c137ee41cf5daaebc94298444c7c21bcf9cb98f76d5e5acb2ab2d82367f
++ lean -j1 -o <TEMP>/Assembly.olean Assembly.lean
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly
+Local constants 315, including 189 theorem constants
+Distinct referenced constants from imports 1509
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.
+Source compilation and kernel replay succeeded.
+
+B. Final addition and replay for all nine modules. Exit 0.
+Copies of 40 build files from A were checked against the originals by SHA-256.
+Similarity.lean 4d1db54010c4607fa6795829c1ddfd97a7e7ed79bcaab65570e4ca2d0c01085c
++ lean -j1 -o <TEMP>/Similarity.olean Similarity.lean
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity
+Local constants 327, including 200 theorem constants
+Distinct referenced constants from imports 1525
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.
