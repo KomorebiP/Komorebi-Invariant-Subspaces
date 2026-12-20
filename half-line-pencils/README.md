@@ -38,7 +38,9 @@ The [proof of Lemma 3.1](lean/ShiftCyclic.lean) establishes density in the coord
 
 [PrefixCancellation](lean/PrefixCancellation.lean) gives the exact cancellation in the last column. [DiagonalBounds](lean/DiagonalBounds.lean) sums the remaining diagonals in both directions. Given the prefix estimates and a power bound on the old operator, [UniformTails](lean/UniformTails.lean) controls the two restrictions and the defect after small perturbations.
 
-[OrbitSchedule](lean/OrbitSchedule.lean) constructs an entire run in orbit coordinates. It starts from the prescribed moments and retains the adjusted weights and rows at each step. [CoupledPowers](lean/CoupledPowers.lean) proves the d-step power identity and checks the orbit moments. Comparing successive stages on the half-line still requires uniform bounds for the physical changes of basis and compatible lifts.
+[PhysicalStep](lean/PhysicalStep.lean) now constructs the signed diagonal and the actual change of basis, verifies the two block tails, and proves the row estimate in (4.2) and the moments of the conjugated operator. The [proof map](FORMALIZATION.md#choosing-the-diagonal-and-the-block-operators) explains the parameter choices.
+
+[OrbitSchedule](lean/OrbitSchedule.lean) constructs an entire run in orbit coordinates. It starts from the prescribed moments and retains the adjusted weights and rows at each step. [CoupledPowers](lean/CoupledPowers.lean) proves the d-step power identity and checks the orbit moments. The two operator comparisons in (4.2), the physical iteration and the common half-line lifts remain open in Lean.
 
 - [Scalar.prescribe](lean/Scalar.lean) constructs the determinant from an admissible multiset, a finite moment list and countably many shrinking targets.
 - [Gauge.prescribe](lean/Gauge.lean) realizes the spectral prescription for arbitrary nonzero rank-one factors on bounded complex sequences. It includes every open sector and the divergence statements. This operator has invariant coordinate tails up to similarity.
@@ -51,9 +53,9 @@ With the Lean toolchain manager, Git, Python 3 and network access for dependenci
     lake exe cache get
     lake env python verify.py
 
-The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all 52 mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
+The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all 63 mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
 
-Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The preceding 49 mathematical sources are unchanged. I compiled three new files and replayed all 52 modules together. The replay checked 2,421 local declarations, including 1,655 theorem constants. The counts include generated declarations. The only axioms reached were propext, Classical.choice and Quot.sound.
+Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The preceding 52 mathematical sources are unchanged. I compiled eleven new files and replayed all 63 modules together. The replay checked 2,757 local declarations, including 1,931 theorem constants. The counts include generated declarations. The only axioms reached were propext, Classical.choice and Quot.sound.
 
 To regenerate the PDF with Tectonic, run the following command. The source uses the amsart class and TikZ with the arrows.meta library. The drawings and bibliography are included.
 

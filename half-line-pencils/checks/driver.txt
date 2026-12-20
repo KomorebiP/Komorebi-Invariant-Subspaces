@@ -323,3 +323,99 @@ Local constants 2421, including 1655 theorem constants
 Distinct referenced constants from imports 2795
 Axioms [Quot.sound, Classical.choice, propext]
 All local mathematical declarations replayed and found in the kernel environment.
+
+H. Eleven additional files for the signed diagonal, uniform inverse, transported row and physical moments. Each final compilation exited 0.
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+DiskFactors.lean fc31c8340dff9e3f35a8313e4caad7f209a66645fe1e919e7ed2bb0ae58240e3
++ lean -j1 -o <TEMP>/DiskFactors.olean DiskFactors.lean
+PrefixBounds.lean 09c35605784d6039f810b855120d4f4d80b113e1dc1d3bcc626ed009b208039a
++ lean -j1 -o <TEMP>/PrefixBounds.olean PrefixBounds.lean
+CutPowers.lean 672946221a0b11d700de96074d6c546526904815f94927eceab7b98f699d8bdc
++ lean -j1 -o <TEMP>/CutPowers.olean CutPowers.lean
+CutTranspose.lean a266739e792afe850ff6e3ae1c4641e866294b404a8e35041b55d0b5d05a1bd6
++ lean -j1 -o <TEMP>/CutTranspose.olean CutTranspose.lean
+PhysicalTails.lean df932e4832eef452e1cb9647f6f0d6147a301e999c6dfaa58b8cc368fbb41d8a
++ lean -j1 -o <TEMP>/PhysicalTails.olean PhysicalTails.lean
+InverseFormula.lean 8424c427de8f1e4206c3882c35e5e79109f1e02e145c6ecf416016878fa01f38
++ lean -j1 -o <TEMP>/InverseFormula.olean InverseFormula.lean
+BoundedInverse.lean 078d8ac2c8820ad1ace18217836cb2aa27db81711e70fa43f0ec6103c67547e4
++ lean -j1 -o <TEMP>/BoundedInverse.olean BoundedInverse.lean
+ComparisonIdentity.lean 2cf00812e3cbca4b2783a8eb28f03ec692cd4f4326ed70f4bb8c1a196b5def9e
++ lean -j1 -o <TEMP>/ComparisonIdentity.olean ComparisonIdentity.lean
+ComparisonTail.lean 73d24398388cbc11265e37d322737128f69b40177efd115efc3402497a8aa93d
++ lean -j1 -o <TEMP>/ComparisonTail.olean ComparisonTail.lean
+RowTransport.lean d11b41eb0620898af18d4e02049b153e0994f0d700a2e09a80deed8959349743
++ lean -j1 -o <TEMP>/RowTransport.olean RowTransport.lean
+PhysicalStep.lean 89812c9f0e92baf1f1a06279ecfc55e13b7f5997ece9123b6203009d9c12ae18
++ lean -j1 -o <TEMP>/PhysicalStep.olean PhysicalStep.lean
+
+I. Joint kernel replay of all 63 modules. Exit 0.
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Placement: 86 local declarations
+Schedule: 152 local declarations
+Jets: 49 local declarations
+Divisor: 34 local declarations
+Scalar: 32 local declarations
+Shift: 46 local declarations
+Realization: 24 local declarations
+Gauge: 78 local declarations
+Pairing: 33 local declarations
+Reduction: 64 local declarations
+Descent: 82 local declarations
+Endpoint: 9 local declarations
+Separation: 43 local declarations
+Splitting: 38 local declarations
+TailWeights: 15 local declarations
+Orbit: 37 local declarations
+BlockRatio: 65 local declarations
+MatchingSpace: 67 local declarations
+BlockAction: 17 local declarations
+ShiftCyclic: 20 local declarations
+MatchingEndpoint: 28 local declarations
+PowerTests: 26 local declarations
+ChartTests: 37 local declarations
+ConjugatedPowers: 43 local declarations
+NormalizedTests: 14 local declarations
+FlagRecovery: 37 local declarations
+RowCorrection: 67 local declarations
+ProvisionalRows: 40 local declarations
+GradedJets: 34 local declarations
+ReciprocalProduct: 42 local declarations
+LogUpdate: 26 local declarations
+Prolongation: 132 local declarations
+InterpolatedRows: 48 local declarations
+CoupledPowers: 51 local declarations
+CutEstimates: 64 local declarations
+CutLimit: 24 local declarations
+InterpolationStep: 56 local declarations
+FirstCoupling: 51 local declarations
+KrylovCoupling: 82 local declarations
+OrbitSchedule: 97 local declarations
+PrefixCancellation: 58 local declarations
+DiagonalBounds: 41 local declarations
+UniformTails: 5 local declarations
+DiskFactors: 28 local declarations
+PrefixBounds: 56 local declarations
+CutPowers: 27 local declarations
+CutTranspose: 26 local declarations
+PhysicalTails: 8 local declarations
+InverseFormula: 40 local declarations
+BoundedInverse: 10 local declarations
+ComparisonIdentity: 38 local declarations
+ComparisonTail: 18 local declarations
+RowTransport: 24 local declarations
+PhysicalStep: 61 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights, Orbit, BlockRatio, MatchingSpace, BlockAction, ShiftCyclic, MatchingEndpoint, PowerTests, ChartTests, ConjugatedPowers, NormalizedTests, FlagRecovery, RowCorrection, ProvisionalRows, GradedJets, ReciprocalProduct, LogUpdate, Prolongation, InterpolatedRows, CoupledPowers, CutEstimates, CutLimit, InterpolationStep, FirstCoupling, KrylovCoupling, OrbitSchedule, PrefixCancellation, DiagonalBounds, UniformTails, DiskFactors, PrefixBounds, CutPowers, CutTranspose, PhysicalTails, InverseFormula, BoundedInverse, ComparisonIdentity, ComparisonTail, RowTransport, PhysicalStep
+Local constants 2757, including 1931 theorem constants
+Distinct referenced constants from imports 2890
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.
