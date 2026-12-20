@@ -89,4 +89,4 @@ def audit (env : Environment) (args : List String) : IO Unit := do
 set_option maxHeartbeats 0 in
 run_cmd do
   audit (← getEnv) ["Resolvent", "Spectral", "Branches", "Pencil",
-    "HalfSpaces", "Multiplicity", "Localization", "Assembly", "Similarity", "Placement", "Schedule", "Jets", "Divisor", "Scalar", "Shift", "Realization", "Gauge", "Pairing", "Reduction", "Descent", "Endpoint"]
+    "HalfSpaces", "Multiplicity", "Localization", "Assembly", "Similarity", "Placement", "Schedule", "Jets", "Divisor", "Scalar", "Shift", "Realization", "Gauge", "Pairing", "Reduction", "Descent", "Endpoint", "Separation", "Splitting", "TailWeights"]

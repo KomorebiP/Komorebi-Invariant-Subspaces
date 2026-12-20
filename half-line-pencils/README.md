@@ -27,9 +27,9 @@ With the Lean toolchain manager, Git, Python 3 and network access for dependenci
     lake exe cache get
     lake env python verify.py
 
-The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all 21 mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
+The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all 24 mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
 
-Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The expanded audit replayed 1,016 local declarations, including 610 theorem constants. These counts include compiler-generated declarations. The log preserves the original nine-module build record and adds the twelve new source hashes, their compilation record and the joint replay. The only axioms reached were propext, Classical.choice and Quot.sound.
+Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The expanded audit replayed 1,112 local declarations, including 669 theorem constants. These counts include compiler-generated declarations. The log includes a clean rebuild of the first 21 modules from the [earlier GitHub archive](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/blob/495f5a29c817b03abc2296a1800a82a5dd9db736/half-line-pencils/HalfLinePencils-AMS-Lean.zip), the three additional compilations and the joint replay. The only axioms reached were propext, Classical.choice and Quot.sound.
 
 To regenerate the PDF with Tectonic, run the following command. The source uses the standard amsart class with its bibliography included.
 
@@ -41,6 +41,6 @@ The SHA-256 manifest describes the distributed files before any rebuild. Rebuild
 
 ## Provenance
 
-The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. This edition adds the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and the original nine-module Lean companion. The current 21-module companion extends that verification without altering the manuscript.
+The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. This edition adds the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and the original nine-module Lean companion. The current 24-module companion extends that verification without altering the manuscript.
 
 The Lean companion adapts rank-one and complex-analysis arguments from Komorebi P., Circle, Moments, Series and Roots, and the closed-quotient argument from KomorebiLp.Limit. KernelAudit.lean uses Lean.Replay and was adapted from the earlier distinct-eigenvalues project. Compiling these files does not import the other Komorebi projects. AI assistance is disclosed in the manuscript.
