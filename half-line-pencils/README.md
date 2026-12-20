@@ -30,7 +30,9 @@ Theorem 1.2 lets one request large numbers of simple eigenvalues inside tiny dis
 
 ## Formalization status
 
-**The full half-line construction remains open in Lean.** The [formalization guide](FORMALIZATION.md) distinguishes three results.
+**The full half-line construction remains open in Lean.** The [formalization guide](FORMALIZATION.md) distinguishes the operator results from the remaining model construction.
+
+The new [proof of Lemma 3.1](lean/ShiftCyclic.lean) establishes density in the coordinate tail for the weighted block shift. The [separation theorem](lean/NormalizedTests.lean) gives the finite family in (4.4) from a change of coordinates and two finite reconstruction estimates. Each polynomial can be a monomial of degree at least the block length. The proof includes both endpoint bounds and the uniform positive margin.
 
 - [Scalar.prescribe](lean/Scalar.lean) constructs the determinant from an admissible multiset, a finite moment list and countably many shrinking targets.
 - [Gauge.prescribe](lean/Gauge.lean) realizes the spectral prescription for arbitrary nonzero rank-one factors on bounded complex sequences. It includes every open sector and the divergence statements. This operator has invariant coordinate tails up to similarity.
@@ -43,9 +45,9 @@ With the Lean toolchain manager, Git, Python 3 and network access for dependenci
     lake exe cache get
     lake env python verify.py
 
-The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all 24 mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
+The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all 34 mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
 
-Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The expanded audit replayed 1,112 local declarations, including 669 theorem constants. These counts include compiler-generated declarations. The log includes a clean rebuild of the first 21 modules from the [earlier GitHub archive](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/blob/495f5a29c817b03abc2296a1800a82a5dd9db736/half-line-pencils/HalfLinePencils-AMS-Lean.zip), the three additional compilations and the joint replay. The only axioms reached were propext, Classical.choice and Quot.sound.
+Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The expanded audit replayed 1,466 local declarations, including 943 theorem constants. These counts include compiler-generated declarations. The log includes a clean rebuild of the first 21 modules from the [earlier GitHub archive](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/blob/495f5a29c817b03abc2296a1800a82a5dd9db736/half-line-pencils/HalfLinePencils-AMS-Lean.zip), the three later compilations and their joint replay, then the ten new modules and the 34-module replay. The only axioms reached were propext, Classical.choice and Quot.sound.
 
 To regenerate the PDF with Tectonic, run the following command. The source uses the amsart class and TikZ with the arrows.meta library. The drawings and bibliography are included.
 
@@ -57,6 +59,6 @@ The SHA-256 manifest describes the distributed files before any rebuild. Rebuild
 
 ## Provenance
 
-The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. The 18-page edition added the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and the original nine-module Lean companion. The [last unillustrated edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/b30e0a0ffee869bc8f3ad04e270e8709edf62e41/half-line-pencils) includes the expanded 24-module companion. This edition adds the figures and updates the verification note. The theorem statements, proofs and Lean sources are unchanged.
+The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. The 18-page edition added the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and the original nine-module Lean companion. The [last unillustrated edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/b30e0a0ffee869bc8f3ad04e270e8709edf62e41/half-line-pencils) includes the expanded 24-module companion. The [first illustrated edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/fab91a8bd4d583eaa336646c7a206a8ba42ec961/half-line-pencils) added the figures. This edition adds ten Lean modules and updates the verification note on page 22. The mathematical text and figures on pages 1–21 are unchanged.
 
 The Lean companion adapts rank-one and complex-analysis arguments from Komorebi P., Circle, Moments, Series and Roots, and the closed-quotient argument from KomorebiLp.Limit. KernelAudit.lean uses Lean.Replay and was adapted from the earlier distinct-eigenvalues project. Compiling these files does not import the other Komorebi projects. AI assistance is disclosed in the manuscript.

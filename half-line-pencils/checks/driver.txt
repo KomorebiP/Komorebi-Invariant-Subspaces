@@ -117,3 +117,69 @@ Local constants 1112, including 669 theorem constants
 Distinct referenced constants from imports 2277
 Axioms [Quot.sound, Classical.choice, propext]
 All local mathematical declarations replayed and found in the kernel environment.
+
+D. Ten new modules. Final source hashes and compilation commands. Output directory abbreviated.
+All ten compilation commands exited 0. Transient dependency read failures were retried.
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Orbit.lean fb0ddc0bf3cfdd5f6879b858f543938d25efe7c8bbc8960bfb5ed5f6c2a8068b
++ lean -j1 -o <TEMP>/Orbit.olean Orbit.lean
+BlockRatio.lean cde7c7936910a3599781b049dce21977b814811e7082f360ccd072c45f486d25
++ lean -j1 -o <TEMP>/BlockRatio.olean BlockRatio.lean
+MatchingSpace.lean 5bf28286e0eca008291b14fd7d6d370f27787b13967f0728180eec8a4d752c17
++ lean -j1 -o <TEMP>/MatchingSpace.olean MatchingSpace.lean
+BlockAction.lean b72c8cece11f5c0317dac0063653523a53e1bf6fa8741177308dffe155a4289c
++ lean -j1 -o <TEMP>/BlockAction.olean BlockAction.lean
+ShiftCyclic.lean 48226bdcf0c2b964f11fee703e301201611fd3e03ab6264890f2d70c9f6c15fb
++ lean -j1 -o <TEMP>/ShiftCyclic.olean ShiftCyclic.lean
+MatchingEndpoint.lean 7d0fe151ca9374ab08599bb0bcb332a3e45da89e50f796df8cc56c878fc0d381
++ lean -j1 -o <TEMP>/MatchingEndpoint.olean MatchingEndpoint.lean
+PowerTests.lean 5f639c4894b5b61337290ec390e3d481f83d0aeec2be822623f6c019c59871cb
++ lean -j1 -o <TEMP>/PowerTests.olean PowerTests.lean
+ChartTests.lean be96e7dbbaa78efa95a9580e1d7eb4ccb6d417b0e30bae771f27579939238f9f
++ lean -j1 -o <TEMP>/ChartTests.olean ChartTests.lean
+ConjugatedPowers.lean eac5d6ad0cef258b2b3f33b1a2ca33337972a39745d0990e4484fa07a1f2991a
++ lean -j1 -o <TEMP>/ConjugatedPowers.olean ConjugatedPowers.lean
+NormalizedTests.lean 277dea1b536bc584c61baf7cfb289124c7cad6ef4471552647992789d9ec6fb4
++ lean -j1 -o <TEMP>/NormalizedTests.olean NormalizedTests.lean
+
+E. Joint kernel replay of all 34 modules. Exit 0.
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Placement: 86 local declarations
+Schedule: 152 local declarations
+Jets: 49 local declarations
+Divisor: 34 local declarations
+Scalar: 32 local declarations
+Shift: 46 local declarations
+Realization: 24 local declarations
+Gauge: 78 local declarations
+Pairing: 33 local declarations
+Reduction: 64 local declarations
+Descent: 82 local declarations
+Endpoint: 9 local declarations
+Separation: 43 local declarations
+Splitting: 38 local declarations
+TailWeights: 15 local declarations
+Orbit: 37 local declarations
+BlockRatio: 65 local declarations
+MatchingSpace: 67 local declarations
+BlockAction: 17 local declarations
+ShiftCyclic: 20 local declarations
+MatchingEndpoint: 28 local declarations
+PowerTests: 26 local declarations
+ChartTests: 37 local declarations
+ConjugatedPowers: 43 local declarations
+NormalizedTests: 14 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights, Orbit, BlockRatio, MatchingSpace, BlockAction, ShiftCyclic, MatchingEndpoint, PowerTests, ChartTests, ConjugatedPowers, NormalizedTests
+Local constants 1466, including 943 theorem constants
+Distinct referenced constants from imports 2494
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.
