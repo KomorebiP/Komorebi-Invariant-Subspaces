@@ -2,7 +2,9 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 07dadaf8b7cdc094afea4e4f1360d665e600b181cd728a75370164ef852ee673. PDF SHA-256 679c8076864f119e0ca41d151e741ea32afb969c3e61f9a00a343b6a66b100b6.
+Current source SHA-256 d289fa30fd5c01db90c12a932bfc6bc71f95562729d03916d6608df7f64f2802. PDF SHA-256 821800599b91d0b5b42372bf64240cd465ffff1046b2df83cf7d9cca11d47355.
+
+Source at a6035143, SHA-256 07dadaf8b7cdc094afea4e4f1360d665e600b181cd728a75370164ef852ee673. PDF SHA-256 679c8076864f119e0ca41d151e741ea32afb969c3e61f9a00a343b6a66b100b6.
 
 Source at aa679e1a, SHA-256 3a208e1abd970675d7f7229209cb195220e82c569450b83ca34d27dc21b5f040. PDF SHA-256 1fea2af8b403aa00141e1b7745407b57a26770d39bf705ebe6fd41044f634422.
 
@@ -113,6 +115,20 @@ The 236-module edition at aa679e1a changed only the verification text on page 22
 ## Proofreading of the illustrated paper
 
 I reviewed the prose, punctuation, and figure captions on all 22 pages. I checked serial commas and the punctuation of clauses joined by “and.” I compared the revised LaTeX source with aa679e1a. All 973 inline math expressions, 51 displayed formulas, and 12 TikZ drawings match in order. The cross-references, citations, bibliography, and 236 Lean modules are unchanged. I inspected all 22 rendered pages and checked that each figure appears on the page that first refers to it. The PDF has 11 bookmarks and 94 links. This is a self-review.
+
+## Expanded illustrations
+
+The 25-page edition includes 21 vector figures. Removing the nine new figure blocks, including their references and captions, reproduces the LaTeX source at a6035143 exactly. The previous twelve drawings remain in their original order. The new numbers refer to the [current guide](README.md#guide-to-the-figures).
+
+| Figures | Check |
+|---|---|
+| 2 and 4 | On the input (2, 1), the two maps give (2, 0) and (1, 0). Applying them again gives (2, 0) and (0, 0), respectively. For three unit steps, the initial area 5 + 3/2 equals the excess 2 plus the rectangle 9/2. |
+| 6 and 8 | The three disjoint classes cover all 36 positions below the diagonal in the nine-row example. For L = 3 and D = 12, the first restriction starts three steps from the diagonal, and the second starts eight steps away. |
+| 10 and 14 | The arrow follows j − l = 2, so the moment index is at least 2d. For the signed substitution, the two coefficients are (σ² − σ)/2 and (σ² + σ)/2 at σ = −1, 0, 1. |
+| 17 and 18 | The error can use at most one quarter of the unit after averaging retains at least one half. In the scalar example, the seven reciprocals of 1 + ik for −3 ≤ k ≤ 3 lie on the circle of center 1/2 and radius 1/2. This illustrates the change of variable in §8. |
+| 20 | The vector moves under Q and then A. The row is pulled back along A and then Q, preserving the pairing even at zero. |
+
+I inspected all 25 rendered pages. Every figure appears on the page of its first reference. The final PDF contains 11 bookmarks and 105 links. The verification note is on page 25. The Lean sources and their replay log are unchanged.
 
 ## Source and review limits
 

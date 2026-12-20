@@ -2,23 +2,35 @@
 
 Komorebi P. · 19 December 2026 · Research manuscript and Lean companion
 
-Read the [illustrated 22-page paper](paper/HalfLinePencils.pdf) or its [AMS LaTeX source](paper/HalfLinePencils.tex). The [mathematical review](REVIEW.md) records the proof obligations, and the [formalization map](FORMALIZATION.md) matches them to Lean declarations.
+Read the [illustrated 25-page paper](paper/HalfLinePencils.pdf) or its [AMS LaTeX source](paper/HalfLinePencils.tex). The [mathematical review](REVIEW.md) records the proof obligations, and the [formalization map](FORMALIZATION.md) matches them to Lean declarations.
 
 ## Guide to the figures
 
-All twelve diagrams are drawn in the LaTeX source. Each figure appears on the page that first refers to it.
+All 21 diagrams are drawn in the LaTeX source. Each figure appears on the page that first refers to it.
 
-| Section | Figures | Pages | What to look for |
+| Section | Figure | Page | What to look for |
 |---|---|---|---|
-| 1 | 1 | 2 | How the prescribed disks approach zero inside a sector |
-| 2 | 2 | 4 | How rearranging three pairs increases their sum from 17 to 27 |
-| 3 | 3 | 5 | Why three steps cross exactly one weighted boundary when the block size is three |
-| 4 | 4–5 | 7, 10 | Where the two copies of a vector go and which coefficients stay fixed |
-| 5 | 6–7 | 12–13 | The reciprocal disk and the two error bounds in the comparison on the circle |
-| 6 | 8–9 | 14–15 | How requests recur and how bisected cells are grouped into slots |
-| 7 | 10 | 17 | How four good paths among eight give a probability of one half |
-| 8 | 11 | 19 | Why the detector prevents a fifth vector in a chain of length four |
-| 9 | 12 | 21 | Which vectors give independent families in the subspace and in the quotient |
+| 1 | 1 | 2 | How selected disks approach zero in a sector |
+| 1 | 2 | 3 | Why applying each map twice gives (2, 0) in one case and (0, 0) in the other |
+| 2 | 3 | 4 | How sorting changes a matched sum from 17 to 27 |
+| 2 | 4 | 5 | How clipping at 3 splits the area 13/2 into 2 and 9/2 |
+| 3 | 5 | 6 | Why a three-step shift crosses one block boundary |
+| 3 | 6 | 7 | Which entries remain inside each triangular block |
+| 4 | 7 | 8 | Where the two copies of the old vector go |
+| 4 | 8 | 10 | Why the selected blocks move away from the diagonal |
+| 4 | 9 | 11 | Which Taylor coefficients stay fixed |
+| 4 | 10 | 12 | Which error bound applies on each diagonal of the coefficient array |
+| 5 | 11 | 14 | How a disk changes under reciprocation |
+| 5 | 12 | 15 | How the errors compare with the radius in the Rouché argument |
+| 6 | 13 | 16 | When the construction returns to each request |
+| 6 | 14 | 16 | How opposite signs isolate the first and last blocks |
+| 6 | 15 | 17 | How the bisected cells are grouped by position |
+| 7 | 16 | 19 | Why four of the eight paths pass the tests in the example |
+| 7 | 17 | 20 | How much of the separation bound survives averaging and errors |
+| 8 | 18 | 21 | How reciprocal images of points on a vertical line lie on a circle |
+| 8 | 19 | 22 | Why an order-four zero gives a chain of length four |
+| 8 | 20 | 23 | Why the vectors and rows travel in opposite directions under similarity |
+| 9 | 21 | 24 | How the even and odd indices give independent families in the subspace and quotient |
 
 ## Result
 
@@ -75,6 +87,8 @@ The SHA-256 manifest describes the distributed files before any rebuild. Rebuild
 
 The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. The 18-page edition added the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors, and the original nine-module Lean companion. The [last unillustrated edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/b30e0a0ffee869bc8f3ad04e270e8709edf62e41/half-line-pencils) includes the expanded 24-module companion. The [first illustrated edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/fab91a8bd4d583eaa336646c7a206a8ba42ec961/half-line-pencils) added the figures. The [next revision](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/c5abce7570b9ccdc650e9ea7ec986470f0cd8a6d/half-line-pencils) added ten modules for the weighted shift and separation. The [37-module edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/32b3e2caaa4db041af885b76e305546249748b1f/half-line-pencils) added coordinate recovery and row estimates. The [142-module edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/36fe1eeba444eadb03d2acfbd05b9b033a191bae/half-line-pencils) proved the forward theorem on L¹. The [215-module edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/a307de327f1bc83588a1b782bcdf19dca577237f/half-line-pencils) gave the simultaneous theorem in the K-functional presentation. The [236-module edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/aa679e1a21431d3ed424d34717212eb68d613a24/half-line-pencils) added 21 modules for the concrete endpoints and the rearrangement formulation.
 
-This revision corrects grammar and punctuation throughout the paper. The formulas, diagrams, and Lean sources are unchanged. See the [proofreading record](REVIEW.md#proofreading-of-the-illustrated-paper).
+The [proofread edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/a60351437e0203b12aee5b164d0ec10a905717ea/half-line-pencils) corrected grammar and punctuation throughout the paper. The [proofreading record](REVIEW.md#proofreading-of-the-illustrated-paper) describes those checks.
+
+The 25-page edition adds nine vector figures, their captions, and references in the text. The original twelve diagrams, the proofs, and all 236 Lean modules are unchanged. See the [figure checks](REVIEW.md#expanded-illustrations).
 
 The Lean companion adapts rank-one and complex-analysis arguments from Komorebi P., Circle, Moments, Series, and Roots, and the closed-quotient argument from KomorebiLp.Limit. KernelAudit.lean uses Lean.Replay and was adapted from the earlier distinct-eigenvalues project. Compiling these files does not import the other Komorebi projects. AI assistance is disclosed in the manuscript.
