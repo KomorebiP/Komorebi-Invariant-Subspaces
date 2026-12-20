@@ -22,7 +22,12 @@ Similarity.lean   120 lines   source digest matches kernel replay
 Spectral.lean   264 lines   source digest matches kernel replay
 Splitting.lean   200 lines   source digest matches kernel replay
 TailWeights.lean   136 lines   source digest matches kernel replay
-21 LaTeX labels   19 referenced labels   6 cited bibliography items
+Lean modules, build inputs and replay record match the 18-page edition at b30e0a0f.
+Section text through the last proof matches after removing figure insertions and pagination. Bibliography unchanged.
+12 vector figures across 9 sections. Each named PDF link resolves on the page of its reference.
+Checked the finite pairing, reciprocal disk, comparison radii, visits and descent averages.
+All 22 pages rendered for self-review.
+33 LaTeX labels   32 referenced labels   6 cited bibliography items
 Resolved references and citations. Final TeX pass has no missing characters, box or LaTeX warnings.
-PDF   18 pages   11 bookmarks   72 links   internal page destinations in range
+PDF   22 pages   11 bookmarks   84 links   internal page destinations in range
 All text blocks lie within page bounds. No broken-reference markers in extracted text.

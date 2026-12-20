@@ -2,7 +2,23 @@
 
 Komorebi P. · 19 December 2026 · Research manuscript and Lean companion
 
-Read the [18-page paper](paper/HalfLinePencils.pdf) or its [AMS LaTeX source](paper/HalfLinePencils.tex). The [mathematical review](REVIEW.md) records the proof obligations and the [formalization map](FORMALIZATION.md) matches them to Lean declarations.
+Read the [illustrated 22-page paper](paper/HalfLinePencils.pdf) or its [AMS LaTeX source](paper/HalfLinePencils.tex). The [mathematical review](REVIEW.md) records the proof obligations and the [formalization map](FORMALIZATION.md) matches them to Lean declarations.
+
+## Guide to the figures
+
+All twelve diagrams are drawn in the LaTeX source. Each figure appears on the page that first refers to it.
+
+| Section | Figures | Pages | What to look for |
+|---|---|---|---|
+| 1 | 1 | 2 | How the prescribed disks approach zero inside a sector |
+| 2 | 2 | 4 | How rearranging three pairs increases their sum from 17 to 27 |
+| 3 | 3 | 5 | Why three steps cross exactly one weighted boundary when the block size is three |
+| 4 | 4–5 | 7, 10 | Where the two copies of a vector go and which coefficients stay fixed |
+| 5 | 6–7 | 12–13 | The reciprocal disk and the two error bounds in the comparison on the circle |
+| 6 | 8–9 | 14–15 | How requests recur and how bisected cells are grouped into slots |
+| 7 | 10 | 17 | How four good paths among eight give a probability of one half |
+| 8 | 11 | 19 | Why the detector prevents a fifth vector in a chain of length four |
+| 9 | 12 | 21 | Which vectors give independent families in the subspace and in the quotient |
 
 ## Result
 
@@ -31,7 +47,7 @@ The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89
 
 Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The expanded audit replayed 1,112 local declarations, including 669 theorem constants. These counts include compiler-generated declarations. The log includes a clean rebuild of the first 21 modules from the [earlier GitHub archive](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/blob/495f5a29c817b03abc2296a1800a82a5dd9db736/half-line-pencils/HalfLinePencils-AMS-Lean.zip), the three additional compilations and the joint replay. The only axioms reached were propext, Classical.choice and Quot.sound.
 
-To regenerate the PDF with Tectonic, run the following command. The source uses the standard amsart class with its bibliography included.
+To regenerate the PDF with Tectonic, run the following command. The source uses the amsart class and TikZ with the arrows.meta library. The drawings and bibliography are included.
 
     tectonic --outdir paper paper/HalfLinePencils.tex
 
@@ -41,6 +57,6 @@ The SHA-256 manifest describes the distributed files before any rebuild. Rebuild
 
 ## Provenance
 
-The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. This edition adds the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and the original nine-module Lean companion. The current 24-module companion extends that verification without altering the manuscript.
+The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. The 18-page edition added the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and the original nine-module Lean companion. The [last unillustrated edition](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/b30e0a0ffee869bc8f3ad04e270e8709edf62e41/half-line-pencils) includes the expanded 24-module companion. This edition adds the figures and updates the verification note. The theorem statements, proofs and Lean sources are unchanged.
 
 The Lean companion adapts rank-one and complex-analysis arguments from Komorebi P., Circle, Moments, Series and Roots, and the closed-quotient argument from KomorebiLp.Limit. KernelAudit.lean uses Lean.Replay and was adapted from the earlier distinct-eigenvalues project. Compiling these files does not import the other Komorebi projects. AI assistance is disclosed in the manuscript.
