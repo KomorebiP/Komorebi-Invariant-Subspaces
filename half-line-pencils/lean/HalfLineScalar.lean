@@ -1,5 +1,5 @@
 module
-public import LebesgueStages
+public import LebesgueCyclic
 @[expose] public section
 open Filter Metric Polynomial
 open scoped Topology Polynomial
@@ -21,11 +21,12 @@ theorem canonical {μ : ℂ → ℕ} (hm : Divisor.Admissible μ) (K : ℕ) (c :
       (hg : Integrable g volume) (hb : ∀ t, ‖g t‖ ≤ M),
       (e =ᵐ[half] (Set.Ico (0:ℝ) 1).indicator (fun _ => (1:ℂ))) ∧
       (∀ t < 0, g t = 0) ∧ (∫ t in Set.Ico (0:ℝ) 1, g t) = c 0 ∧
-      spectralRadius ℂ T = 0 ∧ Scalar.Prescription μ K c req (det T e (functional hg hb)) ∧
+      Pairing.Separates dualPair T ∧ spectralRadius ℂ T = 0 ∧
+      Scalar.Prescription μ K c req (det T e (functional hg hb)) ∧
       ∀ k, functional hg hb ((T^k) e) =
         Jet.coeffAt (fun z => 1-det T e (functional hg hb) z) (k+1) := by
   obtain ⟨Ω,hΩ,h0,hd⟩ := Divisor.realize hm
-  obtain ⟨r,p,g,hs,_,hinit,hn,_,hg,hl,hb,he,_,hlim,_⟩ := integral_run K hΩ h0 req c
+  obtain ⟨r,p,g,hzero,hs,_,hinit,hn,_,hg,hl,hb,he,_,hlim,_⟩ := integral_run K hΩ h0 req c
   have zero : (r.a 0).state.o.u.eval 0 = 0 := by rw [hs,seed_zero h0]
   let d := assembled r p zero (fun n => (hn n).1)
   let _ : Nontrivial Space := ⟨atom 0,0,by
@@ -33,10 +34,10 @@ theorem canonical {μ : ℂ → ℕ} (hm : Divisor.Admissible μ) (K : ℕ) (c :
     have e := DFunLike.congr_fun h 0
     change spike 0 0 = 0 at e
     simp [spike] at e⟩
-  obtain ⟨T,φ,D,_,hφ,ha,hm',hu,hr⟩ := d.realize
+  obtain ⟨T,φ,D,ht,hφ,ha,hm',hu,hr⟩ := d.realize
   have eq : φ = functional hg hb := tendsto_nhds_unique hφ (row_limit r p hg hb hlim)
   subst φ
-  refine ⟨T,start r p,g,_,hg,hb,?_,hl,he,ha,?_⟩
+  refine ⟨T,start r p,g,_,hg,hb,?_,hl,he,all_tests r p hzero ht,ha,?_⟩
   · exact (in_one r p (startStep r p)).coeFn_toL1.trans
       (Eventually.of_forall fun t => congrFun (hinit 0) t)
   · apply Reduction.scalar hd hΩ h0 D ha

@@ -1129,3 +1129,208 @@ Local constants 3900, including 2853 theorem constants
 Distinct referenced constants from imports 3165
 Axioms [Quot.sound, Classical.choice, propext]
 All local mathematical declarations replayed and found in the kernel environment.
+
+T. Eleven new files for L1 cyclicity, three strengthened modules, and recompilation of the affected chain. Each final compilation exited 0.
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+IntegralRun.lean c8ebe608b3da1061b8916ade76d44f49b80550dfea8882543b193a0091577d36
++ lean -j1 -o <TEMP>/IntegralRun.olean IntegralRun.lean
+CutRefinement.lean 052fbaf6296b9bd345c8902fe2cfe36995c043ce163705b81d3aaa084dd1bc85
++ lean -j1 -o <TEMP>/CutRefinement.olean CutRefinement.lean
+StepLimits.lean 91671322593e1fb9786b3fd47cd6a0519585bf094eaeafa15a47cf6208c630a3
++ lean -j1 -o <TEMP>/StepLimits.olean StepLimits.lean
+StepDensity.lean 9d2bf7cef903010797881a173885b9f8b2e00b4b095e3f333905958f9efb51e0
++ lean -j1 -o <TEMP>/StepDensity.olean StepDensity.lean
+DenseRange.lean 6685e89bb8405a7158b0498d2c809399d9532ea6f0936c6eb3a4bb4ecf6b8ed6
++ lean -j1 -o <TEMP>/DenseRange.olean DenseRange.lean
+StepOperators.lean 9625edf55bce239442d45c211c98a8c23265782b0687e024afb2dbc951eef11b
++ lean -j1 -o <TEMP>/StepOperators.olean StepOperators.lean
+LebesgueLimits.lean 899b632c2dc0358b908a582c6a758b1e51e250daf69ec2d9e8b56c22fb0ff8f0
++ lean -j1 -o <TEMP>/LebesgueLimits.olean LebesgueLimits.lean
+LiftPowers.lean e28dd348a22e145a25ecf199b0fed216ce589b65ee65354feddca5d96383e441
++ lean -j1 -o <TEMP>/LiftPowers.olean LiftPowers.lean
+SharpGaps.lean e764dd418c4852b3431412ab6adfe106e68b8113da436ae1901aa6a8bedc5478
++ lean -j1 -o <TEMP>/SharpGaps.olean SharpGaps.lean
+SparseLifts.lean 58cfbfb19f5e392b3f1f65163d67f8cf33c60cf767cecc3b36b3dee8e5cc1b57
++ lean -j1 -o <TEMP>/SparseLifts.olean SparseLifts.lean
+LebesgueRows.lean 5a30918ed9a2e39d90a3ecd2f551a648510636ebc080e86ab093ffbe269dd862
++ lean -j1 -o <TEMP>/LebesgueRows.olean LebesgueRows.lean
+LebesgueStages.lean b1864a7eea33f00ff5b838469ca61dc21b1d6bfeae97f431980543faa16bc472
++ lean -j1 -o <TEMP>/LebesgueStages.olean LebesgueStages.lean
+SeparationEstimates.lean d8c18a492e17f79bc0add0eecf75294cffce99068ebc5b5d0e02d0f9fd7e24e4
++ lean -j1 -o <TEMP>/SeparationEstimates.olean SeparationEstimates.lean
+StepPolynomials.lean 2070799753e6d218382c1d0d356a63b36c8dbac27d89b2405bb2c622081ec5f6
++ lean -j1 -o <TEMP>/StepPolynomials.olean StepPolynomials.lean
+LeafPayoff.lean c477e2b6ab3e14e4cd46822dc24d72dc7cf615b3d6da5deb72c7a227ec2e08f9
++ lean -j1 -o <TEMP>/LeafPayoff.olean LeafPayoff.lean
+RetainedSlots.lean d7bec498885e86536b649a86cd113a1f707a79925131f440707697187a4a4823
++ lean -j1 -o <TEMP>/RetainedSlots.olean RetainedSlots.lean
+PolynomialDescent.lean 6da91159f92611035accbe072046714a387d4790f8c96b1823f5940760506c76
++ lean -j1 -o <TEMP>/PolynomialDescent.olean PolynomialDescent.lean
+GainInduction.lean 4a5812ed69ca867463491d871fe4a8c8604da00af854b9ce663a88ac3116b450
++ lean -j1 -o <TEMP>/GainInduction.olean GainInduction.lean
+VisibleBlocks.lean 07519a9f81ab02c29f6cb20a74570d18bfa50d55fd9b55c2d13d44d8f9b01fc8
++ lean -j1 -o <TEMP>/VisibleBlocks.olean VisibleBlocks.lean
+ReferenceSteps.lean 22552a69eb09a26eba6d315df8508b8e368431475271f2c846b139b290c5f55b
++ lean -j1 -o <TEMP>/ReferenceSteps.olean ReferenceSteps.lean
+UnitSteps.lean ae9da4bec1653aab73eb6feb0dafd55c016e96749674e73631d082019d2eeef0
++ lean -j1 -o <TEMP>/UnitSteps.olean UnitSteps.lean
+PositiveStep.lean ef636fc1ff2023e7139ad9ca43a9e55d3283810353e209d725b8e30aa9eff7c0
++ lean -j1 -o <TEMP>/PositiveStep.olean PositiveStep.lean
+LebesgueCyclic.lean f1158d0a0be1c0180fc295684210178f6c9e5200191a8a69843511ac34f9f1f4
++ lean -j1 -o <TEMP>/LebesgueCyclic.olean LebesgueCyclic.lean
+HalfLineScalar.lean db7cc5d617e84bfb7817cc0a8c73ecfa6366b99ba6c9e2ef05c3b4ce8af11ca6
++ lean -j1 -o <TEMP>/HalfLineScalar.olean HalfLineScalar.lean
+SpectrumAtZero.lean 9418a986b1490f772594113b516db25c981653af0b6677540ec0ae0a3d60ac03
++ lean -j1 -o <TEMP>/SpectrumAtZero.olean SpectrumAtZero.lean
+HalfLineSpectrum.lean 71e509b7aae64b0390fb324ae8afc7c491b976569452a32f57dc895cf7710a74
++ lean -j1 -o <TEMP>/HalfLineSpectrum.olean HalfLineSpectrum.lean
+
+U. Joint kernel replay of all 142 modules. Exit 0.
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Placement: 86 local declarations
+Schedule: 152 local declarations
+Jets: 49 local declarations
+Divisor: 34 local declarations
+Scalar: 32 local declarations
+Shift: 46 local declarations
+Realization: 24 local declarations
+Gauge: 78 local declarations
+Pairing: 33 local declarations
+Reduction: 64 local declarations
+Descent: 82 local declarations
+Endpoint: 9 local declarations
+Separation: 43 local declarations
+Splitting: 38 local declarations
+TailWeights: 15 local declarations
+Orbit: 37 local declarations
+BlockRatio: 65 local declarations
+MatchingSpace: 67 local declarations
+BlockAction: 17 local declarations
+ShiftCyclic: 20 local declarations
+MatchingEndpoint: 28 local declarations
+PowerTests: 26 local declarations
+ChartTests: 37 local declarations
+ConjugatedPowers: 43 local declarations
+NormalizedTests: 14 local declarations
+FlagRecovery: 37 local declarations
+RowCorrection: 67 local declarations
+ProvisionalRows: 40 local declarations
+GradedJets: 34 local declarations
+ReciprocalProduct: 42 local declarations
+LogUpdate: 26 local declarations
+Prolongation: 132 local declarations
+InterpolatedRows: 48 local declarations
+CoupledPowers: 51 local declarations
+CutEstimates: 64 local declarations
+CutLimit: 24 local declarations
+InterpolationStep: 56 local declarations
+FirstCoupling: 51 local declarations
+KrylovCoupling: 82 local declarations
+OrbitSchedule: 97 local declarations
+PrefixCancellation: 58 local declarations
+DiagonalBounds: 41 local declarations
+UniformTails: 5 local declarations
+DiskFactors: 28 local declarations
+PrefixBounds: 56 local declarations
+CutPowers: 27 local declarations
+CutTranspose: 26 local declarations
+PhysicalTails: 8 local declarations
+InverseFormula: 40 local declarations
+BoundedInverse: 10 local declarations
+ComparisonIdentity: 38 local declarations
+ComparisonTail: 18 local declarations
+RowTransport: 24 local declarations
+PhysicalStep: 61 local declarations
+BlockEndpoints: 31 local declarations
+BridgeEstimate: 39 local declarations
+FiniteBlocks: 19 local declarations
+OuterShift: 20 local declarations
+SignedDiagonal: 28 local declarations
+PowerEstimate: 11 local declarations
+StageEstimates: 2 local declarations
+SequenceBlocks: 23 local declarations
+SchurBounds: 10 local declarations
+PhysicalEstimates: 15 local declarations
+AdmissibleRows: 22 local declarations
+FrameCoordinates: 29 local declarations
+PhysicalBasis: 16 local declarations
+NextModel: 30 local declarations
+BoundaryShift: 16 local declarations
+CoordinatesIdentity: 6 local declarations
+PhysicalSchedule: 71 local declarations
+PhysicalRun: 4 local declarations
+RowTranspose: 13 local declarations
+MatrixEntries: 25 local declarations
+RestrictedEntries: 11 local declarations
+TriangularBlocks: 15 local declarations
+FlagProducts: 7 local declarations
+FirstRecovery: 2 local declarations
+LastRecovery: 1 local declarations
+PhysicalTests: 8 local declarations
+SeparationStep: 6 local declarations
+PolynomialBudget: 20 local declarations
+PowerBudget: 57 local declarations
+AdaptiveStage: 41 local declarations
+LaterErrors: 8 local declarations
+AdaptiveRun: 4 local declarations
+BoundedModel: 11 local declarations
+CompressedPowers: 8 local declarations
+RepeatedOperators: 21 local declarations
+SignedOperators: 19 local declarations
+SequenceGrowth: 8 local declarations
+ModelMoments: 14 local declarations
+RowGrowth: 4 local declarations
+MomentMatching: 17 local declarations
+CellOrder: 38 local declarations
+DyadicCells: 20 local declarations
+CopiedFunction: 16 local declarations
+DensityVectors: 22 local declarations
+CellIntegrals: 10 local declarations
+DensitySteps: 5 local declarations
+DensityLimit: 3 local declarations
+CutPairing: 11 local declarations
+CellAverages: 18 local declarations
+LiftedMoments: 6 local declarations
+IntegralTranspose: 11 local declarations
+DensitySeed: 3 local declarations
+NonzeroDensity: 7 local declarations
+IntegralRun: 6 local declarations
+CutRefinement: 63 local declarations
+StepLimits: 35 local declarations
+StepDensity: 24 local declarations
+DenseRange: 11 local declarations
+StepOperators: 28 local declarations
+LebesgueLimits: 9 local declarations
+LiftPowers: 9 local declarations
+SharpGaps: 9 local declarations
+SparseLifts: 7 local declarations
+LebesgueRows: 18 local declarations
+LebesgueStages: 21 local declarations
+SeparationEstimates: 23 local declarations
+StepPolynomials: 30 local declarations
+LeafPayoff: 9 local declarations
+RetainedSlots: 29 local declarations
+PolynomialDescent: 21 local declarations
+GainInduction: 3 local declarations
+VisibleBlocks: 9 local declarations
+ReferenceSteps: 14 local declarations
+UnitSteps: 18 local declarations
+PositiveStep: 1 local declarations
+LebesgueCyclic: 27 local declarations
+HalfLineScalar: 1 local declarations
+SpectrumAtZero: 5 local declarations
+HalfLineSpectrum: 23 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights, Orbit, BlockRatio, MatchingSpace, BlockAction, ShiftCyclic, MatchingEndpoint, PowerTests, ChartTests, ConjugatedPowers, NormalizedTests, FlagRecovery, RowCorrection, ProvisionalRows, GradedJets, ReciprocalProduct, LogUpdate, Prolongation, InterpolatedRows, CoupledPowers, CutEstimates, CutLimit, InterpolationStep, FirstCoupling, KrylovCoupling, OrbitSchedule, PrefixCancellation, DiagonalBounds, UniformTails, DiskFactors, PrefixBounds, CutPowers, CutTranspose, PhysicalTails, InverseFormula, BoundedInverse, ComparisonIdentity, ComparisonTail, RowTransport, PhysicalStep, BlockEndpoints, BridgeEstimate, FiniteBlocks, OuterShift, SignedDiagonal, PowerEstimate, StageEstimates, SequenceBlocks, SchurBounds, PhysicalEstimates, AdmissibleRows, FrameCoordinates, PhysicalBasis, NextModel, BoundaryShift, CoordinatesIdentity, PhysicalSchedule, PhysicalRun, RowTranspose, MatrixEntries, RestrictedEntries, TriangularBlocks, FlagProducts, FirstRecovery, LastRecovery, PhysicalTests, SeparationStep, PolynomialBudget, PowerBudget, AdaptiveStage, LaterErrors, AdaptiveRun, BoundedModel, CompressedPowers, RepeatedOperators, SignedOperators, SequenceGrowth, ModelMoments, RowGrowth, MomentMatching, CellOrder, DyadicCells, CopiedFunction, DensityVectors, CellIntegrals, DensitySteps, DensityLimit, CutPairing, CellAverages, LiftedMoments, IntegralTranspose, DensitySeed, NonzeroDensity, IntegralRun, CutRefinement, StepLimits, StepDensity, DenseRange, StepOperators, LebesgueLimits, LiftPowers, SharpGaps, SparseLifts, LebesgueRows, LebesgueStages, SeparationEstimates, StepPolynomials, LeafPayoff, RetainedSlots, PolynomialDescent, GainInduction, VisibleBlocks, ReferenceSteps, UnitSteps, PositiveStep, LebesgueCyclic, HalfLineScalar, SpectrumAtZero, HalfLineSpectrum
+Local constants 4092, including 3023 theorem constants
+Distinct referenced constants from imports 3194
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.
