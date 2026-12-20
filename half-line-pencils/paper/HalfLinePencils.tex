@@ -92,7 +92,7 @@ their intersection. Transposes are taken for the bilinear pairing.
 A multiset $\Lambda$ in $\C\setminus\{0\}$ is admissible if, for every
 $r>0$, it has only finitely many entries of modulus at least $r$.
 
-The basic tension is visible already for a single projection $F$.
+The basic tension already appears for a single projection $F$.
 We want $T+F$ to have no nonzero spectrum, yet $T+\alpha F$ should
 have many simple eigenvalues near zero for every $\alpha\ne0,1$.
 The scalar determinant separates these tasks. Its zeros specify the
@@ -128,7 +128,7 @@ In Theorem~\ref{main}, prescribe countably many sequences
 $(U_{l,j},q_{l,j})_{j\ge1}$. Each $U_{l,j}$ is a nonempty open disk
 whose closure avoids zero. We assume that $\sup_{w\in U_{l,j}}|w|\to0$ as
 $j\to\infty$ for fixed $l$ and that $q_{l,j}$ is a positive integer.
-For each $l$, we can select a subsequence $j_1<j_2<\cdots$ such that
+For each $l$, we can select a subsequence $j_1<j_2<\cdots$ such that,
 for each compact $K\subset\C\setminus\{0,1\}$, all sufficiently large
 $n$ satisfy
 \[
@@ -235,9 +235,9 @@ Figure~\ref{fig:rankone} compares these two maps on the same input.
 \draw[trace] (99,5)--(99,100);
 \end{tikzpicture}
 \caption{Both maps integrate $x$ over the marked interval and
-put the result on $[0,1)$. The output cells list values on the
-two unit intervals. A second application preserves the top row
-and clears the bottom row.}\label{fig:rankone}
+place that value on $[0,1)$. The cells give the values on the
+two unit intervals. Applying each map a second time leaves the
+top row unchanged and sends the bottom row to zero.}\label{fig:rankone}
 \end{figure}
 % End figure rankone
 
@@ -306,8 +306,8 @@ For a consistent endpoint contraction $B$ on $L^1+L^\infty$,
  \int_0^t(Bx)^*\le\int_0^t x^*,\qquad
  J(Bx,y)\le J(x,y),\qquad |\pa{Bx}y|\le J(x,y).
 \end{equation}
-Indeed, the first integral for $x$ equals
-$\inf_{x=a+b}(\nn a_1+t\nn b_\infty)$ by clipping at $x^*(t)$.
+Indeed, clipping $x$ gives the first right-hand side as
+$\inf_{x=a+b}(\nn a_1+t\nn b_\infty)$, with cutoff $x^*(t)$.
 Apply this to each decomposition. The layer-cake formula for $y^*$ gives the second
 inequality, and the Hardy--Littlewood inequality gives the third. The same proof works for
 counting measure. We use the usual fully symmetric spaces
@@ -371,9 +371,9 @@ simple functions. Truncation, approximation by simple functions, and
 tests with phases give the associate bound and the representation on $X$.
 
 \slot{Aim of the construction}
-Matrices acting on sequence spaces below have uniformly bounded
-absolute row and column sums. The estimate for $J$ holds after
-multiplication by the endpoint norm for a general such matrix.
+The matrices below have uniformly bounded absolute row and column
+sums. For such a matrix, we multiply the bound for $J$ by
+the endpoint norm.
 We will separate \emph{every} nonzero pair in $L^1+L^\infty$ with finite
 $J$ by a polynomial in $T$ vanishing at zero. The finite step needs a
 compact set of pairs independent of the eventual function space. We first
@@ -434,7 +434,7 @@ to the identity there. All endpoint estimates pass to this norm by
 \eqref{ep}. Finite matrix approximation gives the last assertion.
 
 Normalize $v_s=1$. In tail coordinates, the matrix whose $n$th column is
-$B^nv/\Gamma(s,n)$ has diagonal one and entries below it
+$B^nv/\Gamma(s,n)$ has ones on the diagonal. The entries below it are
 \[
  v_{s+k}R(n,k),\quad
  R(n,k)=\frac{\Gamma(s+n,k)}{\Gamma(s,k)}
@@ -449,7 +449,7 @@ reciprocals is at most one, and the unshifted sum is at least
 $\log(1+r/(u+1))$. The possible extra denominator costs $O_s(1+r)$.
 Finite changes cost a constant. This proves the bound as in \cite[Lemma 4.1]{kl}.
 
-For $k>n$, the norm of column $n$ of this part is at most
+For $k>n$, the corresponding part of column $n$ has norm at most
 $C_s(1+n)^{-3}\nn v_w$ by symmetry. Coordinate evaluation costs at most
 $1/\nn w_\infty$, so this part is a norm limit of finite-column operators.
 For $1\le k\le n$, the $k$th subdiagonal has norm at most
@@ -501,10 +501,10 @@ This strictly triangular part has cube zero.}\label{fig:triangle}
 \end{figure}
 % End figure triangle
 
-Thus, on sufficiently late coordinate tails, the matrix is an invertible
-unit block triangular part plus an arbitrarily small error. The inverse
-of that part is bounded uniformly by its finite geometric series.
-The initial finite triangular matrix also has diagonal one. Solving
+Thus, on sufficiently late tails, the matrix is block diagonal up to
+an arbitrarily small error. The finite geometric series for the inverse
+of the block diagonal part gives a uniform bound.
+The initial triangular matrix also has ones on its diagonal. Solving
 first there and then on the tail proves invertibility on the tail
 starting at $s$. Finite sequences are dense by definition, proving the claim.
 \end{proof}
@@ -727,10 +727,10 @@ the distances are $L$ and $D-1-L$, respectively.}\label{fig:windows}
 \slot{Preserving the prescribed zero divisor}
 Set $p_j(s)=h^\flat Z(s)^j h_0$ for $j<D$ and zero thereafter, where
 $h^\flat$ averages the two end coordinates in the scalar case.
-The polynomial $P(s,v)=\sum p_j(s)v^j$ has
+The polynomial $P(s,v)=\sum p_j(s)v^j$ satisfies
 $P(0,v)=1+(\delta v)^{D-1}/2$. Choose $R>0$ so $|P-1|<1/2$
 for $|s|\le R$ and $|v|\le4/\beta$.
-Let $\Xi$ truncate $\log P$ in $v$ through order $J_0\ge D$. Write
+Let $\Xi$ be the truncation of $\log P$ in $v$ through order $J_0\ge D$. Write
 \[
  \exp\Xi(s,v)=\sum_{j\ge0}P_j(s)v^j,\qquad
  P_j(s)=\sum_k P_{jk}s^k .
@@ -753,7 +753,7 @@ $(\nn\psi_1+1)\sum_{j>J_0}C_2(\beta/2)^j/W_j^0<\kappa$.
 \slot{The cut and its prolongation}
 Fix $0<\rho<\min(R/2,\xi/8,1)$ small enough for all the preceding
 bounds. Set $b_i=A^i e$ and let $l_m$ extract the coefficient of
-$b_{m-1}$ on the initial orbit basis up to that index. Then
+$b_{m-1}$ in the initial orbit basis up to that index. Then
 \[
  \nn{l_m}_1\nn{b_m}_\infty
  \le\sn{U^{-1}}\sn U\gamma_{m-1}\longrightarrow0
@@ -769,7 +769,7 @@ $\rho^{i-m+1}/\nn{l_m}_1$. Let $\chi(t^ie)=m_i$ on this basis. Then
  \rho^{-1}\nn{\psi}_1\nn{l_m}_1\nn{b_m}_\infty
  \sum_{j\ge0}\rho^{-j}\sn{A^j}<\xi/4
 \]
-for every sufficiently large admissible $m$, which we now fix. For any
+for all sufficiently large admissible $m$. Fix one such cut. For any
 row $f$ on the new block, uniformly in $d$,
 \begin{equation}\label{coordinate}
  \nn f_1\le C_m\sum_{i<d}\rho^{-i}|f(t^ie)|.
@@ -836,7 +836,7 @@ $W_j^0$ are
  \Delta_{ji}=\sum_{l,k\ge0}P_{lk}\epsilon^{l-j}m_{(j-l)d+i+k}
           -\sum_{i+k<d}P_{jk}m_{i+k}.
 \]
-This is coefficient extraction, with a finite first sum because $k\le al$.
+The first sum in this coefficient extraction is finite because $k\le al$.
 Write $A_*=\sum_{l,k}\beta^{-l}|P_{lk}|\rho^k<\infty$ and
 $U_t=\sum_{n\ge t}\rho^{-n}|m_n|$. Substitution of $\epsilon$ gives
 \[
@@ -897,8 +897,8 @@ $\kappa$ by the choice of $J_0$.
 
 Finally, $\omega_j=\nn{\Phi_j^0}_1$ satisfies $\omega_j^{1/j}\to0$ by
 \eqref{coordinate} and the entireness of $\widetilde G$ with $d$ fixed.
-Use \eqref{weight} and set $w_j=\beta a_j\exp(4/(j+1))$ from a
-sufficiently large index $N\ge D$ onward. Then $a_j\le1/2$, and $w_j\le\beta$.
+Use \eqref{weight} and set $w_j=\beta a_j\exp(4/(j+1))$ starting at a
+sufficiently large cutoff $N\ge D$ (local to this paragraph). Then $a_j\le1/2$, and $w_j\le\beta$.
 Since $1\le W_j^0/W_j\le a_j^{-(j-N)}$ for $j\ge N$,
 $\nn{\Phi_j-\Phi_j^0}_1\le a_j^{j+N}\le 2^{-j}$ there.
 Take $N$ large enough that the total is below $\kappa$.
@@ -1110,8 +1110,8 @@ often, one per step. Use the compact exhaustion
  K_n=\{\alpha:|\alpha|\le n+2,\quad
                   \min(|\alpha|,|\alpha-1|)\ge1/(n+2)\}.
 \]
-At the start of stage $n$, take $R_n>n+1$, larger than $R_{n-1}$
-when $n>0$, enclosing every previously selected image
+At stage $n$, choose $R_n>n+1$ so that it exceeds $R_{n-1}$
+when $n>0$ and the disk contains every previously selected image
 $z_d(\overline{\mathbb D}_{1/2})$. Require $|u_n(z)|\ge n+2$
 on $|z|=R_n$, which is possible because $u_n$ is a nonconstant polynomial.
 
@@ -1156,7 +1156,7 @@ at which we choose disks for that request.
   \node[note] at (\x,73) {$\labeltext$};
 \end{tikzpicture}
 \caption{Round $k$ visits requests $1,\ldots,k$ in this example.
-Squares mark the visits to request $2$ at stages $n=2,4,7,\ldots$.
+Squares mark the visits to request $2$ (stages $n=2,4,7,\ldots$).
 Each visit selects a later disk. The stage number can differ from
 the disk index.}\label{fig:visits}
 \end{figure}
@@ -1291,8 +1291,8 @@ of the two lifts defines the $L^\infty$ actions. Testing against step functions 
 that they agree with the step actions. On $L^1\cap L^\infty$, agreement follows
 by taking $P_j$ approximants, which converge in $L^1$ and in the weak-star topology.
 Indeed, $\pa{P_jx}{y}=\pa{x}{P_jy}$ for $y\in L^1$, and
-$P_jy\to y$ in $L^1$. The two proposed outputs on an intersection
-input thus agree against every bounded test of bounded support.
+$P_jy\to y$ in $L^1$. Thus, for each input in the intersection, the two
+outputs agree against every bounded test function of bounded support.
 These are consistent operators on the sum space. Product preservation
 holds there by density on $L^1$ and transpose duality on $L^\infty$.
 
@@ -1355,7 +1355,7 @@ of a restriction in the coarser cell measure is contractive on average,
 and the sup norm is contractive on each path. The same holds for $w$.
 
 \slot{The two required coordinates}
-For all large $n$, uniformly in $M\ge n$, the upper bounds $2^{2n}$ on
+As $n$ increases, uniformly in $M\ge n$, the upper bounds $2^{2n}$ on
 the two sup norms and on the \emph{unscaled} $J(v_n,w_n)$ hold together
 with probability tending to one, by \eqref{avg}. For the lower bounds,
 fix a bounded dyadic interval $I$ with $\int_I |x|>0$. For large $n$, this interval lies in
@@ -1441,8 +1441,8 @@ good path.
 \node[note,right,text=FigRust] at (228,27) {error allowance};
 \end{tikzpicture}
 \caption{Solid bars show lower bounds in units of $2^{-n}\mu_n$.
-Averaging guarantees at least $1/2$. Even after subtracting the
-full error allowance (hatched), at least $1/4$ remains.}\label{fig:margin}
+Averaging guarantees at least $1/2$. Subtracting the full error
+allowance (hatched) leaves at least $1/4$.}\label{fig:margin}
 \end{figure}
 % End figure margin
 
@@ -1529,8 +1529,8 @@ When $D_\alpha(\lambda)\ne0$, direct multiplication gives
                        {D_\alpha(\lambda)}.
 \]
 If the denominator vanishes, $R(\lambda)e$ is an eigenvector,
-and the eigenvalue equation forces every eigenvector to be its
-multiple. Since $D_\alpha$ tends to one at infinity, its zeros are
+and the eigenvalue equation shows that all eigenvectors are its multiples.
+Since $D_\alpha$ tends to one at infinity, its zeros are
 isolated. At each zero, the resolvent has a pole with finite-rank
 principal part, as follows by expanding the two vector factors in the
 numerator. We compute the entire generalized eigenspace directly.
@@ -1548,9 +1548,9 @@ $f_y(z)=\varphi(R(z)y)$. The resolvent identity gives
  f_y(z)=f_y(w)-(z-w)f_{Ry}(z),\qquad
  D_\alpha(z)=\alpha(z-w)f_{Re}(z).
 \]
-Here $\alpha\varphi(Re)=1$. Starting with $f_{Re}$, whose order is
-$r-1$, each application of the first identity at a vanishing value
-lowers the order by one. With $v_j=R^{j+1}e$ and $\tau=\varphi R$,
+Here $\alpha\varphi(Re)=1$, and $f_{Re}$ has order
+$r-1$. While the order is positive, each use of the first identity
+lowers it by one. With $v_j=R^{j+1}e$ and $\tau=\varphi R$,
 this gives
 \[
  \tau(v_j)=0\quad(0\le j<r-1),\qquad \tau(v_{r-1})\ne0 .
@@ -1591,11 +1591,11 @@ $v_3$ under $L$.}\label{fig:chain}
 \end{figure}
 % End figure chain
 
-For the reverse inclusion at every power, observe that
+To exclude longer chains, note that
 \[
  RLy=y-\alpha\varphi(y)v_0,\qquad \tau(Ly)=0.
 \]
-If $Ly\in M$, the second identity removes its $v_{r-1}$ coefficient.
+If $Ly\in M$, its $v_{r-1}$ coefficient vanishes by the second identity.
 It follows that $RLy\in M$, so the first identity gives $y\in M$.
 Starting from $L^ky=0$, we apply this implication $k$ times
 to prove $\ker L^k\subseteq M$ for every $k$. The argument also covers
@@ -1623,8 +1623,8 @@ most one. Every compact $K$ in the stated parameter set is contained
 in all sufficiently late $K_n$. The exhaustion and the repeated
 visits give exactly the subsequences of Theorem~\ref{clusters}.
 The sector requests give part~(3) of Theorem~\ref{main}.
-For $\Omega=1$, one can also see infinitude directly from
-the surjectivity of $u$ by taking the logarithms of $(\alpha-1)/\alpha$.
+For $\Omega=1$, we can also use the surjectivity of $u$ to obtain infinitely
+many eigenvalues by taking all logarithms of $(\alpha-1)/\alpha$.
 
 \slot{One similarity on both endpoints}
 Write $e_*,g_*$ for the requested factors and retain $e,g$ for the
@@ -1674,7 +1674,7 @@ Figure~\ref{fig:factors} follows both factors through the similarity.
 \end{tikzpicture}
 \caption{Read the vectors from left to right and the rows from
 right to left. Precomposition sends $g_*$ to $b$ and then to $g$.
-The three pairings agree even if all are zero.}\label{fig:factors}
+The common value of the three pairings may be zero.}\label{fig:factors}
 \end{figure}
 % End figure factors
 
@@ -1737,7 +1737,7 @@ For $I\subseteq\N$, put
 \[
  M_X(I)=\{y\in X:f_j(y)=0\text{ for every } j\notin I\}.
 \]
-Each kernel is closed and is a range preserved by every operator
+Each kernel is closed and equals a range preserved by every operator
 commuting with $B$. Their intersection is hyperinvariant. Inclusion
 of index sets gives inclusion of the spaces, and $v_i\in M_X(I)$
 exactly when $i\in I$, proving the converse. The vectors indexed by

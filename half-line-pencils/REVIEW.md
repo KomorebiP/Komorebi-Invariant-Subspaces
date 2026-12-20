@@ -2,7 +2,9 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 d289fa30fd5c01db90c12a932bfc6bc71f95562729d03916d6608df7f64f2802. PDF SHA-256 821800599b91d0b5b42372bf64240cd465ffff1046b2df83cf7d9cca11d47355.
+Current source SHA-256 a5682b0cb8091607171225bdfe382bd5c2ceb5a462a40ad7db0308e2aa6fbdae. PDF SHA-256 b0182be2a7687f4deb80d03aa26af94e3f6b49773adc7c4c54afa1ba9f6a2fb9.
+
+Source at 2cd000c5, SHA-256 d289fa30fd5c01db90c12a932bfc6bc71f95562729d03916d6608df7f64f2802. PDF SHA-256 821800599b91d0b5b42372bf64240cd465ffff1046b2df83cf7d9cca11d47355.
 
 Source at a6035143, SHA-256 07dadaf8b7cdc094afea4e4f1360d665e600b181cd728a75370164ef852ee673. PDF SHA-256 679c8076864f119e0ca41d151e741ea32afb969c3e61f9a00a343b6a66b100b6.
 
@@ -118,7 +120,7 @@ I reviewed the prose, punctuation, and figure captions on all 22 pages. I checke
 
 ## Expanded illustrations
 
-The 25-page edition includes 21 vector figures. Removing the nine new figure blocks, including their references and captions, reproduces the LaTeX source at a6035143 exactly. The previous twelve drawings remain in their original order. The new numbers refer to the [current guide](README.md#guide-to-the-figures).
+The 25-page edition includes 21 vector figures. Removing the nine new figure blocks, including their references and captions, from the source at 2cd000c5 reproduces the LaTeX source at a6035143 exactly. The previous twelve drawings remain in their original order. The new numbers refer to the [current guide](README.md#guide-to-the-figures).
 
 | Figures | Check |
 |---|---|
@@ -129,6 +131,10 @@ The 25-page edition includes 21 vector figures. Removing the nine new figure blo
 | 20 | The vector moves under Q and then A. The row is pulled back along A and then Q, preserving the pairing even at zero. |
 
 I inspected all 25 rendered pages. Every figure appears on the page of its first reference. The final PDF contains 11 bookmarks and 105 links. The verification note is on page 25. The Lean sources and their replay log are unchanged.
+
+## Final proofreading
+
+I reviewed the 25-page paper, including all 21 captions. I clarified the local notation for the weight cutoff in §4 and the description of the generalized eigenspace in §8. The only change within a theorem, lemma, or corollary was a comma in Theorem 1.2. The 1,082 inline math expressions, 51 displays, 21 TikZ drawings, cross-references, citations, and bibliography match 2cd000c5. All figures remain on the pages listed in the guide. The 236 Lean modules and their kernel replay log are unchanged. This was an editorial self-review.
 
 ## Source and review limits
 
