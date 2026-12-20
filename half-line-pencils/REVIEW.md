@@ -2,7 +2,7 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 8e0bf902f0023e145feb9df053d2c55c3ed814867a9efd29d735eca58c45d301. PDF SHA-256 0c4f2f7d7f2b02bbb3f49ccd5e53b11c8c2f86834787f3ac18ceab33558cfa3b.
+Current source SHA-256 394f594d5cb902690e35a7df42aa3bfa6cc6dc60ab5ba246a1549f80f2569cc9. PDF SHA-256 853a9bc8b631ced3698345b06e2f055bc7d446ecf98a69d3c40fb66622c215b8.
 
 First illustrated source SHA-256 c90f66bd5dca61af376e2f4de4e17fe8cc9cfc946fc0e4824bb971738c8f9864. PDF SHA-256 bc20a5a6694baeb1e1bf1bdccf6981d60d88a317e04b210a3665c297de450fd5.
 
@@ -56,16 +56,19 @@ The first illustrated PDF was built with Tectonic and cached packages. The final
 
 The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
 
-## Audit of the 34-module companion
+## Audit of the 37-module companion
 
-I compared the new results with Lemma 3.1 and equation (4.4) of the illustrated manuscript. The previous 24 mathematical modules are unchanged. The new replay covers all 34 modules together. It reports 1,466 local declarations, including 943 theorem constants, and the same three imported axioms. These counts include generated declarations.
+I checked the correspondence with Lemma 3.1 and the separation and row estimates in Lemma 4.1. I rebuilt the preceding 34 modules from the downloaded archive. They remain unchanged. After compiling the three additions I replayed all 37 modules in the kernel. The replay reports 1,610 local declarations, including 1,052 theorem constants, and the same three imported axioms. These counts include generated declarations.
 
 | Obligation | Self-review result |
 |---|---|
 | Actual shift and norm | Passed. The coordinate action uses unit internal weights. The boundary profile has a positive factor, the stated lower envelope and a vanishing antitone sequence. Arbitrary positive finite replacements are allowed. Tests include a single nonzero coordinate. |
 | Shift lemma | Passed by a different argument. A quotient functional killing the polynomial orbit vanishes on the tail. The proof includes block length one, a starting coordinate inside a block and inputs of finite matching cost outside the completion after the specified delay. |
 | Transfer and normalization | Passed under the change-of-basis assumptions. The kernel checks the transpose identity, the interchange of absolutely convergent sums, the required divisibility, and contraction on both endpoints. |
-| Realization in Lemma 4.1 | Conditional. The two recovery bounds and the construction of the coupled model must still be supplied. |
+| Recovery of the two blocks | The discarded part of the row gives the exact residual. The back block uses the transpose of the inverse, with indices at least one full block beyond the front cut. |
+| Provisional error | The extra moment is indexed at zero. The diagonal contribution starts only when i+k reaches d. The proof chooses η before d. It uses the uniform coefficient bound and the row estimate. The coefficient bound follows from the analytic hypotheses on the logarithm and its truncated coefficient functions. |
+| Final weights | For fixed d the new Taylor series and the coordinate bound imply the decay needed for replacement. The weighted rows agree exactly. |
+| Realization in Lemma 4.1 | Conditional. The actual matrices, coefficient identities and required estimates remain to be constructed and verified. |
 | Simultaneous theorem | Incomplete. The construction and scale-compatible lifts for Reduction.Models are still missing. |
 
 The current PDF updates only the verification text on page 22. I checked that the other 21 rendered pages match the preceding illustrated edition pixel for pixel, and inspected the new closing page. I did not change the proofs or the figures. This is a self-review.

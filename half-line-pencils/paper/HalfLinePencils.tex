@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 34-module Lean development constructs the scalar determinant
+The accompanying 37-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1474,18 +1474,21 @@ in Corollary~\ref{cuts}.
 The Lean proof of Lemma~\ref{shift} realizes the matching completion
 by finite tests. It proves the cubic estimate for the shift weights
 and uses a vanishing functional in place of triangular inversion.
-For the separation assertion~\eqref{sep}, the formal proof assumes a
-change of basis with the endpoint bounds and two finite coordinate
-reconstruction estimates. It obtains a finite family of contractive
-monomials and a common positive margin.
+For~\eqref{sep}, Lean derives finite coordinate recovery from
+triangular factorizations and the two tail bounds in~\eqref{tails}.
+It then produces a finite family of contractive monomials with a
+common positive margin. The proof of summability for the provisional
+row errors uses the coefficient bound, the product bound
+and~\eqref{coordinate}. It fixes $\eta$ before taking $d$ large.
+For fixed $d$, the Taylor series of the new determinant and the
+coordinate bound suffice for the final weight replacement.
 
 The simultaneous construction on the half-line remains partially
-formalized. For a dual pair the density argument still requires
-the operator models, lift estimates and separation tests. In
-particular, the coupled extension in \S4 must supply the change
-of basis and the reconstruction estimates. The dyadic lifts,
-integral estimates of \S\S6--7 and compatibility across the scale
-also remain to be verified in Lean. The
+formalized. We still need to construct the coupled matrices in
+\S4, verify the estimates used above and identify the corrected
+rows with the prescribed moments. The dyadic lifts, integral
+estimates of \S\S6--7 and compatibility across the scale also
+remain to be verified in Lean. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{companion guide and source files}
 list the precise dependencies. We used AI assistance in developing the arguments,
 editing the manuscript and preparing the formal proofs. The review

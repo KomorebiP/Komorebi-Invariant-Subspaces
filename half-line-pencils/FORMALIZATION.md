@@ -67,6 +67,9 @@ The following declarations are in the TQ.Orbit and TQ.MatchSpace namespaces.
 | §4 | [ChartTests](lean/ChartTests.lean) · paired_bound, Recovers.visible, transported | Transport the matching bound through both changes of coordinates. Derive the required gap in the two supports from finite approximations of coordinate rows. |
 | §4 | [ConjugatedPowers](lean/ConjugatedPowers.lean) · power_model, absolute, response_model | Prove absolute summability of the double series and identify the test with the original bilinear pairing of the conjugated power. |
 | (4.4) | [NormalizedTests](lean/NormalizedTests.lean) · Contractive.endpoints, contract, separate | Produce a finite set of polynomials divisible by the required power of X. Each is a contraction for every matching bound and on both sequence endpoints. |
+| (4.5) to (4.4) | [FlagRecovery](lean/FlagRecovery.lean) · separate_of_flags | Derive the finite coordinate estimates from triangular factorizations and two restricted row bounds. |
+| §4, summing the errors | [RowCorrection](lean/RowCorrection.lean) · estimate, choose | Bound the three parts of the sum and prove the parameter order. |
+| §4, provisional rows | [ProvisionalRows](lean/ProvisionalRows.lean) · choose_rows, replace_rows | Pass to row norms under the coordinate estimate and use the new Taylor series to justify weight replacement. |
 
 ### How the proof of Lemma 3.1 works
 
@@ -86,7 +89,30 @@ In **separate**, p is the block length d of §4. The operator is P B U, where B 
 
 For the first observed block, the allowed rows of U have indices below the cut L. For the last observed block, the allowed rows of V have indices at least L+p. Thus some nonzero transformed input coordinate i and row coordinate j satisfy i+p ≤ j. The proof derives pointwise and uniform separation. It does not assume a nonzero tested moment. Empty admissible sets are allowed.
 
-To apply this theorem to the specific matrices in §4, take the coordinate cut L equal to the paper's block cut times d. One still has to build the matrices and verify the two finite row approximations. The intended head approximation is the row of the projection onto the first blocks along the transported tail. The late approximation is obtained by projecting a last-block coordinate into the transported later tail. The two estimates in (4.5) are the proposed error bounds. This identification is a remaining proof obligation.
+### Recovering the two observed blocks
+
+[Flag.transfer](lean/FlagRecovery.lean) starts from matrices G, H and J with GH = I and H = JU. Fix a set of retained indices. Assume each retained row of J is supported there. Expand the coordinate using GH and keep only the retained rows of H. Substitution of JU expresses this finite sum using retained rows of U. The error is exactly the discarded part of the row of G applied to H. [Flag.recover](lean/FlagRecovery.lean) bounds its sum of absolute coefficients by the discarded row sum times the bound on H.
+
+For [separate_of_flags](lean/FlagRecovery.lean), take P equal to the paper's basis map U′ and take U = P⁻¹ and V = Pᵀ. The cut L below counts coordinates, so it equals the block cut in the paper times d.
+
+| Observation | Retained indices | G | H | J |
+|---|---|---|---|---|
+| First block, using U | less than L | C | C⁻¹ | C⁻¹P |
+| Last block, using V | at least L+d | (C⁻¹)ᵀ | Cᵀ | (P⁻¹C)ᵀ |
+
+These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The construction of C and P with these properties is still required.
+
+### The provisional row errors
+
+[RowCorrection](lean/RowCorrection.lean) numbers the moments from zero, so entry n is the coefficient of degree n of the negative old determinant. Entry zero represents the extra moment at −1. Write q = ηβ and r = 2⁻ᵈ. For r < q < 1 the total weighted error is bounded by
+
+    A B [ r + q/(1 − q) + (r/q)/(1 − r/q) ].
+
+Here A bounds the sum of |P(l,k)| ρᵏ / βˡ. B bounds the sum of 2ⁿ ρ |m(n)| / ρⁿ with the shifted indexing. Entireness at 2/ρ supplies B. [cauchy_envelope](lean/RowCorrection.lean) bounds the coefficients of the exponential of the truncated logarithm uniformly in the truncation order. It assumes analyticity up to the indicated circles and a bound M on the original logarithm. Cauchy's inequality on the outer circle bounds the truncated series on the inner one by 2M. Two more applications bound the coefficients in the two variables. This inequality and ρ ≤ R/2 supply A uniformly by two geometric series. The three terms account for the diagonal after cancellation, l > j and l < j, respectively. The estimate holds even for different finite summation sets at each coordinate. [choose](lean/RowCorrection.lean) first fixes η below any given positive ceiling, then proves the desired estimate for all sufficiently large d.
+
+[ProvisionalRows](lean/ProvisionalRows.lean) proves that k ≤ al and d > a make the convolution finite. It identifies the difference of the two sums with the surviving terms used in the bound. **choose_rows** applies the coordinate and product bounds to get a summable sequence of row norms with total below κ. **provisional_product** derives the product bound from positive weights eventually equal to β. For fixed d, **entire_rows** uses the Taylor series of the new negative determinant to give the decay required by [TailWeights.replace](lean/TailWeights.lean). **replace_rows** then preserves the weighted rows exactly while making the total change arbitrarily small. **separate_rows** uses that very same choice of weights in the separation theorem. It returns the row identities and finite tests simultaneously.
+
+The two uses of entireness are distinct. We still need to identify the new Taylor coefficients with the convolution and construct the actual rows from the orbit basis. We also need the bounds for that basis and the logarithm, together with analyticity of the coefficient functions.
 
 ## Reading the hypotheses
 
@@ -104,7 +130,7 @@ To apply this theorem to the specific matrices in §4, take the coordinate cut L
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. It requires a starting state with the prescribed seed, [Schedule.Extension](lean/Schedule.lean) for the operator models, and a lift to `DualCuts` for every scheduled run starting there. The lift includes the norm and moment estimates in `Cuts`, the transpose and row estimates, and separation tests for the paired vectors.
 
-1. Construct the finite coupling and infinite row correction in §4. Verify the endpoint, power and determinant estimates for that extension. Derive the provisional row bounds. Build the matrices P, U and V and prove both finite recovery estimates for [separate](lean/NormalizedTests.lean). The weighted shift lemma and the subsequent separation argument are proved. [Placement](lean/Placement.lean) handles the analytic choice of degree once the allowed polynomial update and parameters are available.
+1. Construct the coupled matrices in §4. Establish the triangular identities, restricted bounds (4.5), coordinate estimate (4.6), endpoint and power estimates. Verify the analytic hypotheses for the truncation and its coefficient support, identify the Taylor coefficients of the updated determinant with the finite convolution and assemble the actual rows with the required closeness and moments. [Placement](lean/Placement.lean) handles the analytic choice of degree once the allowed polynomial update and parameters are available.
 2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
@@ -114,7 +140,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 34-module companion. Lemma 3.1 and the conditional proof of (4.4) are separate developments. They do not yet instantiate Reduction.Models.
+The verification note on page 22 summarizes the 37-module companion. The results for the shift, separation and provisional row estimates do not yet instantiate Reduction.Models.
 
 ## Audit procedure
 

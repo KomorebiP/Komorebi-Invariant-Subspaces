@@ -1,4 +1,6 @@
-A. Clean build and replay of 21 modules from the published ZIP at 495f5a29. Paths abbreviated.
+A. Clean rebuild of the 34 modules in the c5abce75 archive downloaded from GitHub. Exit 0.
+Temporary output paths abbreviated throughout.
+
 + lean --version
 Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Resolvent.lean d0161e5c4171bb3e543307a4ce101e307bf7b09b3e389a04e04edbad5c3d3d61
@@ -21,6 +23,7 @@ Similarity.lean 4d1db54010c4607fa6795829c1ddfd97a7e7ed79bcaab65570e4ca2d0c01085c
 + lean -j1 -o <TEMP>/Similarity.olean Similarity.lean
 Placement.lean 0196baee6ce8b51303a028c9809b114346fba9590a0a44ee7d73ce67ddcb6a07
 + lean -j1 -o <TEMP>/Placement.olean Placement.lean
+Dependency read or memory error, retrying the same command.
 Schedule.lean a4ed73c4ac2250ed18894cdb98a3e01b454c39c229e04ecde4325861f3c63fba
 + lean -j1 -o <TEMP>/Schedule.olean Schedule.lean
 Jets.lean 0ac1c7ac0b48d1b17d5a91d632b1cfb9fe48dc58d7b304815128f73bfefe0103
@@ -33,94 +36,22 @@ Shift.lean 9295d5dbd680fb250d1208310ec0c29118c42831b69a28bf50d5edd70ad55ad3
 + lean -j1 -o <TEMP>/Shift.olean Shift.lean
 Realization.lean 3225a7018b71b78904c580cb82e32db7e616c13b38142be9db8c6f94d71ab49b
 + lean -j1 -o <TEMP>/Realization.olean Realization.lean
-Dependency read or memory error, retrying the same command.
 Gauge.lean c8121751168804a5649ae81fa5bf64a914df695d656f813c17c0167564155323
 + lean -j1 -o <TEMP>/Gauge.olean Gauge.lean
 Pairing.lean 1eec98087594fc4431d6ab58863faa38cdef370643f103b26190249af1c74052
 + lean -j1 -o <TEMP>/Pairing.olean Pairing.lean
-Dependency read or memory error, retrying the same command.
 Reduction.lean 4aa3bf4a6eccfa7dd1d58dbdd62d65d7ee01170a64c4ebbcf142de4c58bd8141
 + lean -j1 -o <TEMP>/Reduction.olean Reduction.lean
-Dependency read or memory error, retrying the same command.
 Descent.lean de128203c7985313ab964ea4224fe878065b464ad580014c05d54b5c85a40c3b
 + lean -j1 -o <TEMP>/Descent.olean Descent.lean
-Dependency read or memory error, retrying the same command.
 Endpoint.lean 381044fcaf564b0838400bd91a6a0c4e0b8324e7c145e94fb1ef01a520fc5370
 + lean -j1 -o <TEMP>/Endpoint.olean Endpoint.lean
-+ lean -j1 KernelAudit.lean
-Resolvent: 25 local declarations
-Spectral: 41 local declarations
-Branches: 56 local declarations
-Pencil: 11 local declarations
-HalfSpaces: 7 local declarations
-Multiplicity: 31 local declarations
-Localization: 44 local declarations
-Assembly: 100 local declarations
-Similarity: 12 local declarations
-Placement: 86 local declarations
-Schedule: 152 local declarations
-Jets: 49 local declarations
-Divisor: 34 local declarations
-Scalar: 32 local declarations
-Shift: 46 local declarations
-Realization: 24 local declarations
-Gauge: 78 local declarations
-Pairing: 33 local declarations
-Reduction: 64 local declarations
-Descent: 82 local declarations
-Endpoint: 9 local declarations
-Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint
-Local constants 1016, including 610 theorem constants
-Distinct referenced constants from imports 2204
-Axioms [Quot.sound, Classical.choice, propext]
-All local mathematical declarations replayed and found in the kernel environment.
-Source compilation and kernel replay succeeded.
-
-B. Expanded companion. Compilation record for three additional modules.
-The first 21 sources have identical SHA-256 digests. Each command below exited 0.
-Commands reconstructed from the compile scripts. Paths abbreviated. Transient dependency read failures were retried.
 Separation.lean b73726708412d23b0518fbb4bc9a4922571aaa7761c1a6cf6f70ba59856963e8
 + lean -j1 -o <TEMP>/Separation.olean Separation.lean
 Splitting.lean 50dc48dfd2d8033fd75a502c837e0b819cf5c79e60d2f9df53958e3e400b5de2
 + lean -j1 -o <TEMP>/Splitting.olean Splitting.lean
 TailWeights.lean 53827e597881bfcaee50961c62e64be4e284dbcc0eb72d4843bb2d7e3604ed4a
 + lean -j1 -o <TEMP>/TailWeights.olean TailWeights.lean
-
-C. Joint kernel replay of all 24 modules. Exit 0.
-+ lean -j1 KernelAudit.lean
-Resolvent: 25 local declarations
-Spectral: 41 local declarations
-Branches: 56 local declarations
-Pencil: 11 local declarations
-HalfSpaces: 7 local declarations
-Multiplicity: 31 local declarations
-Localization: 44 local declarations
-Assembly: 100 local declarations
-Similarity: 12 local declarations
-Placement: 86 local declarations
-Schedule: 152 local declarations
-Jets: 49 local declarations
-Divisor: 34 local declarations
-Scalar: 32 local declarations
-Shift: 46 local declarations
-Realization: 24 local declarations
-Gauge: 78 local declarations
-Pairing: 33 local declarations
-Reduction: 64 local declarations
-Descent: 82 local declarations
-Endpoint: 9 local declarations
-Separation: 43 local declarations
-Splitting: 38 local declarations
-TailWeights: 15 local declarations
-Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights
-Local constants 1112, including 669 theorem constants
-Distinct referenced constants from imports 2277
-Axioms [Quot.sound, Classical.choice, propext]
-All local mathematical declarations replayed and found in the kernel environment.
-
-D. Ten new modules. Final source hashes and compilation commands. Output directory abbreviated.
-All ten compilation commands exited 0. Transient dependency read failures were retried.
-Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Orbit.lean fb0ddc0bf3cfdd5f6879b858f543938d25efe7c8bbc8960bfb5ed5f6c2a8068b
 + lean -j1 -o <TEMP>/Orbit.olean Orbit.lean
 BlockRatio.lean cde7c7936910a3599781b049dce21977b814811e7082f360ccd072c45f486d25
@@ -141,8 +72,6 @@ ConjugatedPowers.lean eac5d6ad0cef258b2b3f33b1a2ca33337972a39745d0990e4484fa07a1
 + lean -j1 -o <TEMP>/ConjugatedPowers.olean ConjugatedPowers.lean
 NormalizedTests.lean 277dea1b536bc584c61baf7cfb289124c7cad6ef4471552647992789d9ec6fb4
 + lean -j1 -o <TEMP>/NormalizedTests.olean NormalizedTests.lean
-
-E. Joint kernel replay of all 34 modules. Exit 0.
 + lean -j1 KernelAudit.lean
 Resolvent: 25 local declarations
 Spectral: 41 local declarations
@@ -181,5 +110,61 @@ NormalizedTests: 14 local declarations
 Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights, Orbit, BlockRatio, MatchingSpace, BlockAction, ShiftCyclic, MatchingEndpoint, PowerTests, ChartTests, ConjugatedPowers, NormalizedTests
 Local constants 1466, including 943 theorem constants
 Distinct referenced constants from imports 2494
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.
+Source compilation and kernel replay succeeded.
+
+B. Three further modules. Each compilation command exited 0.
+Commands with transient dependency read errors were retried without source changes.
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+FlagRecovery.lean c9b877f0cb046a926bac6c77e23e74efbf2adba89265b1c703a8865491383c83
++ lean -j1 -o <TEMP>/FlagRecovery.olean FlagRecovery.lean
+RowCorrection.lean 65ac85f0a8a0e7aa27e0b42004326d981313106e36067353832166f8b301cb3b
++ lean -j1 -o <TEMP>/RowCorrection.olean RowCorrection.lean
+ProvisionalRows.lean 6e2d61ac89be71efd9d27bfa258283b843d68bc628f57633d471b8f5f8757b6e
++ lean -j1 -o <TEMP>/ProvisionalRows.olean ProvisionalRows.lean
+
+C. Joint kernel replay of all 37 modules. Exit 0.
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Placement: 86 local declarations
+Schedule: 152 local declarations
+Jets: 49 local declarations
+Divisor: 34 local declarations
+Scalar: 32 local declarations
+Shift: 46 local declarations
+Realization: 24 local declarations
+Gauge: 78 local declarations
+Pairing: 33 local declarations
+Reduction: 64 local declarations
+Descent: 82 local declarations
+Endpoint: 9 local declarations
+Separation: 43 local declarations
+Splitting: 38 local declarations
+TailWeights: 15 local declarations
+Orbit: 37 local declarations
+BlockRatio: 65 local declarations
+MatchingSpace: 67 local declarations
+BlockAction: 17 local declarations
+ShiftCyclic: 20 local declarations
+MatchingEndpoint: 28 local declarations
+PowerTests: 26 local declarations
+ChartTests: 37 local declarations
+ConjugatedPowers: 43 local declarations
+NormalizedTests: 14 local declarations
+FlagRecovery: 37 local declarations
+RowCorrection: 67 local declarations
+ProvisionalRows: 40 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights, Orbit, BlockRatio, MatchingSpace, BlockAction, ShiftCyclic, MatchingEndpoint, PowerTests, ChartTests, ConjugatedPowers, NormalizedTests, FlagRecovery, RowCorrection, ProvisionalRows
+Local constants 1610, including 1052 theorem constants
+Distinct referenced constants from imports 2557
 Axioms [Quot.sound, Classical.choice, propext]
 All local mathematical declarations replayed and found in the kernel environment.
