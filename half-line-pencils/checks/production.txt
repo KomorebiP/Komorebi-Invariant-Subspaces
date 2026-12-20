@@ -8,6 +8,7 @@ CoupledPowers.lean   212 lines   source digest matches kernel replay
 CutEstimates.lean   303 lines   source digest matches kernel replay
 CutLimit.lean   170 lines   source digest matches kernel replay
 Descent.lean   209 lines   source digest matches kernel replay
+DiagonalBounds.lean   182 lines   source digest matches kernel replay
 Divisor.lean   263 lines   source digest matches kernel replay
 Endpoint.lean   138 lines   source digest matches kernel replay
 FirstCoupling.lean   226 lines   source digest matches kernel replay
@@ -31,6 +32,7 @@ Pairing.lean   269 lines   source digest matches kernel replay
 Pencil.lean   225 lines   source digest matches kernel replay
 Placement.lean   447 lines   source digest matches kernel replay
 PowerTests.lean   193 lines   source digest matches kernel replay
+PrefixCancellation.lean   227 lines   source digest matches kernel replay
 Prolongation.lean   352 lines   source digest matches kernel replay
 ProvisionalRows.lean   284 lines   source digest matches kernel replay
 Realization.lean   200 lines   source digest matches kernel replay
@@ -47,8 +49,9 @@ Similarity.lean   120 lines   source digest matches kernel replay
 Spectral.lean   264 lines   source digest matches kernel replay
 Splitting.lean   200 lines   source digest matches kernel replay
 TailWeights.lean   136 lines   source digest matches kernel replay
-Original 37 mathematical sources unchanged from 32b3e2ca. Joint replay of all 49 modules passed.
-All pages through the last proof render identically to 32b3e2ca. Bibliography unchanged.
+UniformTails.lean   71 lines   source digest matches kernel replay
+Original 49 mathematical sources unchanged from cfdbe1a6. Joint replay of all 52 modules passed.
+All pages through the last proof render identically to cfdbe1a6. Bibliography unchanged.
 12 vector figures across 9 sections. Each figure link resolves on the page of its reference.
 Checked the finite pairing, reciprocal disk, comparison radii, visits and descent averages.
 All 22 pages rendered for self-review.
