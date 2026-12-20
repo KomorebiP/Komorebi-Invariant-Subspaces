@@ -25,7 +25,9 @@ CutEstimates.lean   303 lines   source digest matches kernel replay
 CutLimit.lean   170 lines   source digest matches kernel replay
 CutPairing.lean   64 lines   source digest matches kernel replay
 CutPowers.lean   189 lines   source digest matches kernel replay
+CutRefinement.lean   348 lines   source digest matches kernel replay
 CutTranspose.lean   142 lines   source digest matches kernel replay
+DenseRange.lean   120 lines   source digest matches kernel replay
 DensityLimit.lean   92 lines   source digest matches kernel replay
 DensitySeed.lean   83 lines   source digest matches kernel replay
 DensitySteps.lean   65 lines   source digest matches kernel replay
@@ -44,6 +46,8 @@ FlagRecovery.lean   135 lines   source digest matches kernel replay
 FrameCoordinates.lean   102 lines   source digest matches kernel replay
 Gauge.lean   234 lines   source digest matches kernel replay
 GradedJets.lean   163 lines   source digest matches kernel replay
+HalfLineScalar.lean   59 lines   source digest matches kernel replay
+HalfLineSpectrum.lean   100 lines   source digest matches kernel replay
 HalfSpaces.lean   118 lines   source digest matches kernel replay
 IntegralRun.lean   74 lines   source digest matches kernel replay
 IntegralTranspose.lean   76 lines   source digest matches kernel replay
@@ -54,7 +58,11 @@ Jets.lean   270 lines   source digest matches kernel replay
 KrylovCoupling.lean   276 lines   source digest matches kernel replay
 LastRecovery.lean   77 lines   source digest matches kernel replay
 LaterErrors.lean   95 lines   source digest matches kernel replay
+LebesgueLimits.lean   76 lines   source digest matches kernel replay
+LebesgueRows.lean   105 lines   source digest matches kernel replay
+LebesgueStages.lean   89 lines   source digest matches kernel replay
 LiftedMoments.lean   71 lines   source digest matches kernel replay
+LiftPowers.lean   125 lines   source digest matches kernel replay
 Localization.lean   205 lines   source digest matches kernel replay
 LogUpdate.lean   243 lines   source digest matches kernel replay
 MatchingEndpoint.lean   171 lines   source digest matches kernel replay
@@ -104,19 +112,25 @@ Separation.lean   183 lines   source digest matches kernel replay
 SeparationStep.lean   76 lines   source digest matches kernel replay
 SequenceBlocks.lean   106 lines   source digest matches kernel replay
 SequenceGrowth.lean   103 lines   source digest matches kernel replay
+SharpGaps.lean   109 lines   source digest matches kernel replay
 Shift.lean   276 lines   source digest matches kernel replay
 ShiftCyclic.lean   183 lines   source digest matches kernel replay
 SignedDiagonal.lean   143 lines   source digest matches kernel replay
 SignedOperators.lean   104 lines   source digest matches kernel replay
 Similarity.lean   120 lines   source digest matches kernel replay
+SparseLifts.lean   106 lines   source digest matches kernel replay
 Spectral.lean   264 lines   source digest matches kernel replay
+SpectrumAtZero.lean   96 lines   source digest matches kernel replay
 Splitting.lean   200 lines   source digest matches kernel replay
 StageEstimates.lean   99 lines   source digest matches kernel replay
+StepDensity.lean   102 lines   source digest matches kernel replay
+StepLimits.lean   362 lines   source digest matches kernel replay
+StepOperators.lean   95 lines   source digest matches kernel replay
 TailWeights.lean   136 lines   source digest matches kernel replay
 TriangularBlocks.lean   79 lines   source digest matches kernel replay
 UniformTails.lean   71 lines   source digest matches kernel replay
-Original 100 mathematical sources unchanged from 138514a3. Joint replay of all 117 modules passed.
-All pages through the last proof render identically to 138514a3. Bibliography unchanged.
+Original 117 mathematical sources unchanged from 73683d10. Joint replay of all 131 modules passed.
+All pages through the last proof render identically to 73683d10. Bibliography unchanged.
 12 vector figures across 9 sections. Each figure link resolves on the page of its reference.
 Checked the finite pairing, reciprocal disk, comparison radii, visits and descent averages.
 All 22 pages rendered for self-review.
