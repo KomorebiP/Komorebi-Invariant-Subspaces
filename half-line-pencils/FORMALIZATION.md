@@ -372,7 +372,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). The simultaneous construction uses [SlotMatching](lean/SlotMatching.lean), [SplitPair](lean/SplitPair.lean) and [JointDescent](lean/JointDescent.lean) for the actual cuts.
 
-The verification note on page 22 summarizes the 236-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The L¹ proof uses the transposed matrix estimates above. [SimultaneousPencil](lean/SimultaneousPencil.lean) applies the two orientations on an integral pair. [ScaleTheorem](lean/ScaleTheorem.lean) uses the associate constructed from the single given space.
+The verification note on page 25 summarizes the 236-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The L¹ proof uses the transposed matrix estimates above. [SimultaneousPencil](lean/SimultaneousPencil.lean) applies the two orientations on an integral pair. [ScaleTheorem](lean/ScaleTheorem.lean) uses the associate constructed from the single given space.
 
 ## Audit procedure
 

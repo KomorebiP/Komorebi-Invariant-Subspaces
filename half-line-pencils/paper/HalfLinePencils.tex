@@ -200,6 +200,46 @@ projection onto the constants on the first unit interval, extended
 by zero. Replacing $g$ by $\one_{[1,2)}$ gives $F^2=0$. In this case,
 one can prescribe the first nonzero return $FT^kF=F$ at any $k\ge1$
 by setting $c_j=0$ for $1\le j<k$ and $c_k=1$.
+% Figure rankone
+Figure~\ref{fig:rankone} compares these two maps on the same input.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[tag] at (44,93) {Input $x$};
+\draw[sea] (10,24) rectangle (39,68);
+\draw[rust] (39,24) rectangle (68,46);
+\draw[axis] (6,24)--(82,24);
+\draw[axis] (10,22)--(10,80);
+\foreach \x/\t in {10/0,39/1,68/2}
+  \node[below] at (\x,23) {$\t$};
+\node at (24.5,46) {$2$};
+\node at (53.5,35) {$1$};
+\node[tag] at (151,93) {Read on};
+\node[tag] at (228,93) {$Fx$};
+\node[tag] at (301,93) {$F^2x$};
+\draw[guide] (108,44)--(329,44);
+\foreach \y/\j/\val/\res/\col in {66/0/2/2/FigSea,22/1/1/0/FigRust}{
+  \draw[guide] (126,\y-8) rectangle (176,\y+8);
+  \fill[\col] (126+25*\j,\y-8) rectangle (151+25*\j,\y+8);
+  \draw[\col,->] (184,\y)--(198,\y);
+  \draw[\col,->] (258,\y)--(271,\y);
+  \foreach \x/\a in {228/\val,301/\res}{
+    \draw[guide,fill=FigPale] (\x-23,\y-8) rectangle (\x+23,\y+8);
+    \draw[guide] (\x,\y-8)--(\x,\y+8);
+    \node at (\x-11.5,\y) {$\a$};
+    \node at (\x+11.5,\y) {$0$};
+  }
+}
+\node[note,below] at (151,57) {$[0,1)$};
+\node[note,below] at (151,13) {$[1,2)$};
+\draw[trace] (99,5)--(99,100);
+\end{tikzpicture}
+\caption{Both maps integrate $x$ over the marked interval and
+put the result on $[0,1)$. The output cells list values on the
+two unit intervals. A second application preserves the top row
+and clears the bottom row.}\label{fig:rankone}
+\end{figure}
+% End figure rankone
 
 \slot{Relation to earlier constructions}
 Kmita and Lizama prove the Hilbert-space prescription and divergence
@@ -273,6 +313,43 @@ inequality, and the Hardy--Littlewood inequality gives the third. The same proof
 counting measure. We use the usual fully symmetric spaces
 $L^1\cap L^\infty\hookrightarrow X\hookrightarrow L^1+L^\infty$ in which
 the first inequality forces $\nn{Bx}_X\le\nn x_X$.
+% Figure clipping
+\par\newpage
+Figure~\ref{fig:clipping} illustrates the clipping argument.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram,yscale=.84]
+\foreach \off/\heading in {0/Initial integral,177/Clipping at height $3$}{
+  \begin{scope}[shift={(\off,0)}]
+    \node[tag] at (72,97) {\heading};
+    \fill[FigPale] (17,15)--(17,80)--(55,80)--(55,54)--(93,54)
+      --(93,28)--(131,28)--(131,15)--cycle;
+    \ifnum\off=0
+      \fill[FigMint] (17,15)--(17,80)--(55,80)--(55,54)--(74,54)--(74,15)--cycle;
+      \node[text=FigSea] at (43,34) {$13/2$};
+    \else
+      \fill[FigMint] (17,15) rectangle (74,54);
+      \fill[FigPeach] (17,54) rectangle (55,80);
+      \draw[FigRust,dashed] (17,54)--(55,54);
+      \node[text=FigRust] at (36,67) {$2$};
+      \node[text=FigSea] at (45.5,34) {$9/2$};
+    \fi
+    \draw[axis] (17,12)--(17,88);
+    \draw[axis] (14,15)--(149,15);
+    \draw[FigInk,line width=1pt] (17,80)--(55,80)--(55,54)--(93,54)
+      --(93,28)--(131,28)--(131,15);
+    \draw[FigSea,dashed] (74,15)--(74,61);
+    \foreach \j in {1,3,5} \node[left] at (16,15+13*\j) {$\j$};
+    \foreach \j in {0,1,2,3} \node[below] at (17+38*\j,14) {$\j$};
+    \node[text=FigSea,above] at (81,61) {$t=3/2$};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{For unit steps of heights $5$, $3$, and $1$, the area up to
+$t=3/2$ is $13/2$. Clipping at $3$ splits it into an excess of $2$
+and a rectangle of area $3t=9/2$.}\label{fig:clipping}
+\end{figure}
+% End figure clipping
 
 We give $X'$ the norm $\sup_{\nn v_X\le1}\int|vy|$ at $y$ and
 include precisely the measurable functions for which it is finite.
@@ -380,6 +457,49 @@ $C_s\nn v_\infty(1+k)^{-3}$. The entries crossing a block boundary
 on each fixed subdiagonal tend to zero. They give a norm limit of
 finite matrices after summation. What remains off the diagonal acts
 strictly within the original blocks, so its $p$th power is zero.
+% Figure triangle
+Figure~\ref{fig:triangle} shows the three classes of entries.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram,scale=.95]
+\begin{scope}[shift={(14,106)}]
+  \foreach \b in {0,3,6}
+    \draw[guide,fill=FigPale] (11*\b-5.5,-11*\b+5.5)
+      rectangle (11*\b+27.5,-11*\b-27.5);
+  \foreach \i in {0,...,8}{
+    \node[above] at (11*\i,6) {$\i$};
+    \node[left] at (-6,-11*\i) {$\i$};
+    \node at (11*\i,-11*\i) {$1$};
+    \foreach \j in {0,...,8}{
+      \ifnum\i>\j
+        \ifnum\i>\numexpr 2*\j\relax
+          \draw[FigMid] (11*\j,-11*\i) circle (2.1pt);
+        \else
+          \pgfmathtruncatemacro{\crosses}{int(\i/3)!=int(\j/3)}
+          \ifnum\crosses=1
+            \draw[rust] (11*\j-2,-11*\i-2) rectangle (11*\j+2,-11*\i+2);
+          \else
+            \fill[FigSea] (11*\j,-11*\i) circle (2.5pt);
+          \fi
+        \fi
+      \fi
+    }
+  }
+  \draw[guide] (-5.5,5.5) rectangle (93.5,-93.5);
+\end{scope}
+\node[tag,right] at (135,107) {Row $n+k$, column $n$};
+\draw[FigMid] (143,81) circle (2.1pt);
+\node[right] at (153,81) {$k>n$};
+\draw[rust] (141,54) rectangle (145,58);
+\node[right] at (153,56) {$1\le k\le n$, different blocks};
+\fill[FigSea] (143,31) circle (2.5pt);
+\node[right] at (153,31) {$1\le k\le n$, same block};
+\end{tikzpicture}
+\caption{Positions for $p=3$ and $s=0$. Only solid dots remain
+below the diagonal after the outlined classes are removed.
+This strictly triangular part has cube zero.}\label{fig:triangle}
+\end{figure}
+% End figure triangle
 
 Thus, on sufficiently late coordinate tails, the matrix is an invertible
 unit block triangular part plus an arbitrarily small error. The inverse
@@ -562,6 +682,47 @@ Then $Y=V(t)(W\otimes I)V(t)^{-1}$ differs from $\Sigma\widehat a$
 by less than $\xi$ in endpoint norm. Its first square block is $Z(t)$.
 The outgoing block costs at most $b_0 C_V$, and the tail costs at most
 $\beta$. Inside, the cost is at most $3\delta+\sn{t-a_0}$.
+% Figure windows
+Figure~\ref{fig:windows} shows the two restrictions in \eqref{tails}.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\foreach \off in {0,173}{
+  \begin{scope}[shift={(\off,0)}]
+    \fill[FigPale] (8,8)--(8,104)--(104,104)--(104,8)--cycle;
+    \foreach \i in {0,...,11}{
+      \fill[white] (8,96-8*\i) rectangle (8+8*\i,104-8*\i);
+      \draw[guide] (8+8*\i,96-8*\i)--(104,96-8*\i);
+      \draw[guide] (8+8*\i,96-8*\i)--(8+8*\i,104);
+      \fill[FigMid] (12+8*\i,100-8*\i) circle (1.15pt);
+    }
+    \draw[guide] (8,104)--(104,104)--(104,8);
+    \ifnum\off=0
+      \node[tag] at (56,125) {$Q_0 C Q_{\ge L}$};
+      \foreach \j in {3,...,11} \draw[sea] (8+8*\j,96) rectangle (16+8*\j,104);
+      \node[above] at (12,105) {$0$};
+      \node[above] at (36,105) {$3$};
+      \node[above] at (100,105) {$11$};
+      \node[left] at (7,100) {$0$};
+      \draw[FigSea,->] (36,95)--(36,81);
+      \node[text=FigSea] at (38,31) {$3-0=3$};
+    \else
+      \node[tag] at (56,125) {$Q_{<L+1} C^{-1} Q_{D-1}$};
+      \foreach \j in {0,...,3} \draw[rust] (96,96-8*\j) rectangle (104,104-8*\j);
+      \node[above] at (100,105) {$11$};
+      \node[left] at (7,100) {$0$};
+      \node[left] at (7,76) {$3$};
+      \draw[FigRust,->] (95,76)--(41,76);
+      \node[text=FigRust] at (38,31) {$11-3=8$};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{For $L=3$ and $D=12$, the nearest selected blocks lie
+three and eight steps from the dotted diagonal. In general,
+the distances are $L$ and $D-1-L$, respectively.}\label{fig:windows}
+\end{figure}
+% End figure windows
 
 \slot{Preserving the prescribed zero divisor}
 Set $p_j(s)=h^\flat Z(s)^j h_0$ for $j<D$ and zero thereafter, where
@@ -687,6 +848,47 @@ Indeed, when $l=j$, only terms with $i+k\ge d$ survive. For $l>j$, sum the geome
 factors $(\eta\beta)^{l-j}$. For $j-l=s>0$, the moment index
 is at least $sd$. Entireness gives $U_t\le C_\omega\omega^t$ for any
 $0<\omega<1$ and $t\ge0$. Choose $\eta$ small and then $d$ large.
+% Figure errors
+Figure~\ref{fig:errors} locates the three contributions to the bound.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\foreach \j in {0,...,6}{
+  \node[left] at (20,97-13*\j) {$\j$};
+  \node[above] at (28+13*\j,105) {$\j$};
+  \foreach \k in {0,...,6}{
+    \ifnum\j=\k
+      \draw[FigMid,fill=FigPale] (21.5+13*\k,90.5-13*\j) rectangle ++(13,13);
+      \fill[FigInk] (28+13*\k,97-13*\j) circle (1.55pt);
+    \else
+      \ifnum\j>\k
+        \draw[sea] (21.5+13*\k,90.5-13*\j) rectangle ++(13,13);
+      \else
+        \draw[rust] (21.5+13*\k,90.5-13*\j) rectangle ++(13,13);
+      \fi
+    \fi
+  }
+}
+\node at (11,112) {$j\backslash l$};
+\draw[FigSea,line width=1.5pt,->] (28,71)--(80,19);
+\node[tag,right] at (135,109) {Indices};
+\node[tag,right] at (228,109) {Contribution};
+\fill[FigInk] (141,84) circle (1.55pt);
+\node[right] at (152,84) {$l=j$};
+\node[right] at (228,84) {$U_d$};
+\draw[rust] (137,52) rectangle (145,60);
+\node[right] at (152,56) {$l>j$};
+\node[right] at (228,56) {$(\eta\beta)^{l-j} U_{-1}$};
+\draw[sea] (137,24) rectangle (145,32);
+\node[right] at (152,28) {$j-l=s>0$};
+\node[right] at (228,28) {$(\eta\beta)^{-s} U_{sd}$};
+\end{tikzpicture}
+\caption{Rows index $j$, and columns index $l$. The table gives
+the bound for each diagonal before summation, with the common
+factor $A_*$ omitted. The arrow follows $s=2$, where the moment
+index is at least $2d$.}\label{fig:errors}
+\end{figure}
+% End figure errors
 By \eqref{coordinate}, the sum of the row norms of
 $\Phi_j^0-\chi P_j(t)/W_j^0$ is less than $\kappa$.
 Through $j=J_0$, the comparison rows are exactly those of
@@ -978,6 +1180,34 @@ Substitution of $(\widehat a,\Sigma\widehat a)$ gives exactly the two
 target blocks. Polynomial continuity on bounded balls uses only
 \eqref{est} and the fixed $p_\pm$. Add all these $Q$ and
 $\mathcal R_{n+1}$ to $\mathcal F_n$ to obtain $\mathcal F_{n+1}$.
+% Figure splitblocks
+Figure~\ref{fig:splitblocks} shows the cancellation in \eqref{split}.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[tag,left] at (117,97) {Position};
+\node at (163,97) {$0$};
+\node[note] at (232,97) {interior};
+\node at (301,97) {$D-1$};
+\foreach \y/\name/\a/\b/\c in {
+  75/{Y}/{-\widehat a}/{0}/{\widehat a},
+  48/{(Y^2-SY)/2}/{\widehat a^2}/{0}/{0},
+  21/{(Y^2+SY)/2}/{0}/{0}/{\widehat a^2}}{
+  \node[left] at (117,\y) {$\name$};
+  \foreach \x in {163,232,301}
+    \draw[guide,fill=FigPale] (\x-33,\y-11) rectangle (\x+33,\y+11);
+  \ifnum\y=48 \draw[sea] (130,37) rectangle (196,59);\fi
+  \ifnum\y=21 \draw[rust] (268,10) rectangle (334,32);\fi
+  \node at (163,\y) {$\a$};
+  \node at (232,\y) {$\b$};
+  \node at (301,\y) {$\c$};
+}
+\end{tikzpicture}
+\caption{Substitution of $S=\widehat a$ and $Y=\Sigma\widehat a$.
+The last two rows isolate opposite blocks. Multiplication by
+$p_-(S)$ and $p_+(S)$ gives the two desired polynomials.}\label{fig:splitblocks}
+\end{figure}
+% End figure splitblocks
 
 Once $A_i$ is known, choose $k_i\ge1$ with
 $\sn{A_i^{k_i}}<2^{-ik_i}/2$. At step $n+1$, also require
@@ -1189,6 +1419,32 @@ measure. The zero padding contributes nothing. Hence
 Here we need the error to be smaller than the \emph{scaled} margin.
 This holds if we choose $n$ sufficiently large at the outset, since
 $\sum_{j>n}\theta_j\le 2^{-2n-7}\mu_n$. Thus $H_M\ge2^{-n-2}\mu_n>0$.
+% Figure margin
+Figure~\ref{fig:margin} measures the loss relative to the payoff on a
+good path.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[note,left] at (105,85) {Good path};
+\node[note,left] at (105,56) {After averaging};
+\node[note,left] at (105,27) {After errors};
+\foreach \x/\t in {114/0,168/{1/4},222/{1/2},276/{3/4},330/1}{
+  \draw[guide] (\x,12)--(\x,98);
+  \node[below] at (\x,12) {$\t$};
+}
+\draw[FigMid,fill=FigPale] (114,77) rectangle (330,93);
+\draw[sea] (114,48) rectangle (222,64);
+\draw[sea] (114,19) rectangle (168,35);
+\draw[rust] (168,19) rectangle (222,35);
+\foreach \x in {168,174,...,210} \draw[FigRust,line width=.5pt]
+  (\x,19)--(\x+12,35);
+\node[note,right,text=FigRust] at (228,27) {error allowance};
+\end{tikzpicture}
+\caption{Solid bars show lower bounds in units of $2^{-n}\mu_n$.
+Averaging guarantees at least $1/2$. Even after subtracting the
+full error allowance (hatched), at least $1/4$ remains.}\label{fig:margin}
+\end{figure}
+% End figure margin
 
 \slot{Returning to the original pair}
 At least one of $x^*,y^*$ tends to zero at infinity by the finiteness of $J$.
@@ -1230,6 +1486,42 @@ $R(\lambda)=(\lambda I-T)^{-1}$ and
  D_\alpha(\lambda)=1-\alpha\pa{R(\lambda)e}{g}
  =1-\alpha+\alpha G(1/\lambda).
 \]
+% Figure levels
+Figure~\ref{fig:levels} illustrates this identity in a scalar example.\par
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[tag] at (55,141) {Level set in $z$};
+\node[tag] at (259,141) {Zeros in $\lambda$};
+\draw[axis] (9,68)--(108,68) node[below] {$\re z$};
+\draw[axis] (39,9)--(39,126);
+\draw[trace] (56,9)--(56,126);
+\node[below left] at (39,68) {$0$};
+\draw[axis] (191,68)--(324,68) node[right] {$\re \lambda$};
+\draw[axis] (209,9)--(209,126);
+\draw[trace] (257,68) circle (48pt);
+\draw[FigMid,fill=white] (209,68) circle (2.2pt);
+\node[below left] at (208,66) {$0$};
+\foreach \k in {-3,...,3}{
+  \ifnum\k<0 \def\paint{FigRust}\else\def\paint{FigSea}\fi
+  \ifnum\k=0 \def\paint{FigInk}\fi
+  \fill[\paint] (56,68+17*\k) circle (2.55pt);
+  \fill[\paint] ({209+96/(1+\k*\k)},{68-96*\k/(1+\k*\k)}) circle (2.55pt);
+}
+\foreach \y/\k in {85/1,51/{-1}} \node[right] at (61,\y) {$k=\k$};
+\node[below left] at (55,64) {$1$};
+\node[above right] at (309,70) {$1$};
+\node[above] at (257,119) {$k=-1$};
+\node[below] at (257,17) {$k=1$};
+\draw[patharrow] (126,68)--(179,68) node[midway,above] {$1/z$};
+\end{tikzpicture}
+\caption{Take $G(z)=e^{2\pi z}$ and $\alpha=(1-e^{2\pi})^{-1}$.
+Then $D_\alpha(\lambda)=0$ at $\lambda=1/(1+ik)$ for
+$k\in\mathbb Z$. Seven points are shown. The full sequence lies on
+$|\lambda-1/2|=1/2$ and approaches the omitted point $0$ as
+$|k|\to\infty$. The panels use different scales.}\label{fig:levels}
+\end{figure}
+% End figure levels
 When $D_\alpha(\lambda)\ne0$, direct multiplication gives
 \[
  (\lambda I-T-\alpha F)^{-1}
@@ -1356,6 +1648,35 @@ Interchanging $g,b$ gives the inverse of $Q$. Since $Qe=e$ and
 $bQ=g$, we have $Se=e_*$ and $g_*S=g$. In particular,
 $SFS^{-1}=e_*\otimes g_*$. Neither step divides by the common
 pairing, which may vanish.
+% Figure factors
+Figure~\ref{fig:factors} follows both factors through the similarity.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[paper diagram]
+\node[tag,left] at (79,90) {Vector};
+\node[tag,left] at (79,48) {Row};
+\node[tag,left] at (79,11) {Pairing};
+\foreach \x/\u/\v/\w in {109/e/g/{g(e)},206/e/b/{b(e)},303/{e_*}/{g_*}/{g_*(e_*)}}{
+  \draw[guide] (\x,77)--(\x,61);
+  \draw[guide] (\x,35)--(\x,22);
+  \draw[sea] (\x,90) circle (11pt);
+  \node at (\x,90) {$\u$};
+  \draw[rust,rounded corners=2pt] (\x-12,38) rectangle (\x+12,58);
+  \node at (\x,48) {$\v$};
+  \node at (\x,11) {$\w$};
+}
+\foreach \x/\y/\map in {123/192/Q,220/289/A}{
+  \draw[patharrow] (\x,90)--(\y,90) node[midway,above] {$\map$};
+  \draw[FigRust,line width=1.05pt,->] (\y,48)--(\x,48)
+    node[midway,above] {$\circ\,\map$};
+  \node at ({(\x+\y)/2},11) {$=$};
+}
+\end{tikzpicture}
+\caption{Read the vectors from left to right and the rows from
+right to left. Precomposition sends $g_*$ to $b$ and then to $g$.
+The three pairings agree even if all are zero.}\label{fig:factors}
+\end{figure}
+% End figure factors
 
 All choices were made in $D$. The maps, their inverses, and their
 integral transposes are identities plus finite sums of rank-one maps

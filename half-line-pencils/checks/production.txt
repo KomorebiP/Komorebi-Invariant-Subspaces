@@ -234,12 +234,12 @@ VisibilityCriterion.lean   68 lines   source digest matches kernel replay
 VisibleBlocks.lean   135 lines   source digest matches kernel replay
 WeightedDensity.lean   72 lines   source digest matches kernel replay
 WeightedHilbert.lean   66 lines   source digest matches kernel replay
-All 236 mathematical sources and the joint kernel replay log are unchanged from aa679e1a.
-Proofread the manuscript and captions. The 973 inline expressions, 51 displays, 12 drawings, references, citations, and bibliography match aa679e1a.
-12 vector figures across 9 sections. Each figure link resolves on the page of its reference.
-All TeX commands match the preceding source in order.
-All 22 pages rendered for self-review.
-33 LaTeX labels   32 referenced labels   6 cited bibliography items
+All 236 mathematical sources and the joint kernel replay log are unchanged from a6035143.
+Removing the nine new illustration blocks exactly recovers the LaTeX source at a6035143.
+21 vector figures across 9 sections. Each figure link resolves on the page of its reference.
+Checked the new examples, including the two maps, clipped area, matrix positions, signed factors, margin, and reciprocal circle.
+All 25 pages rendered for self-review.
+42 LaTeX labels   41 referenced labels   6 cited bibliography items
 Resolved references and citations. Final TeX pass has no missing characters, box or LaTeX warnings.
-PDF   22 pages   11 bookmarks   94 link annotations   internal page destinations in range
+PDF   25 pages   11 bookmarks   105 link annotations   internal page destinations in range
 All text blocks lie within page bounds. No broken-reference markers in extracted text.
