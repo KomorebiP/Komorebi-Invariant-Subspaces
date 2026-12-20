@@ -180,6 +180,18 @@ The entry points are [stage_estimates](lean/StageEstimates.lean), [Link.bounds a
 5. **Identifying the successor.** [BoundaryShift](lean/BoundaryShift.lean) verifies the two cases of the scalar shift. The weight is one inside each block and ε times the adjusted weight at a boundary. [CoordinatesIdentity](lean/CoordinatesIdentity.lean) identifies the resulting model operator with the flattened conjugated operator on arbitrary sequences. On bounded sequences the new functional agrees with the transported series, in particular on each coordinate vector.
 6. **Iteration.** [PhysicalSchedule](lean/PhysicalSchedule.lean) permits the tolerances, cut threshold, number of retained moments and ceiling on η to depend on the stage and previous model. The same chosen exponent supplies the analytic increment. At every stage of [physical_run](lean/PhysicalRun.lean) the series has the prescribed moments and the extra moment of value one. The run supplies the charts for each request. The conclusion compares a successor with the repeated old compression. Proving convergence after dyadic transport requires further work.
 
+## Separation for the constructed successor
+
+[Link.separate](lean/SeparationStep.lean) applies to every link of [physical_run](lean/PhysicalRun.lean). For positive b and M, set the tail tolerance at or below b/(2M). The theorem returns the copied vector, the retained moments, admissible cuts and the tests of (4.4) for the same successor as [Link.bounds](lean/PhysicalRun.lean). The observations are the first d coordinates and coordinates Hd through Hd+d−1. The input pair has both sup norms at most M, a coordinate of magnitude at least b in each of the respective observations and matching cost at most M on every finite initial section.
+
+The conclusion of [Link.tests](lean/PhysicalTests.lean) gives a finite family of polynomials divisible by Xᵈ. Each acts contractively on the matching spaces and at both endpoints. For every admissible pair, one test gives an absolutely convergent pairing with real part at least μ. The same positive μ works for all pairs at this step. Its value and the family may vary at subsequent steps.
+
+* [RowTranspose](lean/RowTranspose.lean) uses the cut structure to transpose the matrices and proves the reversed product identity by finite summation. The pairing is bilinear.
+* [MatrixEntries](lean/MatrixEntries.lean) and [RestrictedEntries](lean/RestrictedEntries.lean) transfer the two restricted matrix bounds from (4.5) to sums over scalar coordinates. The first observation needs a row sum and the second a column sum.
+* [TriangularBlocks](lean/TriangularBlocks.lean) verifies that C⁻¹V and V⁻¹C preserve the required tails after substitution. The repeated frame changes act within each block. [FlagProducts](lean/FlagProducts.lean) bounds the two products needed for the factorizations.
+* [FirstRecovery](lean/FirstRecovery.lean) recovers the first observation from indices below Ld. [LastRecovery](lean/LastRecovery.lean) uses the transpose to recover the second from indices at least Ld+d. Each discarded contribution is bounded by v max(1,r), where r and v are the full and restricted bounds. Both v and rv are below the chosen tolerance.
+* [PhysicalTests](lean/PhysicalTests.lean) applies [Interpolation.tests](lean/InterpolatedRows.lean) to those two factorizations. The proof uses the adjusted weights from the same interpolation. A separate use of the choice of d proves preservation of the requested finite list of moments in [SeparationStep](lean/SeparationStep.lean).
+
 ## Reading the hypotheses
 
 **Stages.** B and f denote the lifted cut operators and rows on one realization E. A denotes the uncompressed models on a possibly different space. The structure requires Cauchy sequences B and f, agreement of each moment eventually with its cut evaluation, the model series identity, common bounds, sparse powers, entire normalized stages, growing control radii, circle lower bounds and one-step increment estimates. The proof produces T and φ by completeness. The extra moment at N + 1 prevents either factor from vanishing.
@@ -196,7 +208,7 @@ The entry points are [stage_estimates](lean/StageEstimates.lean), [Link.bounds a
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. The physical run retains changes of basis and the single-step estimates. The remaining work includes the following obligations.
 
-1. Instantiate the triangular factorizations in [FlagRecovery](lean/FlagRecovery.lean) for the new basis and its transpose. Derive (4.4) for the actual model with its two distinguished blocks. Use the finite margins to control the cumulative errors of later stages.
+1. Choose the successive error budgets using the finite margins and the previously selected polynomials. Prove the sparse power estimates, stability of the tests at later cuts and the quantitative limit estimates required in [Schedule.Cuts](lean/Schedule.lean). The current physical run proves the bounds for individual transitions. It does not supply these cumulative estimates.
 2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
@@ -206,7 +218,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 81-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. The conditional dual-pair theorem still requires the separation and lift arguments.
+The verification note on page 22 summarizes the 90-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The conditional dual-pair theorem still requires the limit and lift arguments.
 
 ## Audit procedure
 

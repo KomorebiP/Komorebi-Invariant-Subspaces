@@ -547,3 +547,122 @@ Local constants 3149, including 2240 theorem constants
 Distinct referenced constants from imports 2919
 Axioms [Quot.sound, Classical.choice, propext]
 All local mathematical declarations replayed and found in the kernel environment.
+
+L. Nine additional files for triangular recovery and separation on the constructed sequence models. Each final compilation exited 0.
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+RowTranspose.lean 37783ce716063d168afd1d37711edf347a085fa4f3231788306a67c921a1b95e
++ lean -j1 -o <TEMP>/RowTranspose.olean RowTranspose.lean
+MatrixEntries.lean 82e7d4413a4c0798c6c556c46ff40fb45742891594692aca150620ff2a598b4a
++ lean -j1 -o <TEMP>/MatrixEntries.olean MatrixEntries.lean
+RestrictedEntries.lean c5bb32e8f383363162070a48d42249f4c2106a6e46bab14f5944dfaf0d10a76b
++ lean -j1 -o <TEMP>/RestrictedEntries.olean RestrictedEntries.lean
+TriangularBlocks.lean 422bd11b44a866e025735f003494db90c988e4329ea77d51c07fe30b87084fa6
++ lean -j1 -o <TEMP>/TriangularBlocks.olean TriangularBlocks.lean
+FlagProducts.lean 1295085d9934fcc723b05adbe8ad0fbc6dbe0d8766505d9d1a48fc6a03194a6a
++ lean -j1 -o <TEMP>/FlagProducts.olean FlagProducts.lean
+FirstRecovery.lean 6735b4143f190bfb5c9a7643c7f60ac24fdacb36c851b8f4e8f1a513b56d6b20
++ lean -j1 -o <TEMP>/FirstRecovery.olean FirstRecovery.lean
+LastRecovery.lean 81ba78a662e3e95a100cb8138f2ceb8d7dd19dcfbe1ce19ea5ee3fb4ac2e1ceb
++ lean -j1 -o <TEMP>/LastRecovery.olean LastRecovery.lean
+PhysicalTests.lean 12349b5c67eb4d5489e57401228d827db3e9fe48c55ba7721f46dcd57fdb6b0f
++ lean -j1 -o <TEMP>/PhysicalTests.olean PhysicalTests.lean
+SeparationStep.lean 033f4849208a855d8469c5e3e9cbf204951f7092576cda26d5b2d27e3b90bcd7
++ lean -j1 -o <TEMP>/SeparationStep.olean SeparationStep.lean
+
+M. Joint kernel replay of all 90 modules. Exit 0.
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Placement: 86 local declarations
+Schedule: 152 local declarations
+Jets: 49 local declarations
+Divisor: 34 local declarations
+Scalar: 32 local declarations
+Shift: 46 local declarations
+Realization: 24 local declarations
+Gauge: 78 local declarations
+Pairing: 33 local declarations
+Reduction: 64 local declarations
+Descent: 82 local declarations
+Endpoint: 9 local declarations
+Separation: 43 local declarations
+Splitting: 38 local declarations
+TailWeights: 15 local declarations
+Orbit: 37 local declarations
+BlockRatio: 65 local declarations
+MatchingSpace: 67 local declarations
+BlockAction: 17 local declarations
+ShiftCyclic: 20 local declarations
+MatchingEndpoint: 28 local declarations
+PowerTests: 26 local declarations
+ChartTests: 37 local declarations
+ConjugatedPowers: 43 local declarations
+NormalizedTests: 14 local declarations
+FlagRecovery: 37 local declarations
+RowCorrection: 67 local declarations
+ProvisionalRows: 40 local declarations
+GradedJets: 34 local declarations
+ReciprocalProduct: 42 local declarations
+LogUpdate: 26 local declarations
+Prolongation: 132 local declarations
+InterpolatedRows: 48 local declarations
+CoupledPowers: 51 local declarations
+CutEstimates: 64 local declarations
+CutLimit: 24 local declarations
+InterpolationStep: 56 local declarations
+FirstCoupling: 51 local declarations
+KrylovCoupling: 82 local declarations
+OrbitSchedule: 97 local declarations
+PrefixCancellation: 58 local declarations
+DiagonalBounds: 41 local declarations
+UniformTails: 5 local declarations
+DiskFactors: 28 local declarations
+PrefixBounds: 56 local declarations
+CutPowers: 27 local declarations
+CutTranspose: 26 local declarations
+PhysicalTails: 8 local declarations
+InverseFormula: 40 local declarations
+BoundedInverse: 10 local declarations
+ComparisonIdentity: 38 local declarations
+ComparisonTail: 18 local declarations
+RowTransport: 24 local declarations
+PhysicalStep: 61 local declarations
+BlockEndpoints: 31 local declarations
+BridgeEstimate: 39 local declarations
+FiniteBlocks: 19 local declarations
+OuterShift: 20 local declarations
+SignedDiagonal: 28 local declarations
+PowerEstimate: 11 local declarations
+StageEstimates: 2 local declarations
+SequenceBlocks: 23 local declarations
+SchurBounds: 10 local declarations
+PhysicalEstimates: 15 local declarations
+AdmissibleRows: 22 local declarations
+FrameCoordinates: 29 local declarations
+PhysicalBasis: 16 local declarations
+NextModel: 30 local declarations
+BoundaryShift: 16 local declarations
+CoordinatesIdentity: 6 local declarations
+PhysicalSchedule: 71 local declarations
+PhysicalRun: 4 local declarations
+RowTranspose: 13 local declarations
+MatrixEntries: 25 local declarations
+RestrictedEntries: 11 local declarations
+TriangularBlocks: 15 local declarations
+FlagProducts: 7 local declarations
+FirstRecovery: 2 local declarations
+LastRecovery: 1 local declarations
+PhysicalTests: 8 local declarations
+SeparationStep: 6 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights, Orbit, BlockRatio, MatchingSpace, BlockAction, ShiftCyclic, MatchingEndpoint, PowerTests, ChartTests, ConjugatedPowers, NormalizedTests, FlagRecovery, RowCorrection, ProvisionalRows, GradedJets, ReciprocalProduct, LogUpdate, Prolongation, InterpolatedRows, CoupledPowers, CutEstimates, CutLimit, InterpolationStep, FirstCoupling, KrylovCoupling, OrbitSchedule, PrefixCancellation, DiagonalBounds, UniformTails, DiskFactors, PrefixBounds, CutPowers, CutTranspose, PhysicalTails, InverseFormula, BoundedInverse, ComparisonIdentity, ComparisonTail, RowTransport, PhysicalStep, BlockEndpoints, BridgeEstimate, FiniteBlocks, OuterShift, SignedDiagonal, PowerEstimate, StageEstimates, SequenceBlocks, SchurBounds, PhysicalEstimates, AdmissibleRows, FrameCoordinates, PhysicalBasis, NextModel, BoundaryShift, CoordinatesIdentity, PhysicalSchedule, PhysicalRun, RowTranspose, MatrixEntries, RestrictedEntries, TriangularBlocks, FlagProducts, FirstRecovery, LastRecovery, PhysicalTests, SeparationStep
+Local constants 3237, including 2315 theorem constants
+Distinct referenced constants from imports 2921
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.
