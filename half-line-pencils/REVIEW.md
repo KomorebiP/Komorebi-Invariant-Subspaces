@@ -2,7 +2,9 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 1ea0eceea6cd096b52a6f51d0543cd2920f05c02720ffa2613722fadeb3f5a02. PDF SHA-256 f6521233c262246df69aa9ee121fed225b463ff1c64432d2b81e37e93bbacfe0.
+Current source SHA-256 6aec05514b165e1443e31bc18013423f78bd2adf21fd7f91fa68e37c3b4a7f10. PDF SHA-256 a3c9e5f3e75d3da0f0bf621dac18a46a13d5720b1620b7c7eb1541cbbb3d62ce.
+
+Source at 36fe1eeb, SHA-256 1ea0eceea6cd096b52a6f51d0543cd2920f05c02720ffa2613722fadeb3f5a02. PDF SHA-256 f6521233c262246df69aa9ee121fed225b463ff1c64432d2b81e37e93bbacfe0.
 
 First illustrated source SHA-256 c90f66bd5dca61af376e2f4de4e17fe8cc9cfc946fc0e4824bb971738c8f9864. PDF SHA-256 bc20a5a6694baeb1e1bf1bdccf6981d60d88a317e04b210a3665c297de450fd5.
 
@@ -54,11 +56,13 @@ The first illustrated PDF was built with Tectonic and cached packages. The final
 
 ## Expanded Lean verification
 
-The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
+The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. The half-line construction and the [proof map](FORMALIZATION.md#the-simultaneous-half-line-theorem) now cover both actions on each space. The audit checks the Lean statements with their stated hypotheses. The review of their correspondence with the paper is a self-review.
 
-## Audit of the 142-module companion
+## Audit of the 215-module companion
 
-I checked the correspondence with §§3–5 of the illustrated paper. I added eleven modules for the L¹ proof. IntegralRun now records the zero test, HalfLineScalar retains the separation test, and HalfLineSpectrum includes cyclicity and the two corollaries for Question 2. I rebuilt the affected modules and replayed all 142 together. The joint audit reports 4,092 local declarations, including 3,023 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed. The dyadic enumeration also required an explicit natural number recursor to eliminate an unsafe auxiliary declaration. I rebuilt the dependent files and ran the same checks again.
+In the preceding edition I checked the correspondence with §§3–5 of the illustrated paper. I added eleven modules for the L¹ proof. IntegralRun now records the zero test, HalfLineScalar retains the separation test, and HalfLineSpectrum includes cyclicity and the two corollaries for Question 2. I rebuilt the affected modules and replayed all 142 together. That audit reported 4,092 local declarations, including 3,023 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed. The dyadic enumeration also required an explicit natural number recursor to eliminate an unsafe auxiliary declaration. I rebuilt the dependent files and ran the same checks again.
+
+For this edition I added 73 modules. I checked the quantifier order by tracing the root set in ScaleTheorem and its inclusion in every OnScale conclusion. The L∞ endpoint is presented as the L¹ dual. The full symmetry hypothesis is K-monotonicity on the sum couple. The formal proof uses those presentations directly. It does not include separate equivalence proofs for the decreasing rearrangement definition or the mathlib L∞ representation. The proof of the associate criterion checks the bound in both directions using measurable phases. I compiled the additions and replayed all 215 modules together. The kernel checked 4,944 local declarations, including 3,662 theorem constants. The only axioms reached were propext, Classical.choice and Quot.sound.
 
 | Obligation | Self-review result |
 |---|---|
@@ -91,7 +95,11 @@ I checked the correspondence with §§3–5 of the illustrated paper. I added el
 | Stability of separation on L¹ | Passed. The charge bounds hold for every selected polynomial at all later stages. The finite transpose gives a uniform bound for the direct lift. |
 | L¹ cyclicity | Passed. The capped sum is unchanged by copying. The two coordinates are forced in separate blocks. The same test has payoff at least a/4 and norm at most two before passage to the limit. |
 | Question 2 on L¹ | Passed. The empty prescription gives the two singleton spectra. The projection specialization has no parameters. |
-| Simultaneous theorem | Incomplete. The construction and scale-compatible lifts for Reduction.Models are still missing. |
+| Endpoints and consistency | Passed. DualEndpoint, EndpointPencils and CommonActions identify the actions, transfer powers and establish agreement on overlaps. |
+| Integral testing | Passed. AssociateNorm proves the absolute-integral bound in both directions. IntegralOrbits and IntegralAssociate prove weak density of every tail. |
+| Norm testing | Passed. LebesgueOrder derives the small-support estimate from order continuity. NormOrbits proves density in both orientations. |
+| Simultaneous prescription | Passed for the K-functional presentation. The scalar root set and subsequences precede the choice of X. HalfLinePencils includes the prescribed factors, both endpoints and every OnScale conclusion. |
+| Hyperinvariant subspaces | Passed. The common indices work for every realization. The resolvent tests agree on overlaps and give separate dimension and codimension witnesses. |
 
 The current PDF updates only the verification text on page 22. I checked that the other 21 rendered pages match the preceding illustrated edition pixel for pixel, and inspected the new closing page. I did not change the proofs or the figures. This is a self-review.
 

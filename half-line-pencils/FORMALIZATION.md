@@ -2,7 +2,7 @@
 
 **Lean proves the fixed-factor theorem for the forward operator on complex L¹(0,∞).** [Cells.tcaciuc_projection](lean/HalfLineSpectrum.lean) gives a nonzero rank-one projection F and an operator T with no nontrivial closed invariant subspace such that T and T + F are quasinilpotent. This declaration has no input hypotheses. [Cells.tcaciuc_two](lean/HalfLineSpectrum.lean) allows any prescribed nonzero vector and nonzero continuous linear functional.
 
-The simultaneous theorem for both actions across all fully symmetric spaces is **partially formalized**. [TQ.Reduction.prescribe](lean/Reduction.lean) gives a conditional result for a dual pair. See the [remaining obligations](FORMALIZATION.md#remaining-formal-obligations).
+**The simultaneous theorem is proved in the K-functional formulation.** [half_line_pencils](lean/HalfLinePencils.lean) constructs both actions and derives the full integral associate from X. The [guide to the simultaneous theorem](FORMALIZATION.md#the-simultaneous-half-line-theorem) describes the definitions, quantifier order and scope of the verification.
 
 | Result | Inputs | Conclusion |
 |---|---|---|
@@ -15,7 +15,7 @@ The simultaneous theorem for both actions across all fully symmetric spaces is *
 
 Throughout, μ(w) is the desired multiplicity at the spectral point w. The scalar determinant G has order μ(w) at 1/w, for w ≠ 0. The admissibility condition requires μ(0) = 0 and only finitely many nonzero entries outside every disk centered at zero. A finite or empty multiset is allowed. The moment list includes c(0), which equals the pairing of the prescribed factors. A further moment of value one prevents degeneracy even when all the specified moments vanish.
 
-The sequence space in the unconditional theorem is `BoundedContinuousFunction ℕ ℂ` with the sup norm and discrete domain. The model is a weighted forward shift followed by an invertible change of variables. Coordinate tails are invariant for the shift and their images are invariant for the resulting operator. This explains why this theorem gives no counterexample to the invariant subspace problem by itself.
+The sequence space in Gauge.prescribe is `BoundedContinuousFunction ℕ ℂ` with the sup norm and discrete domain. The model is a weighted forward shift followed by an invertible change of variables. Coordinate tails are invariant for the shift and their images are invariant for the resulting operator. This explains why this theorem gives no counterexample to the invariant subspace problem by itself.
 
 The quantifier over compact coupling sets follows the subsequence choice. For each target sequence the same subsequence works for every compact subset of ℂ ∖ {0, 1}. A gauge is positive and nondecreasing on the positive reals. The proof forces arbitrarily large finite subsums on individual shrinking targets. It needs no disjointness of the disks. `Gauge.Cone` covers every nonempty open sector excluding zero and stable under positive real dilation.
 
@@ -105,7 +105,7 @@ For [separate_of_flags](lean/FlagRecovery.lean), take P equal to the paper's bas
 | First block, using U | less than L | C | C⁻¹ | C⁻¹P |
 | Last block, using V | at least L+d | (C⁻¹)ᵀ | Cᵀ | (P⁻¹C)ᵀ |
 
-These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The finite polynomial identities for C are checked below. The block estimates and both triangular identities are now proved in §4 of the companion. The resulting matrices still have to be converted to the two row factorizations used by FlagRecovery.
+These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The finite polynomial identities for C are checked below. The block estimates and both triangular identities are now proved in §4 of the companion. [FirstRecovery](lean/FirstRecovery.lean) and [LastRecovery](lean/LastRecovery.lean) give the two corresponding recovery steps.
 
 ### The last column and the two tails
 
@@ -183,7 +183,7 @@ The entry points are [stage_estimates](lean/StageEstimates.lean), [Link.bounds a
 3. **One sequence of coordinates.** [SequenceBlocks](lean/SequenceBlocks.lean) identifies index jd+i with coordinate i in block j for i < d. Both directions are linear and inverse on supported blocks. [SchurBounds](lean/SchurBounds.lean) tests finite phases and coordinate vectors to bound every absolute row and column sum. The row error is summable with total less than ξ. [PhysicalEstimates](lean/PhysicalEstimates.lean) verifies that S preserves support. Hence the dth power of the flattened operator is the flattening of the dth power. The scalar ε = ηρᵈ is positive.
 4. **Admissible cuts.** [AdmissibleRows](lean/AdmissibleRows.lean) converts a map respecting all sufficiently late cuts into a matrix with finitely supported rows. [FrameCoordinates](lean/FrameCoordinates.lean) proves reconstruction in the prolonged basis. [PhysicalBasis](lean/PhysicalBasis.lean) composes this basis with V(t), proves both inverse identities on sequences and supplies the matrix bounds. [NextModel](lean/NextModel.lean) constructs a successor with all cuts (n+1)d for n ≥ H and pulls its row through the inverse.
 5. **Identifying the successor.** [BoundaryShift](lean/BoundaryShift.lean) verifies the two cases of the scalar shift. The weight is one inside each block and ε times the adjusted weight at a boundary. [CoordinatesIdentity](lean/CoordinatesIdentity.lean) identifies the resulting model operator with the flattened conjugated operator on arbitrary sequences. On bounded sequences the new functional agrees with the transported series, in particular on each coordinate vector.
-6. **Iteration.** [PhysicalSchedule](lean/PhysicalSchedule.lean) permits the tolerances, cut threshold, number of retained moments and ceiling on η to depend on the stage and previous model. The same chosen exponent supplies the analytic increment. At every stage of [physical_run](lean/PhysicalRun.lean) the series has the prescribed moments and the extra moment of value one. The run supplies the charts for each request. The conclusion compares a successor with the repeated old compression. Proving convergence after dyadic transport requires further work.
+6. **Iteration.** [PhysicalSchedule](lean/PhysicalSchedule.lean) permits the tolerances, cut threshold, number of retained moments and ceiling on η to depend on the stage and previous model. The same chosen exponent supplies the analytic increment. At every stage of [physical_run](lean/PhysicalRun.lean) the series has the prescribed moments and the extra moment of value one. The run supplies the charts for each request. The conclusion compares a successor with the repeated old compression. [LebesgueLimits](lean/LebesgueLimits.lean) gives convergence after dyadic transport.
 
 ## Separation for the constructed successor
 
@@ -214,7 +214,7 @@ The conclusion of [Link.tests](lean/PhysicalTests.lean) gives a finite family of
 2. [RepeatedOperators](lean/RepeatedOperators.lean) proves the norm and power identities for repetition with zero padding. [SignedOperators](lean/SignedOperators.lean) constructs the projections onto positions 0 and H. The signed comparison has the same upper norm bound as the repeated compression, because the positions are disjoint. The two strict operator comparisons in (4.2) now hold in the continuous linear endomorphism algebra.
 3. [Visit.transport and Visit.split](lean/SequenceGrowth.lean) verify ordinary polynomial transport and (6.1) for all the relevant polynomials from the previous family. [Visit.growth and sparse_steps](lean/SequenceGrowth.lean) prove the one-step model norm estimate and the sparse power condition in Schedule.Cuts for the uncompressed sequence models in the sup norm.
 
-The tail calculation controls the chosen allowances. The finite integral pairing is verified below. Applying the operator estimates in the target spaces still requires the second endpoint orientation and the corresponding norm bounds.
+[BothLimits](lean/BothLimits.lean) handles both orientations. The bounds used by the lifts to the target spaces come from [ExactSpaces](lean/ExactSpaces.lean).
 
 ## Moments and the dyadic starting vector
 
@@ -233,7 +233,7 @@ The tail calculation controls the chosen allowances. The finite integral pairing
 * [CutPairing](lean/CutPairing.lean) evaluates the bilinear integral on step functions. [CellAverages](lean/CellAverages.lean) recovers the coordinates by normalized cell integrals. [LiftedMoments](lean/LiftedMoments.lean) then identifies every iterate of the finite map on the common vector. [IntegralTranspose](lean/IntegralTranspose.lean) proves the transpose identity for arbitrary inputs integrable on each of the finitely many cells. There is no complex conjugation.
 * [DensitySeed](lean/DensitySeed.lean) identifies the integral over [0,1). [NonzeroDensity](lean/NonzeroDensity.lean) bounds the absolute value of the (K+1)st orbit function by a single constant C independent of the cut. Passing the extra moment through the L¹ error bound gives 1 ≤ C ∫ |g|, even when every prescribed moment is zero.
 
-The maps here act on measurable representatives with the indicated integrability hypotheses. Bounds in each fully symmetric norm and the passage to the common limiting operator still require proof.
+These maps act on measurable representatives. [EndpointGraph](lean/EndpointGraph.lean) and [CommonActions](lean/CommonActions.lean) prove compatibility of the limits and agreement of the lifts.
 
 ## Repeated lifts on dyadic step functions
 
@@ -310,7 +310,7 @@ Fix x and y and approximating sequences uᵢ and vⱼ in two complex vector spac
 
 [Truncations.tails](lean/LebesgueCyclic.lean) proves that for each ε > 0 one can choose i and j so that |g(x−uᵢ,y−vⱼ)| < ε for every g in S. First choose f with |f(x,y)| > K−ε. Choose i and then j to retain this strict inequality for |f(uᵢ,vⱼ)|. Rotate the two summands independently. Their moduli sum to at most K, which leaves less than ε for the second term.
 
-[Truncations.converge](lean/LebesgueCyclic.lean) applies the estimate to varying errors gₙ in S. If gₙ(uᵢ,y) tends to zero for each i and gₙ(z,vⱼ) tends to zero for each j and z, then gₙ(x,y) tends to zero. This criterion still requires an application to the actual spaces. For disjointly supported restrictions the intended combination is a block operator on the two pairs of supports. The proof must establish the endpoint bounds, continuity and convergence on the truncated inputs.
+[Truncations.converge](lean/LebesgueCyclic.lean) applies the estimate to varying errors gₙ in S. If gₙ(uᵢ,y) tends to zero for each i and gₙ(z,vⱼ) tends to zero for each j and z, then gₙ(x,y) tends to zero. [PairConvergence](lean/PairConvergence.lean) applies this criterion to the lifted operators. [AssociateLimits](lean/AssociateLimits.lean) gives the form needed when a single measurable density is supplied.
 
 ## Reading the hypotheses
 
@@ -324,21 +324,47 @@ Fix x and y and approximating sequences uᵢ and vⱼ in two complex vector spac
 
 **Prescribed factors.** In common_parameters the spaces D and H carry vectors and rows. Only the four separation witnesses are required. In the notation of §8, x and y are e and e∗, the input rows a and b are g and g∗, and the code's R and c are the paper's A and b. The last inequality for the chosen h and v is the expansion of g∗(Av) ≠ 0. In align_pair the same four scalar inequalities and equality of the pairings suffice for every complex normed space on which the rows are continuous. The output specifies the action on every vector. The proof does not assume completeness, a nonzero common pairing or a choice of bases.
 
-## Remaining formal obligations
+## The simultaneous half-line theorem
 
-The forward L¹ proof uses arbitrary continuous linear functionals and an L¹-specific loss. To obtain both orientations on the whole scale, the main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. The physical run retains changes of basis and the single-step estimates. The remaining work includes the following obligations.
+The main declaration is `TQ.Bands.Krylov.Block.Budget.Cells.half_line_pencils` in [HalfLinePencils](lean/HalfLinePencils.lean). It takes nonzero bounded integrable representatives of e and g, the admissible multiplicities μ, moments through order K with c₀ = ∫ eg, shrinking targets with counts, and a family of gauges. Nonvanishing is measured almost everywhere on the half-line in the sense that neither equivalence class is zero. The representatives are globally integrable and bounded on ℝ, as one obtains by extending by zero and changing null sets. The [core version](lean/ScaleTheorem.lean) uses pairs of endpoint representatives instead.
 
-1. Construct the L∞ actions from the two verified L¹ actions by duality. Verify agreement on the intersection and transfer products, polynomial estimates and powers in both orientations. Prove that the successive differences of the lifted operators and rows meet the chosen allowances. Transfer [the moment comparison](lean/MomentMatching.lean) and the sparse power estimates from the sequence operators to the data required in [Schedule.Cuts](lean/Schedule.lean).
-2. Verify the required bounds on each fully symmetric space. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
-3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
+For those inputs Lean produces one pair S of L¹ operators. The two actions and their common simple eigenvalues are fixed before X is quantified. Here is how to read the conclusion.
+
+| Declaration | What it establishes |
+|---|---|
+| [Simultaneous](lean/SimultaneousPencil.lean) | The constructed pair, its common scalar prescription and all moment coefficients |
+| [Endpoints](lean/EndpointPencils.lean) | Norm tails on L¹, weak-star tails on its dual and the perturbation data at both endpoints |
+| [OnScale](lean/ScaleAction.lean) | The integral functional, tails in both orientations, norm cyclicity for order-continuous norms, spectral conclusions and inclusion of all common simple roots |
+| [PencilData](lean/PencilTransfer.lean) | Quasinilpotence, zero in every coupled spectrum, exact spectrum at coupling one, the generalized eigenspace dimensions, geometric simplicity, moments and local counts |
+| [rootsAt and root_counts](lean/CommonRoots.lean) | Simple scalar level points and common subsequences for the disk requests |
+| [shared_indices and OnScale.cuts](lean/ScaleTheorem.lean) | A single sequence of points for the cuts, inclusion in both directions, closedness, hyperinvariance and witnesses to dimension and codimension |
+| [common_membership](lean/HalfLinePencils.lean) | The cuts agree on functions belonging to two spaces |
+
+### What is assumed about a space
+
+[Exact](lean/ExactSpaces.lean) is a presentation of full symmetry by the K-functional of the couple (L¹, L∞). A space embeds injectively into the sum through its integrals against the common core, contains that core and is monotone for K-domination. The field `mono` is the space axiom. Its relation `KBelow` quantifies over t > 0, every endpoint decomposition of the given vector and every positive approximation error. No operator from the construction occurs in this axiom. [Functions](lean/LebesgueModel.lean) supplies measurable representatives, integrability on finite-measure sets and the integral interpretation of the core and tests. The theorem quantifies over nontrivial complex Banach spaces in this presentation.
+
+The underlying measure is Lebesgue measure restricted to [0,∞). The endpoint at zero is a null set. The formal L∞ endpoint is the continuous dual of L¹ with the bilinear convention. The paper explains the relation between the K-functional and decreasing rearrangements. The Lean development uses the K-functional definition directly. It does not separately formalize the equivalence of these two definitions or an isometry from the L¹ dual to mathlib's L∞ type.
+
+[AssociateNorm](lean/AssociateNorm.lean) proves `associate_iff`. For C ≥ 0 a measurable y has integrable products and ∫ |xy| ≤ C ‖x‖ for every x exactly when it represents a continuous integral functional of norm at most C. The estimate in the reverse direction uses [multiplication by a measurable phase](lean/PhaseAction.lean). Thus the topology in `OnScale.weak` uses all the tests from the paper's integral associate, including unbounded densities. The main theorem needs no second space as input. [HalfLineTheorem](lean/HalfLineTheorem.lean) also gives both adjoint identities for any specified [integral pair](lean/IntegralPair.lean) in these coordinates.
+
+### How the construction meets the space axioms
+
+1. **Two limits.** [JointDescent](lean/JointDescent.lean) and [ReverseGain](lean/ReverseGain.lean) handle the retained samples in the two orders. [BothLimits](lean/BothLimits.lean) gives separation for the two L¹ limits. [EndpointGraph](lean/EndpointGraph.lean) proves compatibility on the intersection. [CommonAlignment](lean/CommonAlignment.lean) and [PairedConstruction](lean/PairedConstruction.lean) put the two prescribed factors in place using a common change of variables.
+2. **One action on overlaps.** [EndpointActions](lean/EndpointActions.lean) defines the action on a sum vector by testing against the transposed core map. This gives the direct L¹ action and precomposition on its dual. [ExactSpaces](lean/ExactSpaces.lean) constructs the bounded lift from the endpoint estimate. [LiftAlgebra](lean/LiftAlgebra.lean) handles products, powers, differences and polynomials. [CommonActions](lean/CommonActions.lean) gives almost-everywhere agreement of the lifted maps and their resolvents.
+3. **Weak density.** [HighValues](lean/HighValues.lean) bounds the size of a high level set for each density. [AssociateSum](lean/AssociateSum.lean) splits the density into integrable and bounded parts. The [truncations](lean/AssociateCuts.lean) and [disjoint pasting estimate](lean/Pasting.lean) give [convergence](lean/AssociateLimits.lean) on arbitrary integral tests. [IntegralSampling](lean/IntegralSampling.lean) gives a positive margin in both orientations. [IntegralSeparation](lean/IntegralSeparation.lean) controls the averaging error, passes to the limit and removes one power of the variable. [IntegralOrbits](lean/IntegralOrbits.lean) transports the test through the similarity. [IntegralAssociate](lean/IntegralAssociate.lean) applies it to the entire integral associate.
+4. **Norm density.** [LebesgueOrder](lean/LebesgueOrder.lean) starts with decreasing moduli tending almost everywhere to zero. It derives the needed norm estimates for small supports. [DualWitness](lean/DualWitness.lean) and [OrderContinuity](lean/OrderContinuity.lean) enable testing against every continuous functional. [NormOrbits](lean/NormOrbits.lean) concludes norm density of every tail and absence of nontrivial closed invariant subspaces in both orientations.
+5. **Uniform choices.** A shared determinant determines the sets `rootsAt G s` by G(1/w) = (s−1)/s and G′(1/w) ≠ 0, with w and s nonzero. The cluster and gauge statements are proved for these sets before passage to X. The same points in each disk therefore work on every space, for every coupling in the specified compact set once the index is large enough. The cuts use the same scalar sequence on every space.
+
+The earlier [Reduction](lean/Reduction.lean) gives a conditional implication from abstract models. The final proof constructs the compatible actions and proves separation directly. Its hypotheses contain no `Reduction.Models` or stage-supply assumption.
 
 ## How the finite estimates fit together
 
 For the two distinguished blocks, let L and R denote their projections and let a be the repeated old compression. [Splitting.ideal](lean/Splitting.lean) substitutes (R − L)a for the scaled power of the new operator. The two terms isolate L and R because the projections commute with a, are idempotent and annihilate each other. [Splitting.split](lean/Splitting.lean) bounds the error for the actual scaled power. [Endpoint.split](lean/Endpoint.lean) bounds its effect on the paired values when the row and column sums obey the endpoint estimates. The norm on matrices used in the application must be chosen to control both sums.
 
-[Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
+[Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). The simultaneous construction uses [SlotMatching](lean/SlotMatching.lean), [SplitPair](lean/SplitPair.lean) and [JointDescent](lean/JointDescent.lean) for the actual cuts.
 
-The verification note on page 22 summarizes the 142-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The L¹ proof uses the transposed matrix estimates above. The general dual-pair construction still requires the corresponding integral estimates and compatibility.
+The verification note on page 22 summarizes the 215-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The L¹ proof uses the transposed matrix estimates above. [SimultaneousPencil](lean/SimultaneousPencil.lean) applies the two orientations on an integral pair. [ScaleTheorem](lean/ScaleTheorem.lean) uses the associate constructed from the single given space.
 
 ## Audit procedure
 
