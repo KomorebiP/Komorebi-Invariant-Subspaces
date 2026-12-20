@@ -47,6 +47,9 @@ The quantifier over compact coupling sets follows the subsequence choice. For ea
 | §8 | [Realization](lean/Realization.lean) · transport, simple, conclude, prescribe | Conjugate the sequence model to both prescribed factors, including zero pairing. Identify the eigenspaces, multiplicities and localized counts. |
 | Corollaries 1.3 and 9.1 | [Gauge](lean/Gauge.lean) · force, all_powers, prescribe, cuts | Obtain sector divergence, retain all original requests and derive the hyperinvariant family at other nonzero couplings. |
 | §§4–8 | [Reduction](lean/Reduction.lean) · DualCuts.limits, assemble, prescribe | Construct the limits for one dual pair from cut data and give the conditional theorem with prescribed factors. |
+| §4, final weights | [TailWeights](lean/TailWeights.lean) · preserve, bound, small, replace | Starting with a rapidly decreasing provisional row sequence, change the late weights so they tend to zero. Preserve every weighted row coordinate exactly and bound the total change in the rows by an arbitrarily small tolerance. |
+| §4, separation | [Separation](lean/Separation.lean) · compact, converges, continuous_value, finite_tests | Prove compactness of the set of bounded sequence pairs with bounded matching cost and two visible blocks. For matrices with controlled tails, construct their pairings from finite sections. Pointwise positive tests then give a finite family and a single positive margin. |
+| §§4 and 6 | [Splitting](lean/Splitting.lean) · powers, divisible, evaluate, ideal, split | Bound powers uniformly near a compression. Construct the splitting polynomial in X²ℂ[X] and prove the perturbation estimate for two disjoint selected blocks, with constants independent of the matrix size. |
 
 ## Reading the hypotheses
 
@@ -65,9 +68,15 @@ The quantifier over compact coupling sets follows the subsequence choice. For ea
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. It requires a starting state with the prescribed seed, [Schedule.Extension](lean/Schedule.lean) for the operator models, and a lift to `DualCuts` for every scheduled run starting there. The lift includes the norm and moment estimates in `Cuts`, the transpose and row estimates, and separation tests for the paired vectors.
 
 1. Prove the weighted block shift lemma of §3 in the matching-norm completion, including the triangular inverse on coordinate tails. The initial shift in [Shift](lean/Shift.lean) only supplies the one-block starting model.
-2. Construct the finite coupling and infinite row correction in §4. Prove the uniform endpoint, power, determinant and compact separation estimates for the same extension. [Placement](lean/Placement.lean) handles the analytic choice of the degree once the allowed polynomial update and parameters are available.
+2. Construct the finite coupling and infinite row correction in §4. Verify the endpoint, power and determinant estimates for that extension. Derive the provisional row bounds, approximability by finite matrices and the pointwise polynomial separation that the finite subcover proof uses. [Placement](lean/Placement.lean) handles the analytic choice of the degree once the allowed polynomial update and parameters are available.
 3. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 4. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
+
+## How the finite estimates fit together
+
+For the two distinguished blocks, let L and R denote their projections and let a be the repeated old compression. [Splitting.ideal](lean/Splitting.lean) substitutes (R − L)a for the scaled power of the new operator. The two terms isolate L and R because the projections commute with a, are idempotent and annihilate each other. [Splitting.split](lean/Splitting.lean) bounds the error for the actual scaled power. [Endpoint.split](lean/Endpoint.lean) bounds its effect on the paired values when the row and column sums obey the endpoint estimates. The norm on matrices used in the application must be chosen to control both sums.
+
+[Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
 The paper's verification paragraph describes the original nine-module companion. This guide records the expanded companion for the same PDF and LaTeX source.
 
