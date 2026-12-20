@@ -1,12 +1,17 @@
+AdmissibleRows.lean   107 lines   source digest matches kernel replay
 Assembly.lean   193 lines   source digest matches kernel replay
 BlockAction.lean   174 lines   source digest matches kernel replay
+BlockEndpoints.lean   219 lines   source digest matches kernel replay
 BlockRatio.lean   294 lines   source digest matches kernel replay
+BoundaryShift.lean   76 lines   source digest matches kernel replay
 BoundedInverse.lean   126 lines   source digest matches kernel replay
 Branches.lean   174 lines   source digest matches kernel replay
+BridgeEstimate.lean   220 lines   source digest matches kernel replay
 ChartTests.lean   147 lines   source digest matches kernel replay
 ComparisonIdentity.lean   162 lines   source digest matches kernel replay
 ComparisonTail.lean   130 lines   source digest matches kernel replay
 ConjugatedPowers.lean   202 lines   source digest matches kernel replay
+CoordinatesIdentity.lean   110 lines   source digest matches kernel replay
 CoupledPowers.lean   212 lines   source digest matches kernel replay
 CutEstimates.lean   303 lines   source digest matches kernel replay
 CutLimit.lean   170 lines   source digest matches kernel replay
@@ -17,8 +22,10 @@ DiagonalBounds.lean   182 lines   source digest matches kernel replay
 DiskFactors.lean   184 lines   source digest matches kernel replay
 Divisor.lean   263 lines   source digest matches kernel replay
 Endpoint.lean   138 lines   source digest matches kernel replay
+FiniteBlocks.lean   146 lines   source digest matches kernel replay
 FirstCoupling.lean   226 lines   source digest matches kernel replay
 FlagRecovery.lean   135 lines   source digest matches kernel replay
+FrameCoordinates.lean   102 lines   source digest matches kernel replay
 Gauge.lean   234 lines   source digest matches kernel replay
 GradedJets.lean   163 lines   source digest matches kernel replay
 HalfSpaces.lean   118 lines   source digest matches kernel replay
@@ -32,14 +39,21 @@ LogUpdate.lean   243 lines   source digest matches kernel replay
 MatchingEndpoint.lean   171 lines   source digest matches kernel replay
 MatchingSpace.lean   280 lines   source digest matches kernel replay
 Multiplicity.lean   457 lines   source digest matches kernel replay
+NextModel.lean   104 lines   source digest matches kernel replay
 NormalizedTests.lean   128 lines   source digest matches kernel replay
 Orbit.lean   339 lines   source digest matches kernel replay
 OrbitSchedule.lean   218 lines   source digest matches kernel replay
+OuterShift.lean   157 lines   source digest matches kernel replay
 Pairing.lean   269 lines   source digest matches kernel replay
 Pencil.lean   225 lines   source digest matches kernel replay
+PhysicalBasis.lean   85 lines   source digest matches kernel replay
+PhysicalEstimates.lean   95 lines   source digest matches kernel replay
+PhysicalRun.lean   78 lines   source digest matches kernel replay
+PhysicalSchedule.lean   95 lines   source digest matches kernel replay
 PhysicalStep.lean   228 lines   source digest matches kernel replay
 PhysicalTails.lean   94 lines   source digest matches kernel replay
 Placement.lean   447 lines   source digest matches kernel replay
+PowerEstimate.lean   84 lines   source digest matches kernel replay
 PowerTests.lean   193 lines   source digest matches kernel replay
 PrefixBounds.lean   227 lines   source digest matches kernel replay
 PrefixCancellation.lean   227 lines   source digest matches kernel replay
@@ -53,16 +67,20 @@ RowCorrection.lean   377 lines   source digest matches kernel replay
 RowTransport.lean   166 lines   source digest matches kernel replay
 Scalar.lean   234 lines   source digest matches kernel replay
 Schedule.lean   315 lines   source digest matches kernel replay
+SchurBounds.lean   110 lines   source digest matches kernel replay
 Separation.lean   183 lines   source digest matches kernel replay
+SequenceBlocks.lean   106 lines   source digest matches kernel replay
 Shift.lean   276 lines   source digest matches kernel replay
 ShiftCyclic.lean   183 lines   source digest matches kernel replay
+SignedDiagonal.lean   143 lines   source digest matches kernel replay
 Similarity.lean   120 lines   source digest matches kernel replay
 Spectral.lean   264 lines   source digest matches kernel replay
 Splitting.lean   200 lines   source digest matches kernel replay
+StageEstimates.lean   99 lines   source digest matches kernel replay
 TailWeights.lean   136 lines   source digest matches kernel replay
 UniformTails.lean   71 lines   source digest matches kernel replay
-Original 52 mathematical sources unchanged from 2b99cb16. Joint replay of all 63 modules passed.
-All pages through the last proof render identically to 2b99cb16. Bibliography unchanged.
+Original 63 mathematical sources unchanged from ac0bc378. Joint replay of all 81 modules passed.
+All pages through the last proof render identically to ac0bc378. Bibliography unchanged.
 12 vector figures across 9 sections. Each figure link resolves on the page of its reference.
 Checked the finite pairing, reciprocal disk, comparison radii, visits and descent averages.
 All 22 pages rendered for self-review.

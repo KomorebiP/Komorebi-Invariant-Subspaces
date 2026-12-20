@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 63-module Lean development constructs the scalar determinant
+The accompanying 81-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1482,16 +1482,15 @@ common positive margin.
 For \S4, Lean chooses the diagonal entries and proves the block
 bounds in~\eqref{tails} for the prolongation and its transpose.
 It verifies~\eqref{coordinate}, constructs $V(t)^{-1}$ and controls
-both changes of basis uniformly in the block size. For a single
-step it proves the row estimate in~\eqref{est} and the moment
-identities for the conjugated operator with starting vector $he$.
-The iteration in orbit coordinates preserves the prescribed
-moments and supplies the charts of \S5.
+both changes of basis uniformly in the block size. In sequence
+coordinates it proves all three estimates in~\eqref{est} and the
+admissibility of the new cuts. The iteration of these models
+preserves the prescribed moments and supplies the charts of \S5.
 
 The simultaneous construction on the half-line remains partially
-formalized. We still need the estimates for $S$ and $S^d/\epsilon$,
-the separation tests for the resulting model and the iteration
-in common coordinates. The dyadic lifts, integral
+formalized. We still need to verify the separation tests for
+the constructed models and control the accumulated errors
+in the limit. The dyadic lifts, integral
 estimates of \S\S6--7 and compatibility across the scale also
 remain to be verified in Lean. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{\mbox{Lean companion}}
