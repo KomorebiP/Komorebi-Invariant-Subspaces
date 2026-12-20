@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 81-module Lean development constructs the scalar determinant
+The accompanying 90-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1474,10 +1474,10 @@ in Corollary~\ref{cuts}.
 The Lean proof of Lemma~\ref{shift} realizes the matching completion
 by finite tests. It proves the cubic estimate for the shift weights
 and uses a vanishing functional in place of triangular inversion.
-For~\eqref{sep}, Lean derives finite coordinate recovery from
-triangular factorizations and the two tail bounds in~\eqref{tails}.
-It then produces a finite family of contractive monomials with a
-common positive margin.
+For~\eqref{sep}, Lean verifies both triangular factorizations for
+the new model. It uses the tail bounds in~\eqref{tails} to recover
+coordinates and produces a finite family of contractive monomials
+with a common positive margin.
 
 For \S4, Lean chooses the diagonal entries and proves the block
 bounds in~\eqref{tails} for the prolongation and its transpose.
@@ -1488,9 +1488,9 @@ admissibility of the new cuts. The iteration of these models
 preserves the prescribed moments and supplies the charts of \S5.
 
 The simultaneous construction on the half-line remains partially
-formalized. We still need to verify the separation tests for
-the constructed models and control the accumulated errors
-in the limit. The dyadic lifts, integral
+formalized. We still need to control the accumulated errors
+so that the separation estimates persist in the limit.
+The dyadic lifts, integral
 estimates of \S\S6--7 and compatibility across the scale also
 remain to be verified in Lean. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{\mbox{Lean companion}}
