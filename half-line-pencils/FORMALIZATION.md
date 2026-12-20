@@ -102,6 +102,14 @@ For [separate_of_flags](lean/FlagRecovery.lean), take P equal to the paper's bas
 
 These are the intended substitutions. Lower block triangularity of C⁻¹P and P⁻¹C gives the two support conditions. The discarded row sums are bounded by the corresponding restricted matrix norms in (4.5). Lean checks the conclusion under these algebraic identities, support properties and row bounds. The finite polynomial identities for C are checked below. Their operator versions and the quantitative bounds for the actual change of basis are still needed.
 
+### The last column and the two tails
+
+[PrefixCancellation](lean/PrefixCancellation.lean) derives the entries of the Krylov basis and its inverse from the same prefix products. At distance k the polynomial entry is a scalar times Xᵏ. The scalar is a Taylor coefficient of the reciprocal prefix for the basis, and of the direct prefix for the inverse. If the full product agrees with 1 below degree L, the reciprocal prefix for the discarded entry at distance k < L agrees through degree k with a polynomial of degree at most k−1. Hence that entry vanishes. The sign convention is A−W.
+
+[DiagonalBounds](lean/DiagonalBounds.lean) assumes nonvanishing on the closed disk of radius R and a common boundary bound B for the products and reciprocals. Each scalar is bounded by B/Rᵏ. A monomial estimate M(R/4)ᵏ on the evaluated powers therefore bounds each block by BM/4ᵏ. Every fixed row or column meets each distance at most once. Starting at distance L gives the bound (4/3)BM/4ᴸ. The two rectangular restrictions and the defect share this bound when H ≥ 2L. The full matrices use L = 0.
+
+[uniform_tails](lean/UniformTails.lean) chooses one length threshold for these three bounds in any complex normed algebra. Assume ‖aⁿ‖ ≤ M(R/8)ⁿ for the padded old operator and ‖u−a‖ ≤ R/(8M). The proof bounds ‖aᵏuⁿ‖ by M(R/8)ᵏ(R/4)ⁿ by induction on n. This permits noncommuting perturbations. Taking k = 0 supplies the estimate used above. For the normalization of the paper take R = δ/2. The result controls the sums of block norms, including the products of bounds needed in (4.5), uniformly in the dimension. It requires the prefix and power hypotheses and does not choose the diagonal.
+
 ### The provisional row errors
 
 [RowCorrection](lean/RowCorrection.lean) numbers the moments from zero, so entry n is the coefficient of degree n of the negative old determinant. Entry zero represents the extra moment at −1. Write q = ηβ and r = 2⁻ᵈ. For r < q < 1 the total weighted error is bounded by
@@ -159,7 +167,7 @@ The functional in [Interpolation.realizes](lean/CoupledPowers.lean) is evaluated
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. [OrbitSchedule](lean/OrbitSchedule.lean) supplies the seed, the orbit-coordinate transition and a scheduled run. To obtain the physical construction one must strengthen the stage data to retain the changes of basis and prove the lift to `DualCuts` for every resulting run. This includes the norm and moment bounds in `Cuts`, the transpose and row estimates, and the separation tests for paired vectors.
 
-1. Complete the quantitative matrix construction in §4. Choose the diagonal factors with the prefix bounds and cancellations. Control the high diagonals of C and its inverse and the last-column error after substituting the prolonged operator. Obtain the inverse and endpoint bounds for V(t), prove (4.5) and verify (4.2) in common coordinates. This includes identifying the comparison rows through the truncation order with the transported old row and bounding the remaining comparison tail.
+1. Complete the quantitative matrix construction in §4. Choose the diagonal factors with the prefix bounds and cancellations. Prove the uniform power bound for the padded old cuts at each endpoint and apply uniform_tails to the actual block operators. Obtain the inverse and endpoint bounds for V(t), transfer the two restrictions in (4.5) to the recovery tests and verify (4.2) in common coordinates. This includes identifying the comparison rows through the truncation order with the transported old row and bounding the remaining comparison tail.
 2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
@@ -169,7 +177,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 49-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. The conditional dual-pair theorem still requires the physical construction and lifts.
+The verification note on page 22 summarizes the 52-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. The conditional dual-pair theorem still requires the physical construction and lifts.
 
 ## Audit procedure
 
