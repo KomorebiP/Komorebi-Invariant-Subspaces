@@ -192,6 +192,25 @@ The conclusion of [Link.tests](lean/PhysicalTests.lean) gives a finite family of
 * [FirstRecovery](lean/FirstRecovery.lean) recovers the first observation from indices below Ld. [LastRecovery](lean/LastRecovery.lean) uses the transpose to recover the second from indices at least Ld+d. Each discarded contribution is bounded by v max(1,r), where r and v are the full and restricted bounds. Both v and rv are below the chosen tolerance.
 * [PhysicalTests](lean/PhysicalTests.lean) applies [Interpolation.tests](lean/InterpolatedRows.lean) to those two factorizations. The proof uses the adjusted weights from the same interpolation. A separate use of the choice of d proves preservation of the requested finite list of moments in [SeparationStep](lean/SeparationStep.lean).
 
+## Choosing the errors at successive stages
+
+[Budget.adaptive_run](lean/AdaptiveRun.lean) specializes the physical transition to the choices in §6. Each state stores the current model, the smallest margin seen so far capped at one, a required size for the next cut, a finite family of polynomials and a finite list of powers. The initial cut has at least three coordinates. Each later cut contains at least the first H+1 full blocks of the preceding step. In particular the cut sizes grow at least threefold.
+
+* [PolynomialBudget](lean/PolynomialBudget.lean) starts with the zero polynomial, keeps every old test, and adds the new separating tests and a split polynomial for every ordered pair of old tests. Every member is divisible by X². A single positive tolerance can meet the finitely many polynomial restrictions before the cut is chosen.
+* [PowerBudget](lean/PowerBudget.lean) selects a positive power for each stage. The same exponent makes every admissible old compression and its finite transpose small, for every allowed padding length. The stage tolerance also meets all the scalar restrictions for the powers recorded at earlier stages.
+* [AdaptiveStage](lean/AdaptiveStage.lean) chooses the separation thresholds 1/(n+1) and 4^(n+1) for the transition out of stage n. The separation margin and tests become known at the end of that transition and enter the new state. The stage charge is 4⁻ⁿ times the current capped margin divided by 256.
+* [LaterErrors](lean/LaterErrors.lean) proves that every earlier selected exponent remains active. For the margin μ obtained at level j = n+1, the sum of all subsequent charges is at most 4⁻ʲ μ/128. [Budget.quarter](lean/AdaptiveRun.lean) shows that for each fixed nonnegative matching bound J, the product of J with that tail is at most 2⁻ʲ μ/4 at all sufficiently late levels.
+
+## Operator estimates on bounded sequences
+
+[SequenceGrowth](lean/SequenceGrowth.lean) applies the adaptive tolerances to the operators on bounded sequences with the sup norm.
+
+1. [BoundedModel](lean/BoundedModel.lean) constructs a continuous linear operator acting by the model on every bounded input. The proof bounds a coordinate by taking an admissible compression containing it. [CompressedPowers](lean/CompressedPowers.lean) proves that the cut retains precisely the first m output coordinates of each positive power. It then deduces the norm comparison and applies the selected small power to the full operator.
+2. [RepeatedOperators](lean/RepeatedOperators.lean) proves the norm and power identities for repetition with zero padding. [SignedOperators](lean/SignedOperators.lean) constructs the projections onto positions 0 and H. The signed comparison has the same upper norm bound as the repeated compression, because the positions are disjoint. The two strict operator comparisons in (4.2) now hold in the continuous linear endomorphism algebra.
+3. [Visit.transport and Visit.split](lean/SequenceGrowth.lean) verify ordinary polynomial transport and (6.1) for all the relevant polynomials from the previous family. [Visit.growth and sparse_steps](lean/SequenceGrowth.lean) prove the one-step model norm estimate and the sparse power condition in Schedule.Cuts for the uncompressed sequence models in the sup norm.
+
+The tail calculation controls the chosen allowances. Applying these estimates to the dyadic lifts still requires the second endpoint, the integral pairing and the bounds for the lifted operators and rows.
+
 ## Reading the hypotheses
 
 **Stages.** B and f denote the lifted cut operators and rows on one realization E. A denotes the uncompressed models on a possibly different space. The structure requires Cauchy sequences B and f, agreement of each moment eventually with its cut evaluation, the model series identity, common bounds, sparse powers, entire normalized stages, growing control radii, circle lower bounds and one-step increment estimates. The proof produces T and φ by completeness. The extra moment at N + 1 prevents either factor from vanishing.
@@ -208,7 +227,7 @@ The conclusion of [Link.tests](lean/PhysicalTests.lean) gives a finite family of
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. The physical run retains changes of basis and the single-step estimates. The remaining work includes the following obligations.
 
-1. Choose the successive error budgets using the finite margins and the previously selected polynomials. Prove the sparse power estimates, stability of the tests at later cuts and the quantitative limit estimates required in [Schedule.Cuts](lean/Schedule.lean). The current physical run proves the bounds for individual transitions. It does not supply these cumulative estimates.
+1. Establish the corresponding bounds in the other endpoint orientation and pass from the sequence estimates to the common realization. Prove that the successive differences of the lifted operators and rows meet the chosen allowances. Construct the cut data required in [Schedule.Cuts](lean/Schedule.lean), including the moment comparison and the sparse power estimates.
 2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
@@ -218,7 +237,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 90-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The conditional dual-pair theorem still requires the limit and lift arguments.
+The verification note on page 22 summarizes the 100-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The conditional dual-pair theorem still requires the limit and lift arguments.
 
 ## Audit procedure
 
