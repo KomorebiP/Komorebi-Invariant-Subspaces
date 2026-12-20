@@ -52,3 +52,60 @@ Local constants 327, including 200 theorem constants
 Distinct referenced constants from imports 1525
 Axioms [Quot.sound, Classical.choice, propext]
 All local mathematical declarations replayed and found in the kernel environment.
+
+C. Expanded companion. Compilation record for twelve additional modules.
+The original nine sources have identical SHA-256 digests. Each command below exited 0.
+Commands reconstructed from the compile scripts. Paths abbreviated. Transient dependency read failures were retried.
+Placement.lean 0196baee6ce8b51303a028c9809b114346fba9590a0a44ee7d73ce67ddcb6a07
++ lean -j1 -o <TEMP>/Placement.olean Placement.lean
+Schedule.lean a4ed73c4ac2250ed18894cdb98a3e01b454c39c229e04ecde4325861f3c63fba
++ lean -j1 -o <TEMP>/Schedule.olean Schedule.lean
+Jets.lean 0ac1c7ac0b48d1b17d5a91d632b1cfb9fe48dc58d7b304815128f73bfefe0103
++ lean -j1 -o <TEMP>/Jets.olean Jets.lean
+Divisor.lean a4e2f1058f29c5d5b5f4b941ce92e733315785c6fa86415102cfd715a3dfa992
++ lean -j1 -o <TEMP>/Divisor.olean Divisor.lean
+Scalar.lean 679be97b5984d0452c8ac99f2f20f333cc329e9d46ecf78aa8d0ab7bbeda73b6
++ lean -j1 -o <TEMP>/Scalar.olean Scalar.lean
+Shift.lean 9295d5dbd680fb250d1208310ec0c29118c42831b69a28bf50d5edd70ad55ad3
++ lean -j1 -o <TEMP>/Shift.olean Shift.lean
+Realization.lean 3225a7018b71b78904c580cb82e32db7e616c13b38142be9db8c6f94d71ab49b
++ lean -j1 -o <TEMP>/Realization.olean Realization.lean
+Gauge.lean c8121751168804a5649ae81fa5bf64a914df695d656f813c17c0167564155323
++ lean -j1 -o <TEMP>/Gauge.olean Gauge.lean
+Pairing.lean 1eec98087594fc4431d6ab58863faa38cdef370643f103b26190249af1c74052
++ lean -j1 -o <TEMP>/Pairing.olean Pairing.lean
+Reduction.lean 4aa3bf4a6eccfa7dd1d58dbdd62d65d7ee01170a64c4ebbcf142de4c58bd8141
++ lean -j1 -o <TEMP>/Reduction.olean Reduction.lean
+Descent.lean de128203c7985313ab964ea4224fe878065b464ad580014c05d54b5c85a40c3b
++ lean -j1 -o <TEMP>/Descent.olean Descent.lean
+Endpoint.lean 381044fcaf564b0838400bd91a6a0c4e0b8324e7c145e94fb1ef01a520fc5370
++ lean -j1 -o <TEMP>/Endpoint.olean Endpoint.lean
+
+D. Joint kernel replay of all 21 modules. Exit 0.
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Placement: 86 local declarations
+Schedule: 152 local declarations
+Jets: 49 local declarations
+Divisor: 34 local declarations
+Scalar: 32 local declarations
+Shift: 46 local declarations
+Realization: 24 local declarations
+Gauge: 78 local declarations
+Pairing: 33 local declarations
+Reduction: 64 local declarations
+Descent: 82 local declarations
+Endpoint: 9 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint
+Local constants 1016, including 610 theorem constants
+Distinct referenced constants from imports 2204
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.

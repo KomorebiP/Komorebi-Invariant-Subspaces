@@ -1,6 +1,18 @@
 # What the kernel checked
 
-The highest-level result is [TQ.stage_prescription](lean/Assembly.lean). It starts with a sequence of lifted cuts, integral rows, uncompressed model operators and finite-stage separation estimates. It constructs the limiting operator and functional, identifies the spectrum with algebraic multiplicities, and proves norm cyclicity for each tail. The hypotheses still have to be realized by the construction in the paper.
+The half-line existence theorem is **partially formalized**. The strongest unconditional operator theorem is [TQ.Gauge.prescribe](lean/Gauge.lean). The strongest reduction for the half-line argument is [TQ.Reduction.prescribe](lean/Reduction.lean).
+
+| Result | Inputs | Conclusion |
+|---|---|---|
+| [Scalar.prescribe](lean/Scalar.lean) | Admissible multiplicities, finite moments and shrinking open targets with counts | An entire normalized determinant with the specified zero orders, coefficients and simple level sets |
+| [Gauge.prescribe](lean/Gauge.lean) | The same data, two nonzero rank-one factors on bounded complex sequences, and a countable family of gauges | A single injective quasinilpotent operator with the prescribed perturbed spectrum, geometric and algebraic multiplicities, moments, localized counts, sector infinitude and divergence for every gauge and every positive power |
+| [Reduction.prescribe](lean/Reduction.lean) | A bounded pairing, separating witnesses for the prescribed factors, and a construction of `Models` for the normalized input function | The spectral results on the first space, an adjoint operator on the paired space and weak density of every nonzero orbit tail on both. Full dual representation gives norm density on the corresponding side. |
+
+Throughout, μ(w) is the desired multiplicity at the spectral point w. The scalar determinant G has order μ(w) at 1/w, for w ≠ 0. The admissibility condition requires μ(0) = 0 and only finitely many nonzero entries outside every disk centered at zero. A finite or empty multiset is allowed. The moment list includes c(0), which equals the pairing of the prescribed factors. A further moment of value one prevents degeneracy even when all the specified moments vanish.
+
+The sequence space in the unconditional theorem is `BoundedContinuousFunction ℕ ℂ` with the sup norm and discrete domain. The model is a weighted forward shift followed by an invertible change of variables. Coordinate tails are invariant for the shift and their images are invariant for the resulting operator. This explains why this theorem gives no counterexample to the invariant subspace problem by itself.
+
+The quantifier over compact coupling sets follows the subsequence choice. For each target sequence the same subsequence works for every compact subset of ℂ ∖ {0, 1}. A gauge is positive and nondecreasing on the positive reals. The proof forces arbitrarily large finite subsums on individual shrinking targets. It needs no disjointness of the disks. `Gauge.Cone` covers every nonempty open sector excluding zero and stable under positive real dilation.
 
 [Kernel replay](checks/driver.txt) · [Mathematical self-review](REVIEW.md) · [Manuscript](paper/HalfLinePencils.pdf)
 
@@ -23,14 +35,26 @@ The highest-level result is [TQ.stage_prescription](lean/Assembly.lean). It star
 | Corollary 9.1 | [HalfSpaces](lean/HalfSpaces.lean) · independent_by_rows, cutSpace_properties, spectral_cuts | The hyperinvariant subspaces reflect inclusion. The subspaces and their quotients have explicit linearly independent families. |
 | Corollary 9.1 | Localization · infinite_simple, common_cuts | Shrinking chart regions with positive counts give infinitely many simple points, which yield the power-set family. |
 | §§6–8 | [Assembly](lean/Assembly.lean) · cut_test_limit, Stages.realize, chart_limit, supply_limit, stage_prescription | Construct the limits from sequences, obtain the data for the determinant and the separation test, and transfer initial local estimates to the limiting charts. |
+| §2 and §7 | [Endpoint](lean/Endpoint.lean) · fill, estimate, endpoints, test, split | A nonnegative matrix with row and column sums at most one has a doubly stochastic majorant. Birkhoff's theorem then bounds the matching functional and the parent payoff error for complex finite matrices. |
+| §§3–4 | [Shift](lean/Shift.lean) · decay, summable_row, quasi, orbit, realize | Construct the initial positive weights and summable row. The weighted shift is injective and quasinilpotent and has the exact determinant. |
+| §4 | [Divisor](lean/Divisor.lean) · enumerate, order, realize | Construct the canonical product, with the correct number of copies at each reciprocal zero. |
+| §4 | [Jets](lean/Jets.lean) · seed, series_coeff, moments, forced_moments, from_cuts | The logarithmic Taylor polynomial fixes the moments and the additional coefficient. Later corrections preserve them. |
+| Lemma 5.1 | [Placement](lean/Placement.lean) · step | Given the nonzero correction polynomial and parameters, choose a large degree and construct an injective analytic chart while controlling earlier disks and coefficients. |
+| §§5–6 | [Schedule](lean/Schedule.lean) · construct, Run.supply, polynomial_schedule, Cuts.stages | Interleave the requests, select the charts and derive the stage hypotheses from one-step estimates. The purely polynomial schedule has an explicit construction. |
+| §§4–6 | [Scalar](lean/Scalar.lean) · close_exponents, counts, prescribe | Construct the entire determinant directly from the prescribed scalar data. |
+| §7 | [Descent](lean/Descent.lean) · tree, Estimates.test, slots, scaled_slots | Derive the good-leaf estimate and later-cut bounds from local inequalities and a bound on the sum of the normalized losses. Combine two independent child matchings in one parent. |
+| §§7–8 | [Pairing](lean/Pairing.lean) · finite_match, weak_dense, from_tests, align, Separates.transport | Match finitely many test values exactly. Prove weak density in Lean's WeakBilin topology, transfer to the transpose and preserve separation under paired changes of variables. |
+| §8 | [Realization](lean/Realization.lean) · transport, simple, conclude, prescribe | Conjugate the sequence model to both prescribed factors, including zero pairing. Identify the eigenspaces, multiplicities and localized counts. |
+| Corollaries 1.3 and 9.1 | [Gauge](lean/Gauge.lean) · force, all_powers, prescribe, cuts | Obtain sector divergence, retain all original requests and derive the hyperinvariant family at other nonzero couplings. |
+| §§4–8 | [Reduction](lean/Reduction.lean) · DualCuts.limits, assemble, prescribe | Construct the limits for one dual pair from cut data and give the conditional theorem with prescribed factors. |
 
 ## Reading the hypotheses
 
 **Stages.** B and f denote the lifted cut operators and rows on one realization E. A denotes the uncompressed models on a possibly different space. The structure requires Cauchy sequences B and f, agreement of each moment eventually with its cut evaluation, the model series identity, common bounds, sparse powers, entire normalized stages, growing control radii, circle lower bounds and one-step increment estimates. The proof produces T and φ by completeness. The extra moment at N + 1 prevents either factor from vanishing.
 
-**CutTest.** For a pair in §7 choose a sufficiently large starting level n. The payoff a is the scaled margin 2⁻ⁿ μₙ and J is the rearrangement integral. At height k the root is at M = n + k and leaves represent descents to n. Set b(k) equal to the sum of θⱼ over j greater than n + k. The difference b(k) − b(k+1) is exactly the next cost. The third tree entry is the fraction of good leaves. Root cost can be raised to J since the error multipliers are nonnegative. The error includes polynomial and one-sided approximation. Each maximizing polynomial has a factor z. The root inequality must persist for sufficiently late cuts, as follows from telescoping the same polynomial estimates used in §7. The Lean proof passes the inequality through operator norm convergence. The full-dual hypothesis applies on order-continuous spaces via the associate identification in the paper.
+**CutTest.** For a pair in §7 choose a sufficiently large starting level n. The payoff a is the scaled margin 2⁻ⁿ μₙ and J is the rearrangement integral. At height k the root is at M = n + k and leaves represent descents to n. Set b(k) equal to the sum of θⱼ over j greater than n + k. The difference b(k) − b(k+1) is exactly the next cost. The third tree entry is the fraction of good leaves. Root cost can be raised to J since the error multipliers are nonnegative. The error includes polynomial and one-sided approximation. Each maximizing polynomial has a factor z. The root inequality must persist for sufficiently late cuts, as follows from telescoping the same polynomial estimates used in §7. Descent.Estimates.test derives the later-cut bound by telescoping, and cut_test_limit passes the inequality through operator norm convergence. The full-dual hypothesis applies on order-continuous spaces via the associate identification in the paper.
 
-**StageSupply.** For arbitrary index and size thresholds it supplies a later target region and one stage chart. The size bound reserves room for q logarithms and an additive allowance tending to infinity. The chart gives an analytic injection, a stage logarithm, a disk bound, a target region and the image containment needed for the subsequent corrections. There is no root count in this input. The exponential correction, compact-set uniformity, root count, simplicity and transfer to other realizations are derived.
+**StageSupply.** [Run.supply](lean/Schedule.lean) now constructs this input for each interleaved request. For arbitrary index and size thresholds it supplies a later target region and one stage chart. The size bound reserves room for q logarithms and an additive allowance tending to infinity. The chart gives an analytic injection, a stage logarithm, a disk bound, a target region and the image containment needed for the subsequent corrections. There is no root count in this input. The exponential correction, compact-set uniformity, root count, simplicity and transfer to other realizations are derived.
 
 **Multiplicity.** For L = wI − B, the predicate requires the kernel of Lᵐ to be finite-dimensional with dimension m and to contain the kernel of every power of L. This is the generalized eigenspace definition used by the proofs. The manuscript also relates it to the finite-rank Riesz projection at an isolated pole.
 
@@ -38,12 +62,14 @@ The highest-level result is [TQ.stage_prescription](lean/Assembly.lean). It star
 
 ## Remaining formal obligations
 
-1. Derive the rearrangement and duality estimates, the shift lemma and the full extension of §4. These include the finite coupling, coefficient estimates and compact separation.
-2. Build the common half-line lifts and instantiate Stages, CutTest and the transposed tests. Represent integral-duality density on the non-order-continuous endpoints.
-3. Construct the input zero factor, initial Taylor prescription and the analytic injections of Lemma 5.1. Derive StageSupply for the interleaved requests and formalize the sector and gauge deduction.
-4. Instantiate the similarity formulas using the integral pairing on the common core. Transfer the limiting conclusions through conjugation, including the transpose statement, and combine the realizations in one existential statement over the function-space scale.
+The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. It requires a starting state with the prescribed seed, [Schedule.Extension](lean/Schedule.lean) for the operator models, and a lift to `DualCuts` for every scheduled run starting there. The lift includes the norm and moment estimates in `Cuts`, the transpose and row estimates, and separation tests for the paired vectors.
 
-The existence theorem in the paper is therefore still subject to its written construction. No declaration in Lean asserts that all these inputs exist without hypotheses.
+1. Prove the weighted block shift lemma of §3 in the matching-norm completion, including the triangular inverse on coordinate tails. The initial shift in [Shift](lean/Shift.lean) only supplies the one-block starting model.
+2. Construct the finite coupling and infinite row correction in §4. Prove the uniform endpoint, power, determinant and compact separation estimates for the same extension. [Placement](lean/Placement.lean) handles the analytic choice of the degree once the allowed polynomial update and parameters are available.
+3. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
+4. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
+
+The paper's verification paragraph describes the original nine-module companion. This guide records the expanded companion for the same PDF and LaTeX source.
 
 ## Audit procedure
 

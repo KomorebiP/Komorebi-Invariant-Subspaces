@@ -6,7 +6,7 @@ Reviewed source SHA-256 45289b91c512fccaf5e3b171a79559ed32413cb1b738257e01f3c9b1
 
 ## Assessment
 
-The claim is simultaneous realization for each admissible multiset, finite moment list and given integral rank-one map with both factors in the intersection of the two endpoints. My self-review verdict for the manuscript is **proved as written**. This covers Theorems 1.1 and 1.2, Lemma 8.1 and Corollaries 1.3 and 9.1. The main outstanding formal verification step is to build the models and realize the simultaneous endpoint, chart and separation estimates inside Lean. See [FORMALIZATION.md](FORMALIZATION.md).
+The claim is simultaneous realization for each admissible multiset, finite moment list and given integral rank-one map with both factors in the intersection of the two endpoints. My self-review verdict for the manuscript is **proved as written**. This covers Theorems 1.1 and 1.2, Lemma 8.1 and Corollaries 1.3 and 9.1. The remaining formal work centers on the coupled model extension and its common half-line lifts, including the integral separation estimates. See [FORMALIZATION.md](FORMALIZATION.md).
 
 The original [question](https://arxiv.org/pdf/1805.03277v2#page=10) concerns a single nonzero rank-one perturbation that preserves quasinilpotence. [Kmita and Lizama](https://hexagonmath.org/pdf/2612.03694#page=2) had already answered that question negatively on Hilbert space. Their Theorem A also includes finite spectral moments, spectral multiplicities and divergence of simple-eigenvalue power sums at the other nonzero couplings. Their §8 considers gauges as well. I make no priority claim for those assertions. The present proof addresses the common operator on a whole function-space scale, prescribed local counts along subsequences, and common hyperinvariant spaces.
 
@@ -43,6 +43,10 @@ I proofread the new AMS manuscript, including the displayed equations, reference
 In the 18-page revision I clarified the finite changes of weights, specified the integer choice in the multiplier construction, made the smallness condition on ηβ explicit and added a direct proof of the generalized eigenspace formula. These are mathematical edits separate from the prose and typography pass. I checked the new argument against the scalar resolvent identity, including the sign and the simple-root boundary case. I found no additional unresolved local notation or cross-reference issues.
 
 The final PDF was built with Tectonic and cached packages. All 18 pages were rendered for inspection. The final log showed no unresolved references or overfull or underfull boxes. The PDF contains 11 bookmarks and 72 links. Internal page destinations were checked. That check does not establish future availability of external URLs.
+
+## Expanded Lean verification
+
+The paper and its source retain the hashes above. The newer Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
 
 ## Source and review limits
 

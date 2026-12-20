@@ -12,6 +12,14 @@ Theorem 1.2 lets one request large numbers of simple eigenvalues inside tiny dis
 
 [Tcaciuc's Question 2](https://arxiv.org/pdf/1805.03277v2#page=10) already has a negative answer in [Kmita and Lizama, Theorem A](https://hexagonmath.org/pdf/2612.03694#page=2). The focus here is simultaneous realization, localized counts and the resulting common spaces. No priority or external review is claimed. This draft has not been submitted to a journal.
 
+## Formalization status
+
+**The full half-line construction remains open in Lean.** The [formalization guide](FORMALIZATION.md) distinguishes three results.
+
+- [Scalar.prescribe](lean/Scalar.lean) constructs the determinant from an admissible multiset, a finite moment list and countably many shrinking targets.
+- [Gauge.prescribe](lean/Gauge.lean) realizes the spectral prescription for arbitrary nonzero rank-one factors on bounded complex sequences. It includes every open sector and the divergence statements. This operator has invariant coordinate tails up to similarity.
+- [Reduction.prescribe](lean/Reduction.lean) derives the spectral conclusions, weak tail density and transpose result on a dual pair **assuming the model construction and lift estimates**. Full dual representation yields norm density. The remaining construction has to work on the entire scale.
+
 ## Reproducing the checks
 
 With the Lean toolchain manager, Git, Python 3 and network access for dependencies, run these commands from the directory containing this file.
@@ -19,11 +27,9 @@ With the Lean toolchain manager, Git, Python 3 and network access for dependenci
     lake exe cache get
     lake env python verify.py
 
-The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all nine mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
+The Lean toolchain is pinned to 4.34.1 and mathlib to d13f23b723b8a846827a245b89c10fc7d3f11612. The driver compiles all 21 mathematical sources serially into a fresh directory. It then runs a single kernel replay on the entire local dependency graph. The bundled log identifies the source bytes and version used. The checks used pinned cached dependencies on Windows. A new installation may take time and substantial memory to fetch and load mathlib. The package contains no precompiled proofs.
 
-Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The runner loads mathlib once and checks that no local declaration is already present. Part A records the clean build and replay of the first eight modules. For Part B I preserved that build, verified each copied file by SHA-256, compiled the new [similarity proof](lean/Similarity.lean) and replayed all nine modules together. Counts include generated declarations. Local paths are abbreviated.
-
-The most general assembly theorem is [TQ.stage_prescription](lean/Assembly.lean). It constructs a limiting operator and functional from stage data, proves the spectral prescription with algebraic multiplicities and proves cyclicity under the specified pairing tests. Formalization of the entire simultaneous existence argument remains partial. See [the exact interface](FORMALIZATION.md).
+Read the [compiler and kernel log](checks/driver.txt) and the [production checks](checks/production.txt). The expanded audit replayed 1,016 local declarations, including 610 theorem constants. These counts include compiler-generated declarations. The log preserves the original nine-module build record and adds the twelve new source hashes, their compilation record and the joint replay. The only axioms reached were propext, Classical.choice and Quot.sound.
 
 To regenerate the PDF with Tectonic, run the following command. The source uses the standard amsart class with its bibliography included.
 
@@ -35,6 +41,6 @@ The SHA-256 manifest describes the distributed files before any rebuild. Rebuild
 
 ## Provenance
 
-The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. This edition adds the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and four further Lean modules.
+The manuscript expands the working note Tcaciuc-Q2 of the same date. Its original source SHA-256 was 33e7530a0e4774870a192f16a9d7524d437e287ed6f6ae7cce7102184cca8130. The earlier note and the intermediate 17-page edition have been preserved separately. This edition adds the full generalized eigenspace argument in Lemma 8.1, two explicit changes of variables for the prescribed factors and the original nine-module Lean companion. The current 21-module companion extends that verification without altering the manuscript.
 
 The Lean companion adapts rank-one and complex-analysis arguments from Komorebi P., Circle, Moments, Series and Roots, and the closed-quotient argument from KomorebiLp.Limit. KernelAudit.lean uses Lean.Replay and was adapted from the earlier distinct-eigenvalues project. Compiling these files does not import the other Komorebi projects. AI assistance is disclosed in the manuscript.
