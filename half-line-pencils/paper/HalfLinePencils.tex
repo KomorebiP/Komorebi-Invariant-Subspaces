@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 117-module Lean development constructs the scalar determinant
+The accompanying 131-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1471,12 +1471,10 @@ the generalized eigenspace calculation in Lemma~\ref{chain},
 the rank-one changes of variables in \S8 and the subspace argument
 in Corollary~\ref{cuts}.
 
-The Lean proof of Lemma~\ref{shift} realizes the matching completion
-by finite tests. It proves the cubic estimate for the shift weights
-and uses a vanishing functional in place of triangular inversion.
-For~\eqref{sep}, Lean verifies both triangular factorizations for
-the new model. It uses the tail bounds in~\eqref{tails} to recover
-coordinates and produces a finite family of contractive monomials
+For Lemma~\ref{shift}, Lean verifies the matching completion by finite
+tests and proves the cubic weight estimate. For~\eqref{sep} it uses
+both triangular factorizations and the tail bounds in~\eqref{tails}
+to recover coordinates and obtain finitely many contractive monomials
 with a common positive margin.
 
 For \S4, Lean chooses the diagonal entries and proves the block
@@ -1484,19 +1482,19 @@ bounds in~\eqref{tails} for the prolongation and its transpose.
 It verifies~\eqref{coordinate}, constructs $V(t)^{-1}$ and controls
 both changes of basis uniformly in the block size. In sequence
 coordinates it proves all three estimates in~\eqref{est} and the
-admissibility of the new cuts. The iteration of these models
-preserves the prescribed moments and supplies the charts of \S5.
-Lean verifies the successive tolerances in \S6 and bounds their
-tails. On bounded sequences it proves the sparse power estimates
+admissibility of the new cuts. The iteration preserves the moments
+and supplies the charts of \S5. Lean bounds the error tails in \S6.
+On bounded sequences it proves the sparse power estimates
 and the splitting estimate~\eqref{split} in the sup operator norm.
-For the dyadic cuts Lean verifies the common starting function,
-the integral transpose identity and exact moment matching at late cuts.
-The row densities converge uniformly and in $L^1$ to a nonzero function.
+On $L^1(0,\infty)$ the repeated cuts and their transposes converge
+in operator norm to quasinilpotent operators. Lean verifies the
+prescribed spectrum, multiplicities, moments, local counts and gauge
+conclusions for fixed nonzero rank-one factors on this space.
 
 The simultaneous construction on the half-line remains partially
-formalized. The operator norm estimates on the function spaces,
-the rearrangement bounds and separation argument in \S\S6--7,
-and compatibility across the scale remain to be verified. The
+formalized. Injectivity and cyclicity on $L^1$, the $L^\infty$ realization,
+the separation argument in \S7 and compatibility across the scale
+remain to be verified. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{\mbox{Lean companion}}
 lists the precise dependencies. We used AI assistance in developing the arguments,
 editing the manuscript and preparing the formal proofs. The review

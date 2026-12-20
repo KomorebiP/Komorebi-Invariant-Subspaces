@@ -1,12 +1,14 @@
 # What the kernel checked
 
-The half-line existence theorem is **partially formalized**. The strongest unconditional operator theorem is [TQ.Gauge.prescribe](lean/Gauge.lean). The strongest reduction for the half-line argument is [TQ.Reduction.prescribe](lean/Reduction.lean).
+The half-line existence theorem is **partially formalized**. The unconditional [spectral theorem on L¹](lean/HalfLineSpectrum.lean) and [bounded sequence theorem](lean/Gauge.lean) are distinct. The reduction for the simultaneous construction is [TQ.Reduction.prescribe](lean/Reduction.lean).
 
 | Result | Inputs | Conclusion |
 |---|---|---|
+| [Cells.prescribe_one](lean/HalfLineSpectrum.lean) | Fixed nonzero factors on L¹(0,∞), admissible multiplicities, compatible moments, requests and gauges | A quasinilpotent operator on L¹ with the full perturbed spectrum, multiplicities, prescribed moments, localized counts and gauge conclusions |
 | [Scalar.prescribe](lean/Scalar.lean) | Admissible multiplicities, finite moments and shrinking open targets with counts | An entire normalized determinant with the specified zero orders, coefficients and simple level sets |
 | [Gauge.prescribe](lean/Gauge.lean) | The same data, two nonzero rank-one factors on bounded complex sequences, and a countable family of gauges | A single injective quasinilpotent operator with the prescribed perturbed spectrum, geometric and algebraic multiplicities, moments, localized counts, sector infinitude and divergence for every gauge and every positive power |
 | [Cells.integral_run](lean/IntegralRun.lean) | A normalized entire function, requests and prescribed moments | Common finite maps and initial function on the half-line, eventual integral moment matching and a bounded nonzero integrable limit density |
+| [Cells.limits_on_steps](lean/StepLimits.lean) | The run above and a dyadic step input | Both repeated actions converge uniformly and in L¹ with explicit geometric bounds |
 | [Reduction.prescribe](lean/Reduction.lean) | A bounded pairing, separating witnesses for the prescribed factors, and a construction of `Models` for the normalized input function | The spectral results on the first space, an adjoint operator on the paired space and weak density of every nonzero orbit tail on both. Full dual representation gives norm density on the corresponding side. |
 
 Throughout, μ(w) is the desired multiplicity at the spectral point w. The scalar determinant G has order μ(w) at 1/w, for w ≠ 0. The admissibility condition requires μ(0) = 0 and only finitely many nonzero entries outside every disk centered at zero. A finite or empty multiset is allowed. The moment list includes c(0), which equals the pairing of the prescribed factors. A further moment of value one prevents degeneracy even when all the specified moments vanish.
@@ -231,6 +233,33 @@ The tail calculation controls the chosen allowances. The finite integral pairing
 
 The maps here act on measurable representatives with the indicated integrability hypotheses. Bounds in each fully symmetric norm and the passage to the common limiting operator still require proof.
 
+## Repeated lifts on dyadic step functions
+
+[CutRefinement](lean/CutRefinement.lean) distinguishes the cell-average map at a fixed level from the action of the repeated matrices on finer step spaces. Suppose f belongs to level m and the matrix comes from level n ≤ m. Repeat and pad the matrix to level m and apply it to the coordinates of f. The result is unchanged as a function when evaluated at any finer level. This proves that the action on the union of step spaces is well defined. It preserves that union. The iterates on the common starting vector still give exact integral moment matching at every sufficiently late level.
+
+[StepLimits](lean/StepLimits.lean) proves the transpose identity for the repeated actions at each stage on any two dyadic step functions. The cut at the next level consists of whole blocks. This matters when a repeated matrix is transposed. The comparison with the repeated old matrix therefore holds in both orientations. For either action, the L¹ norm of the increment is bounded by the charge times the L¹ norm of the input. The analogous estimate holds pointwise with any uniform bound on the input.
+
+For each dyadic step function f bounded by M, both actions converge uniformly and in L¹. At stage n either limit has uniform error at most 2·2⁻ⁿ M and L¹ error at most 2·2⁻ⁿ ‖f‖₁. These estimates apply on the union of the step spaces. The next step extends them by density.
+
+## Spectral prescription on the Lebesgue half-line
+
+[Cells.prescribe_one](lean/HalfLineSpectrum.lean) takes any nonzero vector x and nonzero continuous linear functional φ on complex L¹(0,∞), admissible multiplicities μ, a list c(0), …, c(K) with c(0) = φ(x), localized requests and a countable family of gauges. Its hypotheses contain no lift, separation or existence assumption. The output is a bounded operator A on this L¹ space such that
+
+* A has spectral radius zero. Zero stays in the spectrum at every complex coupling.
+* At coupling one, the spectrum consists of zero and exactly the points where μ is nonzero. At those nonzero points the algebraic multiplicity is μ and the eigenspace is one-dimensional.
+* The prescribed moments φ(Aᵏx) equal c(k) through K, and the next moment equals one.
+* The localized counts and the sector and gauge conclusions hold for the same operator.
+
+The space in Lean is Lp ℂ 1 for Lebesgue measure restricted to [0,∞). The value at zero has no effect on its equivalence classes. The proof uses the following steps.
+
+1. [StepDensity](lean/StepDensity.lean) constructs the submodule of dyadic functions and identifies its integral norm with the norm in L¹. [DenseRange](lean/DenseRange.lean) first approximates an integrable function by a continuous function of compact support. Sampling at left endpoints then gives arbitrarily close dyadic approximations by uniform continuity and exhaustion.
+2. [StepOperators](lean/StepOperators.lean) proves linearity and extends each repeated action to L¹. The norm is controlled by the sup operator norm of the transposed matrix. [LebesgueLimits](lean/LebesgueLimits.lean) proves convergence in operator norm for both sequences.
+3. [LiftPowers](lean/LiftPowers.lean) verifies the power identities on every refinement using the whole-block property. [SharpGaps](lean/SharpGaps.lean) retains the smaller tolerance ξ of the selected transition. [SparseLifts](lean/SparseLifts.lean) then gives a single sequence of exponents for the model and both lifted actions. Both L¹ limits are quasinilpotent.
+4. [LebesgueRows](lean/LebesgueRows.lean) constructs the integral functionals and proves operator norm convergence. [LebesgueStages](lean/LebesgueStages.lean) supplies every field of Stages for the common starting function. [HalfLineScalar](lean/HalfLineScalar.lean) realizes the analytic prescription on L¹ with the indicator of [0,1) and the constructed density.
+5. [SpectrumAtZero](lean/SpectrumAtZero.lean) transports the moments and determinant through an invertible similarity. A second argument shows that zero is spectral at coupling two by the simple eigenvalues approaching zero. If zero were in the resolvent at any coupling s, the rank-one test relative to that operator would force both −s and 2−s times the same scalar to equal one. [HalfLineSpectrum](lean/HalfLineSpectrum.lean) uses this argument for the fixed factors. It does not assume that the base operator is injective.
+
+The spectral proof leaves injectivity and cyclicity on L¹ open. In particular it gives no proof of absence of invariant subspaces. The final change of variables acts on L¹ and has yet to be made compatible across the full scale.
+
 ## Reading the hypotheses
 
 **Stages.** B and f denote the lifted cut operators and rows on one realization E. A denotes the uncompressed models on a possibly different space. The structure requires Cauchy sequences B and f, agreement of each moment eventually with its cut evaluation, the model series identity, common bounds, sparse powers, entire normalized stages, growing control radii, circle lower bounds and one-step increment estimates. The proof produces T and φ by completeness. The extra moment at N + 1 prevents either factor from vanishing.
@@ -247,8 +276,8 @@ The maps here act on measurable representatives with the indicated integrability
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. The physical run retains changes of basis and the single-step estimates. The remaining work includes the following obligations.
 
-1. Establish the corresponding bounds in the other endpoint orientation and pass from the sequence estimates to the common realization. Prove that the successive differences of the lifted operators and rows meet the chosen allowances. Transfer [the moment comparison](lean/MomentMatching.lean) and the sparse power estimates from the sequence operators to the data required in [Schedule.Cuts](lean/Schedule.lean).
-2. Pass from the cell-average formulas on representatives to bounded operators on the target spaces. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
+1. Construct the L∞ actions from the two verified L¹ actions by duality. Verify agreement on the intersection and transfer products, polynomial estimates and powers in both orientations. Prove that the successive differences of the lifted operators and rows meet the chosen allowances. Transfer [the moment comparison](lean/MomentMatching.lean) and the sparse power estimates from the sequence operators to the data required in [Schedule.Cuts](lean/Schedule.lean).
+2. Verify the required bounds on each fully symmetric space. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
 ## How the finite estimates fit together
@@ -257,7 +286,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 117-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The dual-pair theorem still requires norm estimates, separation and compatibility of the operator limits.
+The verification note on page 22 summarizes the 131-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The dual-pair theorem still requires norm estimates, separation and compatibility of the operator limits.
 
 ## Audit procedure
 

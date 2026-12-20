@@ -2,7 +2,7 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 47b7141d5575a0e45a9cb96330de7d11f4ee597637c9827a5f454108886cf557. PDF SHA-256 59861b50cf680e5911fc89c9c28eed21feeeff414232cc2d755ab7c9891e5b36.
+Current source SHA-256 16e92c9ba8ba598f0782146a3ea20fd6dd7fd89e644330382e999a1cbcf89ed6. PDF SHA-256 06aaeeebabe51a3f8906ff0fe20172082a77e496569bbc6ebeef25cb35940546.
 
 First illustrated source SHA-256 c90f66bd5dca61af376e2f4de4e17fe8cc9cfc946fc0e4824bb971738c8f9864. PDF SHA-256 bc20a5a6694baeb1e1bf1bdccf6981d60d88a317e04b210a3665c297de450fd5.
 
@@ -56,9 +56,9 @@ The first illustrated PDF was built with Tectonic and cached packages. The final
 
 The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
 
-## Audit of the 117-module companion
+## Audit of the 131-module companion
 
-I checked the correspondence with §§3–5 of the illustrated paper. I retained all 100 previously checked mathematical sources, compiled seventeen additions and replayed all 117 together. The joint audit reports 3,643 local declarations, including 2,629 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed. The dyadic enumeration also required an explicit natural number recursor to eliminate an unsafe auxiliary declaration. I rebuilt the dependent files and ran the same checks again.
+I checked the correspondence with §§3–5 of the illustrated paper. I retained all 117 previously checked mathematical sources, compiled fourteen additions and replayed all 131 together. The joint audit reports 3,900 local declarations, including 2,853 theorem constants. These counts include generated declarations. In the 49-module development an initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed. The dyadic enumeration also required an explicit natural number recursor to eliminate an unsafe auxiliary declaration. I rebuilt the dependent files and ran the same checks again.
 
 | Obligation | Self-review result |
 |---|---|
@@ -84,6 +84,10 @@ I checked the correspondence with §§3–5 of the illustrated paper. I retained
 | Half-open cells | Passed for the enumeration, refinement, exhaustion and copying identities. Points on a shared endpoint belong to the cell on the right. |
 | Row limit | Passed for the same representative in L¹ and uniformly. The extra moment gives a strictly positive lower bound on the integral of its norm. |
 | Cell averages | Passed for the iterates on the common starting vector, eventual integral moments and the finite transpose identity. |
+| Repeated lifts | The action on a dyadic step function stabilizes at every common finer level. Iterated actions give the same moments on the starting function. |
+| Limits of step actions | Both orientations satisfy the two endpoint bounds for each increment on step inputs. The integral transpose identity holds at every stage on these inputs. |
+| Extension to L¹ | Passed. The repeated actions are linear, extend by density and converge in operator norm. A common sparse power estimate gives spectral radius zero for both limits. |
+| Fixed factors on L¹ | Passed for SpectrumData and the gauges. The point zero is handled by two resolvent equations. The prescribed factors need not have nonzero pairing. |
 | Stability of separation | Incomplete. Control of the losses under all later dyadic lifts is still needed. |
 | Simultaneous theorem | Incomplete. The construction and scale-compatible lifts for Reduction.Models are still missing. |
 
