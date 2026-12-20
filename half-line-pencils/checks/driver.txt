@@ -168,3 +168,89 @@ Local constants 1610, including 1052 theorem constants
 Distinct referenced constants from imports 2557
 Axioms [Quot.sound, Classical.choice, propext]
 All local mathematical declarations replayed and found in the kernel environment.
+
+D. Twelve further modules. Each final compilation command exited 0.
+The original recursive implementation of col generated an unsafe auxiliary. The first joint replay rejected it.
+The replacement uses Nat.rec. The affected files were recompiled before the successful joint replay below.
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+GradedJets.lean 7a93fca98911135802648c83bfe8c0eed456c0dfe3b2a983aab68358ce8bc576
++ lean -j1 -o <TEMP>/GradedJets.olean GradedJets.lean
+ReciprocalProduct.lean 4f83e1f8b5677f00ef52c097560069fba130c421bce62eb05b9fa269fdec7fc3
++ lean -j1 -o <TEMP>/ReciprocalProduct.olean ReciprocalProduct.lean
+LogUpdate.lean ef35504c3cecafff2129c6401ec4568fe83786551fb149656e7cc9b19b5a9a1c
++ lean -j1 -o <TEMP>/LogUpdate.olean LogUpdate.lean
+Prolongation.lean 30718dca6e084083fff31e890cfe4a4f8ce2f3930304e5c03c5b156e76188d8c
++ lean -j1 -o <TEMP>/Prolongation.olean Prolongation.lean
+InterpolatedRows.lean a1ff57f261d8fb75bb2b5096723847a4f58963f0ecd8d497d3951a90b07fb688
++ lean -j1 -o <TEMP>/InterpolatedRows.olean InterpolatedRows.lean
+CoupledPowers.lean e0a0968a663094428c4dc2511e9b0ab0ecfda64b302395d4db74f97f9ef59b49
++ lean -j1 -o <TEMP>/CoupledPowers.olean CoupledPowers.lean
+CutEstimates.lean 8cfdb3d54cb229a1008d17718a2e6102f78fac71a035b90cce50dfcb6b453cb4
++ lean -j1 -o <TEMP>/CutEstimates.olean CutEstimates.lean
+CutLimit.lean 538ea77fab242aa83e0276f658da7878e3667ca9144442af0b3d646ead14b983
++ lean -j1 -o <TEMP>/CutLimit.olean CutLimit.lean
+InterpolationStep.lean ae0015a13576d40ad9b8fc308c9620b9fa548b0635881ac2fcf9422adc6aa027
++ lean -j1 -o <TEMP>/InterpolationStep.olean InterpolationStep.lean
+FirstCoupling.lean e27f19099ccad2048031e461d32230e6f88cad86d8e055a23d327f4f72212c53
++ lean -j1 -o <TEMP>/FirstCoupling.olean FirstCoupling.lean
+KrylovCoupling.lean ec5eeb9701d899ee144076ae9a7984bea96c004d737921ff93e9c5045d850a8c
++ lean -j1 -o <TEMP>/KrylovCoupling.olean KrylovCoupling.lean
+OrbitSchedule.lean 06415770d2cfeb72124992146996e3745e72ca939a765f17ced894e7bb949886
++ lean -j1 -o <TEMP>/OrbitSchedule.olean OrbitSchedule.lean
+
+E. Joint kernel replay of all 49 modules. Exit 0.
++ lean -j1 KernelAudit.lean
+Resolvent: 25 local declarations
+Spectral: 41 local declarations
+Branches: 56 local declarations
+Pencil: 11 local declarations
+HalfSpaces: 7 local declarations
+Multiplicity: 31 local declarations
+Localization: 44 local declarations
+Assembly: 100 local declarations
+Similarity: 12 local declarations
+Placement: 86 local declarations
+Schedule: 152 local declarations
+Jets: 49 local declarations
+Divisor: 34 local declarations
+Scalar: 32 local declarations
+Shift: 46 local declarations
+Realization: 24 local declarations
+Gauge: 78 local declarations
+Pairing: 33 local declarations
+Reduction: 64 local declarations
+Descent: 82 local declarations
+Endpoint: 9 local declarations
+Separation: 43 local declarations
+Splitting: 38 local declarations
+TailWeights: 15 local declarations
+Orbit: 37 local declarations
+BlockRatio: 65 local declarations
+MatchingSpace: 67 local declarations
+BlockAction: 17 local declarations
+ShiftCyclic: 20 local declarations
+MatchingEndpoint: 28 local declarations
+PowerTests: 26 local declarations
+ChartTests: 37 local declarations
+ConjugatedPowers: 43 local declarations
+NormalizedTests: 14 local declarations
+FlagRecovery: 37 local declarations
+RowCorrection: 67 local declarations
+ProvisionalRows: 40 local declarations
+GradedJets: 34 local declarations
+ReciprocalProduct: 42 local declarations
+LogUpdate: 26 local declarations
+Prolongation: 132 local declarations
+InterpolatedRows: 48 local declarations
+CoupledPowers: 51 local declarations
+CutEstimates: 64 local declarations
+CutLimit: 24 local declarations
+InterpolationStep: 56 local declarations
+FirstCoupling: 51 local declarations
+KrylovCoupling: 82 local declarations
+OrbitSchedule: 97 local declarations
+Module Resolvent, Spectral, Branches, Pencil, HalfSpaces, Multiplicity, Localization, Assembly, Similarity, Placement, Schedule, Jets, Divisor, Scalar, Shift, Realization, Gauge, Pairing, Reduction, Descent, Endpoint, Separation, Splitting, TailWeights, Orbit, BlockRatio, MatchingSpace, BlockAction, ShiftCyclic, MatchingEndpoint, PowerTests, ChartTests, ConjugatedPowers, NormalizedTests, FlagRecovery, RowCorrection, ProvisionalRows, GradedJets, ReciprocalProduct, LogUpdate, Prolongation, InterpolatedRows, CoupledPowers, CutEstimates, CutLimit, InterpolationStep, FirstCoupling, KrylovCoupling, OrbitSchedule
+Local constants 2317, including 1570 theorem constants
+Distinct referenced constants from imports 2764
+Axioms [Quot.sound, Classical.choice, propext]
+All local mathematical declarations replayed and found in the kernel environment.

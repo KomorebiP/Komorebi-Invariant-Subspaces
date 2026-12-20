@@ -2,7 +2,7 @@
 
 19 December 2026 · HalfLinePencils · TQ2–03 · Illustrated edition
 
-Current source SHA-256 394f594d5cb902690e35a7df42aa3bfa6cc6dc60ab5ba246a1549f80f2569cc9. PDF SHA-256 853a9bc8b631ced3698345b06e2f055bc7d446ecf98a69d3c40fb66622c215b8.
+Current source SHA-256 fbf1802abb120181064a61ce3c0b73e535a74f379c2f5686706bab6cd51fc6aa. PDF SHA-256 b6e837d7636bf71eb337f5163c52ca16d67948dd47d5aab8726a65a4f92ca125.
 
 First illustrated source SHA-256 c90f66bd5dca61af376e2f4de4e17fe8cc9cfc946fc0e4824bb971738c8f9864. PDF SHA-256 bc20a5a6694baeb1e1bf1bdccf6981d60d88a317e04b210a3665c297de450fd5.
 
@@ -56,9 +56,9 @@ The first illustrated PDF was built with Tectonic and cached packages. The final
 
 The first illustrated edition preserved the 24 Lean modules and their replay log. The expanded Lean development constructs the scalar function and realizes the spectral and gauge conclusions for a weighted shift up to similarity on bounded sequences. That model has invariant subspaces. For a general dual pair, the proof of weak density and transpose density depends on the cut estimates. The [formalization guide](FORMALIZATION.md) identifies the missing construction for the half-line. The kernel replay checks the Lean statements with their stated hypotheses. The earlier assessment of the written proof remains a self-review.
 
-## Audit of the 37-module companion
+## Audit of the 49-module companion
 
-I checked the correspondence with Lemma 3.1 and the separation and row estimates in Lemma 4.1. I rebuilt the preceding 34 modules from the downloaded archive. They remain unchanged. After compiling the three additions I replayed all 37 modules in the kernel. The replay reports 1,610 local declarations, including 1,052 theorem constants, and the same three imported axioms. These counts include generated declarations.
+I checked the correspondence with §§3–5 of the illustrated paper. I retained all 37 previously checked mathematical sources, compiled twelve additions and replayed all 49 together. The joint audit reports 2,317 local declarations, including 1,570 theorem constants. These counts include generated declarations. An initial replay rejected a compiler-generated unsafe helper for the finite column recursion. I replaced that definition with primitive recursion on the natural numbers and recompiled the dependent modules. The same replay and axiom checks then passed.
 
 | Obligation | Self-review result |
 |---|---|
@@ -68,7 +68,11 @@ I checked the correspondence with Lemma 3.1 and the separation and row estimates
 | Recovery of the two blocks | The discarded part of the row gives the exact residual. The back block uses the transpose of the inverse, with indices at least one full block beyond the front cut. |
 | Provisional error | The extra moment is indexed at zero. The diagonal contribution starts only when i+k reaches d. The proof chooses η before d. It uses the uniform coefficient bound and the row estimate. The coefficient bound follows from the analytic hypotheses on the logarithm and its truncated coefficient functions. |
 | Final weights | For fixed d the new Taylor series and the coordinate bound imply the decay needed for replacement. The weighted rows agree exactly. |
-| Realization in Lemma 4.1 | Conditional. The actual matrices, coefficient identities and required estimates remain to be constructed and verified. |
+| Coefficient extraction | Passed. The negative determinant has coefficient −1 at index zero. The summation uses the actual Taylor coefficients after reciprocal substitution. The support proof includes z = 0 and preserves degrees n with n+a < d. |
+| Finite matrix identities | Passed. The last-column formula is for the normalized matrix. The constant slice uses H = D−1. The sign in the defect is A−W. |
+| Prolongation | Passed under the old cut hypotheses. The argument covers m = 1 and d = m+1. The comparison with the old row is uniform in all larger block sizes. |
+| Orbit iteration | Passed. Each transition records the new weights, row and exponent. The case of identically zero prescribed moments still includes the nonzero extra moment. |
+| Physical realization in Lemma 4.1 | Incomplete. The algebraic change of block coordinates in the moment identity does not give uniform bounds after substitution. The diagonal choice and estimates (4.2) and (4.5) remain. |
 | Simultaneous theorem | Incomplete. The construction and scale-compatible lifts for Reduction.Models are still missing. |
 
 The current PDF updates only the verification text on page 22. I checked that the other 21 rendered pages match the preceding illustrated edition pixel for pixel, and inspected the new closing page. I did not change the proofs or the figures. This is a self-review.

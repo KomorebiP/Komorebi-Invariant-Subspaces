@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 37-module Lean development constructs the scalar determinant
+The accompanying 49-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1477,18 +1477,22 @@ and uses a vanishing functional in place of triangular inversion.
 For~\eqref{sep}, Lean derives finite coordinate recovery from
 triangular factorizations and the two tail bounds in~\eqref{tails}.
 It then produces a finite family of contractive monomials with a
-common positive margin. The proof of summability for the provisional
-row errors uses the coefficient bound, the product bound
-and~\eqref{coordinate}. It fixes $\eta$ before taking $d$ large.
-For fixed $d$, the Taylor series of the new determinant and the
-coordinate bound suffice for the final weight replacement.
+common positive margin.
+
+For \S4, Lean constructs the finite polynomial matrices and proves
+the last-column identity. It verifies the coordinate bound~\eqref{coordinate},
+the logarithmic update, the moment convolution and the corrected
+rows on the coupled orbit. In orbit coordinates we can iterate
+these steps, preserving the prescribed moments and arranging the
+charts of \S5.
 
 The simultaneous construction on the half-line remains partially
-formalized. We still need to construct the coupled matrices in
-\S4, verify the estimates used above and identify the corrected
-rows with the prescribed moments. The dyadic lifts, integral
-estimates of \S\S6--7 and compatibility across the scale also
-remain to be verified in Lean. The
+formalized. To compare successive models in common coordinates,
+we still need the quantitative choice of the diagonal entries, the
+bounds in~\eqref{tails} and the estimates in~\eqref{est} after the
+change of basis. The dyadic lifts, integral estimates of \S\S6--7
+and compatibility across the scale also remain to be verified in
+Lean. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{companion guide and source files}
 list the precise dependencies. We used AI assistance in developing the arguments,
 editing the manuscript and preparing the formal proofs. The review
