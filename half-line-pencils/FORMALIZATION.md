@@ -6,6 +6,7 @@ The half-line existence theorem is **partially formalized**. The strongest uncon
 |---|---|---|
 | [Scalar.prescribe](lean/Scalar.lean) | Admissible multiplicities, finite moments and shrinking open targets with counts | An entire normalized determinant with the specified zero orders, coefficients and simple level sets |
 | [Gauge.prescribe](lean/Gauge.lean) | The same data, two nonzero rank-one factors on bounded complex sequences, and a countable family of gauges | A single injective quasinilpotent operator with the prescribed perturbed spectrum, geometric and algebraic multiplicities, moments, localized counts, sector infinitude and divergence for every gauge and every positive power |
+| [Cells.integral_run](lean/IntegralRun.lean) | A normalized entire function, requests and prescribed moments | Common finite maps and initial function on the half-line, eventual integral moment matching and a bounded nonzero integrable limit density |
 | [Reduction.prescribe](lean/Reduction.lean) | A bounded pairing, separating witnesses for the prescribed factors, and a construction of `Models` for the normalized input function | The spectral results on the first space, an adjoint operator on the paired space and weak density of every nonzero orbit tail on both. Full dual representation gives norm density on the corresponding side. |
 
 Throughout, μ(w) is the desired multiplicity at the spectral point w. The scalar determinant G has order μ(w) at 1/w, for w ≠ 0. The admissibility condition requires μ(0) = 0 and only finitely many nonzero entries outside every disk centered at zero. A finite or empty multiset is allowed. The moment list includes c(0), which equals the pairing of the prescribed factors. A further moment of value one prevents degeneracy even when all the specified moments vanish.
@@ -209,7 +210,26 @@ The conclusion of [Link.tests](lean/PhysicalTests.lean) gives a finite family of
 2. [RepeatedOperators](lean/RepeatedOperators.lean) proves the norm and power identities for repetition with zero padding. [SignedOperators](lean/SignedOperators.lean) constructs the projections onto positions 0 and H. The signed comparison has the same upper norm bound as the repeated compression, because the positions are disjoint. The two strict operator comparisons in (4.2) now hold in the continuous linear endomorphism algebra.
 3. [Visit.transport and Visit.split](lean/SequenceGrowth.lean) verify ordinary polynomial transport and (6.1) for all the relevant polynomials from the previous family. [Visit.growth and sparse_steps](lean/SequenceGrowth.lean) prove the one-step model norm estimate and the sparse power condition in Schedule.Cuts for the uncompressed sequence models in the sup norm.
 
-The tail calculation controls the chosen allowances. Applying these estimates to the dyadic lifts still requires the second endpoint, the integral pairing and the bounds for the lifted operators and rows.
+The tail calculation controls the chosen allowances. The finite integral pairing is verified below. Applying the operator estimates in the target spaces still requires the second endpoint orientation and the corresponding norm bounds.
+
+## Moments and the dyadic starting vector
+
+[ModelMoments](lean/ModelMoments.lean) identifies the kth orbit vector of a sequence model as its kth basis column multiplied by the accumulated weight. The norm of the initial column cannot increase when that vector is copied into the two outer positions. [RowGrowth](lean/RowGrowth.lean) uses the full row series on each bounded input. The two half rows together cost exactly the norm of the cut functional. The new functional therefore has norm bounded by the old norm plus the stage tolerance.
+
+[MomentMatching](lean/MomentMatching.lean) gives one bound for every moment at every stage. The constant multiplying the norm of the kth power is the initial column norm times the sum of the initial row norm and two. For k below the cut size, the kth orbit vector is already supported inside the cut. The cut row then gives exactly the kth moment. This equality holds eventually for every fixed k.
+
+[CellOrder](lean/CellOrder.lean) numbers the cells in each initial interval by a bijection. The two observed positions go to the even and odd children of each old cell. The padding and intermediate coordinates fill the rest of the interval. [DyadicCells](lean/DyadicCells.lean) uses half-open intervals. The right endpoint at level n is the cut size divided by 2ⁿ. Every nonnegative point eventually belongs to exactly one cell at each later level. [CopiedFunction](lean/CopiedFunction.lean) proves pointwise equality of the step functions obtained by copying the starting vector. It also proves the copying identity for any vector supported in an old cut.
+
+## Integral moments and the nonzero row
+
+[IntegralRun](lean/IntegralRun.lean) gives the following result for any entire Ω with Ω(0) = 1, any requests and any finite list of moments. One run supplies the analytic charts and the finite maps on the half-line. Their common starting vector is the indicator of [0,1). For each fixed k the integral of the kth iterate against the stage density equals the kth model moment at every sufficiently late cut. This includes the prescribed moments and the extra moment of value one. The limit density g is bounded and integrable. Its integral over [0,1) is b(0).
+
+* [DensityVectors](lean/DensityVectors.lean) multiplies the cut row by 2ⁿ. The old density is copied to the two child cells before the difference is taken. [CellIntegrals](lean/CellIntegrals.lean) proves measurability and computes the integral of the norm exactly as 2⁻ⁿ times the sum of the absolute coordinates.
+* [DensitySteps](lean/DensitySteps.lean) bounds the integral of the absolute increment by the stage charge and the pointwise increment by 2·2⁻ⁿ. [DensityLimit](lean/DensityLimit.lean) combines geometric convergence and Fatou’s lemma. The same limit has pointwise error at most 4·2⁻ⁿ and L¹ error at most 2·2⁻ⁿ. These bounds concern Lebesgue measure on the real line. All functions vanish on the negative half-line.
+* [CutPairing](lean/CutPairing.lean) evaluates the bilinear integral on step functions. [CellAverages](lean/CellAverages.lean) recovers the coordinates by normalized cell integrals. [LiftedMoments](lean/LiftedMoments.lean) then identifies every iterate of the finite map on the common vector. [IntegralTranspose](lean/IntegralTranspose.lean) proves the transpose identity for arbitrary inputs integrable on each of the finitely many cells. There is no complex conjugation.
+* [DensitySeed](lean/DensitySeed.lean) identifies the integral over [0,1). [NonzeroDensity](lean/NonzeroDensity.lean) bounds the absolute value of the (K+1)st orbit function by a single constant C independent of the cut. Passing the extra moment through the L¹ error bound gives 1 ≤ C ∫ |g|, even when every prescribed moment is zero.
+
+The maps here act on measurable representatives with the indicated integrability hypotheses. Bounds in each fully symmetric norm and the passage to the common limiting operator still require proof.
 
 ## Reading the hypotheses
 
@@ -227,8 +247,8 @@ The tail calculation controls the chosen allowances. Applying these estimates to
 
 The main missing result is a construction of [Reduction.Models](lean/Reduction.lean) compatible across the half-line scale. The physical run retains changes of basis and the single-step estimates. The remaining work includes the following obligations.
 
-1. Establish the corresponding bounds in the other endpoint orientation and pass from the sequence estimates to the common realization. Prove that the successive differences of the lifted operators and rows meet the chosen allowances. Construct the cut data required in [Schedule.Cuts](lean/Schedule.lean), including the moment comparison and the sparse power estimates.
-2. Build the common dyadic lifts. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
+1. Establish the corresponding bounds in the other endpoint orientation and pass from the sequence estimates to the common realization. Prove that the successive differences of the lifted operators and rows meet the chosen allowances. Transfer [the moment comparison](lean/MomentMatching.lean) and the sparse power estimates from the sequence operators to the data required in [Schedule.Cuts](lean/Schedule.lean).
+2. Pass from the cell-average formulas on representatives to bounded operators on the target spaces. Extend the finite matching estimates to the integral rearrangement pairing. Prove the projection, one-sided approximation, forced-coordinate and compression bounds, including the root losses and local payoff bounds in [Descent.Estimates](lean/Descent.lean). This would supply the pairing tests.
 3. Identify the integral pairs for every fully symmetric space and its associate. Apply the construction in both orientations and prove compatibility on overlaps, including the similarities, transposes and common subspaces. [Reduction.Answer](lean/Reduction.lean) concerns a single pair E and F. It gives forward density on E and transpose density on F. The manuscript asserts both on each X.
 
 ## How the finite estimates fit together
@@ -237,7 +257,7 @@ For the two distinguished blocks, let L and R denote their projections and let a
 
 [Descent.scaled_slots](lean/Descent.lean) gives the cost inequality for two retained children. [Descent.Estimates.test](lean/Descent.lean) converts local inequalities and bounds on the normalized losses to the later-cut inequalities used by [Reduction.DualCuts](lean/Reduction.lean). These results isolate the estimates still needed on the actual cut operators.
 
-The verification note on page 22 summarizes the 100-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The conditional dual-pair theorem still requires the limit and lift arguments.
+The verification note on page 22 summarizes the 117-module companion. [scheduled](lean/OrbitSchedule.lean) gives the orbit-coordinate result. [physical_run](lean/PhysicalRun.lean) gives the iteration in sequence coordinates. [Link.separate](lean/SeparationStep.lean) supplies the finite tests at each step. The dual-pair theorem still requires norm estimates, separation and compatibility of the operator limits.
 
 ## Audit procedure
 

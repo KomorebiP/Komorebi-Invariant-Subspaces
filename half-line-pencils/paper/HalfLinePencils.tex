@@ -1462,7 +1462,7 @@ $M_X(I)$ and distinguish the indicated cosets in $X/M_X(I)$.}\label{fig:indices}
 
 \newpage
 \section*{Verification and acknowledgments}
-The accompanying 100-module Lean development constructs the scalar determinant
+The accompanying 117-module Lean development constructs the scalar determinant
 with the prescribed zero orders, moments and local counts.
 On the space of bounded complex sequences it realizes the spectral
 prescription and the divergence conclusions of Corollary~\ref{gauge}.
@@ -1489,13 +1489,14 @@ preserves the prescribed moments and supplies the charts of \S5.
 Lean verifies the successive tolerances in \S6 and bounds their
 tails. On bounded sequences it proves the sparse power estimates
 and the splitting estimate~\eqref{split} in the sup operator norm.
+For the dyadic cuts Lean verifies the common starting function,
+the integral transpose identity and exact moment matching at late cuts.
+The row densities converge uniformly and in $L^1$ to a nonzero function.
 
 The simultaneous construction on the half-line remains partially
-formalized. We still need to prove that the lifted operators
-and rows satisfy these bounds and that separation persists.
-The dyadic lifts, integral
-estimates of \S\S6--7 and compatibility across the scale also
-remain to be verified in Lean. The
+formalized. The operator norm estimates on the function spaces,
+the rearrangement bounds and separation argument in \S\S6--7,
+and compatibility across the scale remain to be verified. The
 \href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/tree/main/half-line-pencils}{\mbox{Lean companion}}
 lists the precise dependencies. We used AI assistance in developing the arguments,
 editing the manuscript and preparing the formal proofs. The review
