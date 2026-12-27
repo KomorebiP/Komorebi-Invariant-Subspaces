@@ -1,5 +1,9 @@
 # Release history
 
+## 1.1.2 - documentation privacy maintenance
+
+Removed location-bearing date labels from the current documentation and review-note copies. The manuscript and its PDF, mathematical expressions, Lean files, and Python proof sources are unchanged. Fresh package checks and checksums identify this edition; the original v1.1.1 tag and evidence are preserved.
+
 ## 1.1.1 — final publication title and punctuation
 
 Removed the version line from the title page, updated the title and citation metadata, and reviewed semicolons and unnecessary hyphenation. Mathematical expressions in the body, reference keys, diagrams, Lean sources, and Python execution sources are unchanged. Preserved the preceding combined edition and its evidence under `verification/archived/release-1.1.0/`.
@@ -7,7 +11,7 @@ Removed the version line from the title page, updated the title and citation met
 
 ## 1.1.0 — unified manuscript edition
 
-Prepared December 7, 2026 (UTC-06:00).
+Prepared December 7, 2026.
 
 - Combined the positive interval paper, complete signed half-line paper, and
   complete atomic recurrence into one continuous article:

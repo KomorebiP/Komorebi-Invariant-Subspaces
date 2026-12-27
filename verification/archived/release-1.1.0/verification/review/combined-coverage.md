@@ -1,7 +1,7 @@
 # Combined manuscript: proof-content coverage review
 
 **Manuscript author:** Komorebi P.  
-**Review date:** December 7, 2026 (UTC-06:00)  
+**Review date:** December 7, 2026  
 **Review type:** Internal AI integration and coverage review; not external peer review.  
 **Status:** PASS — proof-bearing contents retained; no unresolved integration defect found within this review's scope.
 

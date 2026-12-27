@@ -1,7 +1,7 @@
 # Source provenance and release boundaries
 
 Prepared for **Komorebi P.** · Unified manuscript edition **1.1.0** ·
-December 7, 2026 (UTC-06:00).
+December 7, 2026.
 
 ## Supplied starting point
 

@@ -28,6 +28,8 @@ We prescribe the nonzero spectrum of a rank-one perturbation and finitely many m
 
 We extend the positive interval construction to fully symmetric spaces, characterize norm density of orbit tails and study integral rank-one perturbations. The expanded paper includes eight figures and nine worked examples. Its [proof guide and Lean package](fully-symmetric/README.md) accompany the paper. The original [v1.1.1 release](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/releases/tag/v1.1.1) remains available.
 
+**Privacy-maintenance edition 1.1.2.** Date labels in documentation were reduced to date-only text. The manuscript, PDF, Lean and Python proof sources are unchanged from v1.1.1. Historical review evidence is retained; original review-note hashes are recorded separately from the presentation-copy hashes. See [the privacy-maintenance record](verification/current/privacy-maintenance.json).
+
 ## Reading guide
 
 | Sections | Contents |
@@ -92,7 +94,7 @@ python3 scripts/build_manuscripts.py --engine tectonic
 ```
 
 The build driver also accepts `--engine latexmk`. Its plural filename is
-retained for command compatibility; edition 1.1.1 builds one manuscript.
+retained for command compatibility; edition 1.1.2 builds the same manuscript.
 Run the package check before rebuilding: its visual-review record identifies
 the exact delivered PDF. A regenerated PDF may have a different byte hash and
 requires its own visual review before an updated release is packaged.

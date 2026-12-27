@@ -1,6 +1,6 @@
 # Sources and external proof inputs
 
-**Unified manuscript edition 1.1.0 · December 7, 2026 (UTC-06:00)**
+**Unified manuscript edition 1.1.0 · December 7, 2026**
 
 The complete source-authentication and applicability report from release 1.0.0
 is preserved in

@@ -4,8 +4,8 @@ type: software
 title: "Counterexamples to the invariant subspace problem on ℓ^p, c₀, L^p(0,1), and L^p(0,∞)"
 authors:
   - name: "Komorebi P."
-version: "1.1.1"
-date-released: "2026-12-07"
+version: "1.1.2"
+date-released: "2026-12-27"
 abstract: >-
   One complete research manuscript presenting the positive interval,
   signed half-line, and atomic sequence-space constructions, together
