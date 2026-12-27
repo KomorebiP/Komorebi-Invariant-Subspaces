@@ -50,7 +50,7 @@ def main() -> int:
         for path in files))
     files.append(manifest)
     output.parent.mkdir(parents=True, exist_ok=True)
-    prefix = "Komorebi_Invariant_Subspaces_v1.1.1"
+    prefix = "Komorebi_Invariant_Subspaces_v1.1.2"
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for path in sorted(files):
             info = zipfile.ZipInfo(f"{prefix}/{path.relative_to(ROOT).as_posix()}", (2026, 12, 7, 12, 0, 0))

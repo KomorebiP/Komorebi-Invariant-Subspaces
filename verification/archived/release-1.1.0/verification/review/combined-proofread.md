@@ -1,6 +1,6 @@
 # Combined manuscript: final proofreading
 
-Reviewed December 7, 2026 (UTC-06:00), in review-only mode using the conservative mathematical
+Reviewed December 7, 2026, in review-only mode using the conservative mathematical
 proofreading skill and its checklist.
 
 ## Scope and result

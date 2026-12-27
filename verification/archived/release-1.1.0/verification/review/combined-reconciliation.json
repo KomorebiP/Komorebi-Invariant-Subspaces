@@ -7,15 +7,19 @@
   "reviews": [
     {
       "path": "verification/review/combined-proofread.md",
-      "sha256": "eefe3d67bf1be7532ede6a5ad1ceb8aa254d3c7b8ead57d3c53cfdf650210fa7",
+      "sha256": "eb46c69124b5f0ec68defc09a2d1797404d837aa7a526a119324421b3f5ccd11",
       "status": "passed",
-      "scope": "Complete-source mathematical proofreading and reference checks"
+      "scope": "Complete-source mathematical proofreading and reference checks",
+      "original_sha256": "eefe3d67bf1be7532ede6a5ad1ceb8aa254d3c7b8ead57d3c53cfdf650210fa7",
+      "copy_note": "Date-label redaction only; original review and hash remain in v1.1.1."
     },
     {
       "path": "verification/review/combined-coverage.md",
-      "sha256": "804fd1277545ac804ade4445df9c1eb07c5d0ff35985c7c2727a8cb311fda7b2",
+      "sha256": "377ae243d6a03bf0be6bf70be3ae3cfc6cc70658452374393921537d677153a4",
       "status": "passed",
-      "scope": "Comparison with all three source manuscripts, including proof-content and quantifier preservation"
+      "scope": "Comparison with all three source manuscripts, including proof-content and quantifier preservation",
+      "original_sha256": "804fd1277545ac804ade4445df9c1eb07c5d0ff35985c7c2727a8cb311fda7b2",
+      "copy_note": "Date-label redaction only; original review and hash remain in v1.1.1."
     }
   ],
   "unresolved_findings": [],
@@ -76,5 +80,6 @@
   "limitations": [
     "Internal AI review, not external peer review or a determination of novelty.",
     "This review concerns the stated manuscript snapshot and does not enlarge the documented formalization scope."
-  ]
+  ],
+  "privacy_copy_note": "Review status and original review timestamp are historical. The current hashes refer to date-only presentation copies; original hashes are retained separately."
 }

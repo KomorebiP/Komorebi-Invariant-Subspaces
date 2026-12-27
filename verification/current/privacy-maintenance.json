@@ -1,0 +1,70 @@
+{
+  "edition": "1.1.2",
+  "base_commit": "6ca2fd64d19f9ea38201be93db2a2b0adf555c44",
+  "scope": "Date-label privacy maintenance and package metadata only. No mathematical changes or new proof claim. Original tags and release evidence remain available; historical review notes in this edition are date-only copies.",
+  "redacted_files": [
+    {
+      "path": "CHANGELOG.md",
+      "original_sha256": "4eabf194abf5c5b1fef13547adcb06be44b65aa5e054fdebaada3f7d1126d90f",
+      "redacted_sha256": "afe630f4b41fb5a84d50af1db5438ffd7f94bf4dcdf2076254f6ff8fbf7ff853",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "original_sha256": "febde71ed07c9f7e843cc0d48339d15575ee2c778df0d1213b929b5218fdfa91",
+      "redacted_sha256": "7a26c9a4a2e3fd596f6c96c77fb22477fd6c29ea07264c3233f84d9cf9ed9790",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "docs/SOURCE_VERIFICATION.md",
+      "original_sha256": "189fe88be41db6c53ec1f0503d981fcf12e650a151bf1bccb94403825ac648dc",
+      "redacted_sha256": "a6fc4d6748f10cd13feac5bcf80992e0df67fc19f31e47e854be0be76d1acb06",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "verification/archived/release-1.1.0/CHANGELOG.md",
+      "original_sha256": "dfd91fab6cec69e4c6e630b749634634a7646462f7c58304be1e10bad2fe0ae5",
+      "redacted_sha256": "8c429197c6e6c1f15062785aab0a171283b995e40a9df8177946953d7d74ed4e",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "verification/archived/release-1.1.0/RELEASE_STATUS.md",
+      "original_sha256": "1b0b71fbdbf0b22740b5a46505d00ec3b0ea4fe564fa98cc9d8e2694b9ed9261",
+      "redacted_sha256": "22ae87ffd653ec358b5d304f216ad65a633464e0210a460bd9a65aaea80f231d",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "verification/archived/release-1.1.0/docs/FINAL_REVIEW.md",
+      "original_sha256": "b1c0a2a8fe152e40c8e1e9e82987be9a8c3b5fc2a34cab99620107a3cc0f3152",
+      "redacted_sha256": "61833730c6fb3f0d1b5b9058362a21a58fb8394212d13453fea46b1803b86aaa",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "verification/archived/release-1.1.0/verification/review/combined-coverage.md",
+      "original_sha256": "804fd1277545ac804ade4445df9c1eb07c5d0ff35985c7c2727a8cb311fda7b2",
+      "redacted_sha256": "377ae243d6a03bf0be6bf70be3ae3cfc6cc70658452374393921537d677153a4",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "verification/archived/release-1.1.0/verification/review/combined-proofread.md",
+      "original_sha256": "eefe3d67bf1be7532ede6a5ad1ceb8aa254d3c7b8ead57d3c53cfdf650210fa7",
+      "redacted_sha256": "eb46c69124b5f0ec68defc09a2d1797404d837aa7a526a119324421b3f5ccd11",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "verification/review/combined-coverage.md",
+      "original_sha256": "804fd1277545ac804ade4445df9c1eb07c5d0ff35985c7c2727a8cb311fda7b2",
+      "redacted_sha256": "377ae243d6a03bf0be6bf70be3ae3cfc6cc70658452374393921537d677153a4",
+      "scope": "Date label only; substantive text unchanged."
+    },
+    {
+      "path": "verification/review/combined-proofread.md",
+      "original_sha256": "eefe3d67bf1be7532ede6a5ad1ceb8aa254d3c7b8ead57d3c53cfdf650210fa7",
+      "redacted_sha256": "eb46c69124b5f0ec68defc09a2d1797404d837aa7a526a119324421b3f5ccd11",
+      "scope": "Date label only; substantive text unchanged."
+    }
+  ],
+  "manuscript_pdf_sha256": "71f395d3cdccafd3d67574fcbbb950a01f30779d992e421f591cb6eb21ee9c05",
+  "manuscript_source_sha256": "dcb403af660655ed540237cb6a27e4d614c22d523acd87c7cf534592c6c061da",
+  "historical_proof_replay": "Unchanged original records. No fresh Lean replay claimed."
+}

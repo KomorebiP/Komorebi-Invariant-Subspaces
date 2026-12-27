@@ -16,6 +16,8 @@ performed. The [final proofreading report](docs/FINAL_REVIEW.md) distinguishes
 the combined manuscript review from the earlier mathematical and execution
 reviews, whose evidence remains included.
 
+**Privacy-maintenance edition 1.1.2.** Date labels in documentation were reduced to date-only text. The manuscript, PDF, Lean and Python proof sources are unchanged from v1.1.1. Historical review evidence is retained; original review-note hashes are recorded separately from the presentation-copy hashes. See [the privacy-maintenance record](verification/current/privacy-maintenance.json).
+
 ## Reading guide
 
 | Sections | Contents |
@@ -80,7 +82,7 @@ python3 scripts/build_manuscripts.py --engine tectonic
 ```
 
 The build driver also accepts `--engine latexmk`. Its plural filename is
-retained for command compatibility; edition 1.1.1 builds one manuscript.
+retained for command compatibility; edition 1.1.2 builds the same manuscript.
 Run the package check before rebuilding: its visual-review record identifies
 the exact delivered PDF. A regenerated PDF may have a different byte hash and
 requires its own visual review before an updated release is packaged.

@@ -1,7 +1,6 @@
 # Final review of the complete manuscript
 
-**Komorebi P. · Unified manuscript edition 1.1.0 · December 7, 2026
-(UTC-06:00)**
+**Komorebi P. · Unified manuscript edition 1.1.0 · December 7, 2026**
 
 **Current result:** the complete combined source has passed full-source
 proofreading and proof-content coverage review, with no unresolved finding

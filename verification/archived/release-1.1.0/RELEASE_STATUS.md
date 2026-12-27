@@ -5,8 +5,7 @@ proofreading, proof-content coverage review, the PDF build gate, inspection of
 all 23 rendered pages, and all 13 package checks. It is editorially ready to
 circulate as a preprint.**
 
-Author: **Komorebi P.** · Manuscript date: **December 7, 2026**
-(UTC-06:00). Machine receipts retain their actual UTC timestamps.
+Author: **Komorebi P.** · Manuscript date: **December 7, 2026**. Machine receipts retain their actual UTC timestamps.
 
 The publication artifact is one continuous manuscript:
 [complete PDF](manuscript/Komorebi_Invariant_Subspaces_Complete.pdf) and

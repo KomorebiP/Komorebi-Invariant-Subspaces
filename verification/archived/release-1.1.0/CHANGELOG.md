@@ -2,7 +2,7 @@
 
 ## 1.1.0 — unified manuscript edition
 
-Prepared December 7, 2026 (UTC-06:00).
+Prepared December 7, 2026.
 
 - Combined the positive interval paper, complete signed half-line paper, and
   complete atomic recurrence into one continuous article:
